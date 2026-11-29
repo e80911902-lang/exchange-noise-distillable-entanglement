@@ -1,0 +1,88 @@
+\section{Distillation with four local spin labels}\label{sec:four-groups}
+
+\subsection{An exact rate and an upper bound on the original state}
+
+Let \(\rho\) be any density matrix supported on the total singlet of a spin-\(1/2\) system partitioned as \(A|B\). Split \(A\) into \(X,A\setminus X\) and \(B\) into \(Y,B\setminus Y\). Let \(\tau_4\) average permutations independently within each set, and let \(\Delta\) pinch the total spin \(j\) on \(B\). On singlets the same pinching can be performed on \(A\). Write \(I_\omega=I(A:B)_\omega\). Then
+\begin{align}
+ \ED(\tau_4)&={\cal R}(\tau_4)=\BD(\rho)+D(\tau_4\|\Delta\tau_4),\label{eq:four-group-yield}\\
+ 0&\le \ED(\rho)-\ED(\tau_4)\le I_\rho-I_{\tau_4}.
+ \label{eq:four-group-lift}
+\end{align}
+Both statements hold with empty sets and for coherent singlet inputs.
+
+Schur--Weyl decomposition in each set gives four group spins \(f=(u,u',v,v')\), with probability \(p_f\). Conditional on \(f\), the four permutation multiplicities are independent maximally mixed factors. They can be discarded and prepared locally. Alice and Bob can read their own two spins and exchange the outcomes. The two retained tensor products \(V_u\otimes V_{u'}\) and \(V_v\otimes V_{v'}\) each contain every allowed \(V_j\) once. The singlet sector of this branch thus has an orthonormal basis \(\{|s_j\rangle\}\), one representation singlet per common \(j\). Denote its density matrix in that basis by \(c_f\) and its diagonal by \(p_{j|f}\).
+
+After reversing Bob's magnetic quantum number and absorbing the singlet phases, \( |s_j\rangle=d_j^{-1/2}\sum_m |jm\rangle_A|jm\rangle_B\). The branch is maximally correlated. Its coherent information equals
+\[
+ \sum_j p_{j|f}\ln d_j+H(p_{j|f})-S(c_f).
+\]
+One-way hashing attains this rate~\cite{devetak_winter}. The state diagonal in the correlated product basis is a separable relative-entropy comparison with the same value~\cite{rains}. Sorting independent copies by the communicated flags gives the average branch rate. The same average bounds the Rains relative entropy from above by convexity. Since \(\Delta\) commutes with all four flags and \(\BD\) is invariant under the four local averages, this proves Eq.~\eqref{eq:four-group-yield}. Measuring the four group spins leaves \(j\) coherent during distillation.
+
+For the upper bound, consider any local measurement on \(A\) with classical output \(L_A\), dilated to an isometry \(A\to L_A E\). Its loss of mutual information with \(B\) is \(I(E:B|L_A)\). Proposition 3, Eq.~(9) of Ref.~\cite{brandao_recovery} bounds the asymptotic relative entropy per copy from the isometric state to a state recovered by a channel \(L_A^n\to L_A^nE^n\) by this conditional mutual information. The channel acts locally on a classical--quantum input across \(L_A^n:B^n\), so its output is separable across \(L_A^n E^n:B^n\). Invariance under a local isometry and data processing under any subsequent measurement of \(B\) with output \(L_B\) give
+\begin{equation}
+ \ED(\rho)\le E_R^\infty(\rho)
+ \le I_\rho-I(L_A:B)\le I_\rho-I(L_A:L_B),
+ \label{eq:measurement-lift}
+\end{equation}
+where \(E_R^\infty\) is the regularized relative entropy of entanglement. The copy limit is taken for the fixed finite state.
+
+For this comparison take \(L_A=(u,u',j,m)\), \(L_B=(v,v',j,-m)\). The joint law \(q\) is identical on \(\rho\) and \(\tau_4\): the readout projectors commute with every group permutation. In \(\tau_4\) the marginals are uniform on the multiplicity factors at fixed label. Expanding their entropies in these labels cancels both local multiplicity terms and gives
+\[
+ I_{\tau_4}-I_q(L_A:L_B)=
+ \sum_f p_f[H(p_{j|f})+\sum_jp_{j|f}\ln d_j-S(c_f)].
+\]
+Together with Eq.~\eqref{eq:measurement-lift} and local implementability of the four averages, this proves Eq.~\eqref{eq:four-group-lift}. The readout of \(j,m\) here defines the comparison used in the upper bound.
+
+\phantomsection\label{ex:eight-central}\textit{Eight-site central cut.} Number the sites \(1,\ldots,8\), cut between 4 and 5, and take \(X=\{1,2,3\}\), \(Y=\{6,7,8\}\). The two inner groups are the single sites 4 and 5. At \(s=1\) the spin yield is \(0.4132847756\) nats. Equation~\eqref{eq:four-group-yield} gives \(\ED(\tau_4)=0.4193954989\) nats. Adding \(I_\rho-I_{\tau_4}=0.0012970573\) nats by Eq.~\eqref{eq:four-group-lift} puts the upper endpoint at \(0.4206925562\) nats. Rounding the endpoints outwards gives the interval for the complete unread state quoted in the main text. In \texttt{reproducibility.zip}, \path{check_four_blocks.py} evolves the Poisson chain and computes both bounds. In its output \path{four_block_checks.json}, select the \texttt{physical} row with \(N=8\), \(\texttt{cut}=4\), \(\texttt{offset}=1\), \(s=1\). The columns are \path{B_D}, \path{group_rate}, \path{mutual_information_loss}, and \path{unread_upper}. The archive README gives the full path and command.
+
+One can resolve further local spins. Couple successive sites on each side starting at its outer end. Read all intermediate spins up to the penultimate site, retaining the final spin-\(1/2\) at the cut. In each pair of local outcome sequences there are at most two common \(j\)'s, each of multiplicity one, so the same maximally correlated branch calculation gives a lower bound. For the upper bound, add \(j,m\) to Alice's readout and keep Bob's multiplicity register quantum in Eq.~\eqref{eq:measurement-lift}. If \(\ell_A\) denotes Alice's intermediate outcomes and \(\sigma_j\) the conditional multiplicity state, this yields
+\begin{multline*}
+ \ED(\rho)-\BD\le C_j(\rho)\\
+ +\sum_j p_j[I(M_A:M_B)_{\sigma_j}-I(\ell_A:M_B)_{\sigma_j}],
+\end{multline*}
+where the second information is evaluated after Alice's multiplicity measurement. The common labels \(j,m\) are readable on both sides after reversing Bob's \(m\). Their entropy is \(H(p_j)+\BD\). For the 16-site central cut, numerical evaluation of the lower and upper bounds gives \([0.420269,0.420802]\) nats at \(s=1\) and \([0.711525,0.714048]\) nats at \(s=4\), rounded outwards. These intervals constrain the complete finite-chain state.
+
+\subsection{A quantitative gain in the diffusion limit}
+
+Assume adjacent initial dimers and independent homogeneous swaps on the open chain. With the cut at \(0|1\), set \(L=\sqrt{s}\), \(X=\{x\le-\lfloor hL\rfloor\}\) and \(Y=\{y\ge1+\lfloor hL\rfloor\}\) for fixed \(h>0\). Define
+\begin{align}
+ J(h)&=\sqrt{2/\pi}\,e^{-h^2/8}-(h/2)\operatorname{erfc}(h/\sqrt8),\nonumber\\
+ \delta_h&=J(h)^2/J(0)-J(2h).
+\end{align}
+We show that along every \(s\to\infty,\ b/L\to\infty\),
+\begin{equation}
+ \liminf [\ED(\rho_s)-\BD(\rho_s)]
+ \ \ge\ \frac{2\delta_h^2}{9J(0)^2+6J(2h)^2}.
+ \label{eq:four-group-gain}
+\end{equation}
+At \(h=6/5\) the right side is \(0.000318912675\ldots\) nats.
+
+\textit{Counts.} In a covering let \(K\) count crossing dimers, \(m,n\) those with the left endpoint in \(X\) or the right endpoint in \(Y\), respectively, and \(z\) those with both. Then \((K,m,n,z)/L\) converges in mean square to \((J(0),J(h),J(h),J(2h))\). To see this, let \(K(V)\) count dimers split by \(V\). For two disjoint sets, \(2Z(U,V)=K(U)+K(V)-K(U\cup V)\) counts twice the bonds joining them. The split-count estimate of Sec.~\ref{app:dimer} gives \(\Var K(V)\le 2H_V\), with \(H_V=\langle1_V,(I-P_{2s})1_V\rangle\). Here each set has at most two interfaces, so \(H_V=O(L)\) by the one-particle displacement bound. Equation~\eqref{eq:k-mean} and the finite-wall estimate of Sec.~\ref{app:current} give \(\E K(V)-H_V=o(L)\): for two interfaces bound the square of the sum of signed step gradients by twice the sum of their squares, including in the positive covariance-source evolution. Each interface is at distance at least \(b-O(L)\) from the ends. Polarizing the heat contents leaves \(\langle1_U,P_{2s}1_V\rangle\). For opposing half-lines at separation \(d+1\) this is \(\E(W_{2s}-d)_+\) on the line, where the walk has variance \(4s\). The Gaussian limit divided by \(L\) is \(J(\lim d/L)\). To pass to the finite path, first restrict starts to \(ML\) sites from the cut. The chance of hitting a wall is \(O(s/(b-ML)^2)\) there. The other starts contribute \(O(L/M)\) by the second-moment displacement tail, which also bounds the folded displacement. Taking \(M\to\infty\) proves the asserted means. The variance bound and the split-count identity give mean-square convergence. In particular \(K(X)/L,K(Y)/L\to J(0)\) in mean square.
+
+\textit{Spin response.} Write \(S_X^\alpha=\sum_{x\in X}S_x^\alpha\). For one covering \(\rho_M\), the difference between the expectations of \(S_X^z S_Y^z\) before and after \(\Delta\) is \(-\kappa_K(z-mn/K)\), where
+\begin{equation}
+ \kappa_K=\frac{K}{6(K-1)}
+ \left[1-\E_{q_{K-1}}(2\ell+1)^{-2}\right],
+ \label{eq:single-cov}
+\end{equation}
+with zero response for \(K\le1\). Here \(q_r\) is the spin law of \(r\) maximally mixed qubits. Internal same-side singlets have zero single-spin mean and are scalars for the whole-side spin. On the \(K\) remaining pairs a left \(S^z\) transfers to minus its partner's \(S^z\) in the normalized trace. For \(s_i=S_i^z\) on the right spins set \(u=2^{-K}\Tr[(\Delta s_1)^2]\), \(v=2^{-K}\Tr[(\Delta s_1)(\Delta s_2)]\). Permutation symmetry and conservation of their sum give \(u+(K-1)v=1/4\). The pinched expectation is \(-[(u-v)z+vmn]\), and the original expectation is \(-z/4\). Coupling spin 1 to the other spins of total spin \(\ell\) projects its vector onto \(\pm\mathbf J/(2\ell+1)\) in \(j=\ell\pm1/2\); the spin-zero projection vanishes. A dimension-weighted average has \(\E[j(j+1)|\ell]=\ell(\ell+1)+3/4\). Rotational invariance therefore gives \(u=1/12+\E_{q_{K-1}}(2\ell+1)^{-2}/6\), proving Eq.~\eqref{eq:single-cov}. The binomial spin multiplicities imply \(q_r(\ell\le M)\to0\) for fixed \(M\), so \(\kappa_K\to1/6\).
+
+The scalar \(W=\mathbf S_X\cdot\mathbf S_Y/L\) is invariant under all four permutation groups. Rotation invariance makes its mean difference three times that of the single component divided by \(L\). The count limits above, \(z,mn/K\le K\), and the mean-square bound on \(K/L\) imply
+\[
+ \Tr[(\tau_4-\Delta\tau_4)W]\longrightarrow\delta_h/2.
+\]
+The deficit \(\delta_h\) is positive for \(h>0\). In the quadrant density proportional to \(e^{-(x+y)^2/8}\) the deep-endpoint marginals are \(J(h)/J(0)\) and their joint probability is \(J(2h)/J(0)\). Increasing \(x\) tilts the conditional law of \(y\) by a strictly decreasing exponential, giving strict negative covariance of the two threshold indicators.
+
+\textit{Size-independent normalization.} In a branch with spins \(u,v\) on \(X,Y\), vector Cauchy--Schwarz gives \(\|W\|\le\sqrt{u(u+1)v(v+1)}/L\). Apply quantum Pinsker in nats to each branch and then Cauchy--Schwarz to the flag average. This gives
+\begin{equation}
+ D(\tau_4\|\Delta\tau_4)\ge
+ \frac{|\Tr[(\tau_4-\Delta\tau_4)W]|^2}
+ {2\,\Tr[\rho_s\,\mathbf S_X^2\mathbf S_Y^2]/s}.
+ \label{eq:four-group-pinsker}
+\end{equation}
+Zero-weight and zero-norm branches give zero signal. Put \(K_X=K(X),K_Y=K(Y)\). For a fixed covering,
+\[
+ \Tr[\rho_M\,\mathbf S_X^2\mathbf S_Y^2]
+ =\frac{9K_XK_Y+6z(z-1)}{16}.
+\]
+Internal singlets drop out of the group generators. The scalar terms in the two Casimirs give \(9K_XK_Y/16\). The only surviving two-bond terms use two distinct bonds joining \(X\) and \(Y\); each unordered pair contributes \(4\sum_{\alpha,\beta}(\delta_{\alpha\beta}/4)^2=3/4\). Mean-square convergence gives the limiting moment divided by \(s\) as \([9J(0)^2+6J(2h)^2]/16\). Equations~\eqref{eq:four-group-yield} and~\eqref{eq:four-group-pinsker} prove Eq.~\eqref{eq:four-group-gain}.

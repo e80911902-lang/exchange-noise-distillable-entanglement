@@ -1,0 +1,208 @@
+\section{A uniform additive bound for the complete state}
+\label{app:sharp-cut-bound}
+
+Consider adjacent singlet dimers on an even open spin-\(1/2\) chain with independent nearest-neighbor swaps of common rate one in time \(s=at\). The cut \(A:B\) is any single cut. There is an absolute \(C\) such that
+\begin{equation}
+  \BD(\rho_s)\le \ED(\rho_s)\le E_R(\rho_s)
+     \le \BD(\rho_s)+C .                                      \label{eq:sharp-full}
+\end{equation}
+Here \(E_R\) is the relative entropy to normalized separable states. All entropies are in nats. In particular \(\ED(\rho_s)\le \tfrac14\ln(1+s)+C'\) at every size. If \(s\to\infty\) and both sides grow faster than \(\sqrt{s}\), the full rate is \(\tfrac14\ln s+O(1)\). We establish an upper bound also on the sum of the cross-sector coherence and the weighted relative entanglements of all multiplicity sectors.
+
+\subsection{Comparison and time choice}
+
+\textit{Inputs from the window estimate.} Main-text Lemma~\ref{main:lem:cell-entropy} bounds entropy production in one cell. The moving-window identity \eqref{main:eq:quantum-duhamel}, the cell-merging bound \eqref{main:eq:quantum-cell-merge} and the time choice \eqref{main:eq:quantum-time-choice} give the recursion \eqref{main:eq:quantum-recursion}. Its iteration gives the local bond budget \eqref{eq:sharp-budget} below. For a chain of length \(O(\sqrt{s})\) we use the whole-chain entropy estimate in Sec.~\ref{sec:whole-chain-entropy}. Both estimates use the integral bounds \eqref{eq:chart-range}--\eqref{eq:root-merge}. The root law \eqref{eq:root-moment} is also used directly in the last step of the present proof.
+
+For a singlet-supported state \(x\) and a bipartition \(D:D^c\), remove the unique magnetic singlet in each common spin \(j\) by a single isometry preserving coherences between different \(j\). Denote the remaining state by \(\tau\), its matched-label pinching by \(\Delta\tau\), and its normalized diagonal blocks by \(\sigma_j\) of weights \(p_j\). Set
+\begin{equation}
+ \Gamma_D(x)= S(\Delta\tau)-S(\tau)+\sum_j p_j E_R(\sigma_j).
+ \label{eq:sharp-gamma}
+\end{equation}
+This equals the infimum of \(D(\tau\Vert\oplus_j a_j\chi_j)\) over probability vectors \(a\) and separable states \(\chi_j\) on the corresponding multiplicities. The relative entropy splits into the pinching cost, \(D(p\Vert a)\), and the block costs. Hence \(\Gamma_D\) is convex. These comparisons are separable on the residual space, so \(\ED(\tau)\le E_R(\tau)\le\Gamma_D(x)\) as well. Appending the Schmidt-basis diagonal of each magnetic singlet to the block comparison gives \(E_R(x)\le B_{D}(x)+\Gamma_D(x)\), where the spin yield is evaluated at this cut. For a product \(T\) of within-side permutation averages write \(F_T(x)=S(Tx)-S(x)\). The group preserves the comparison set and commutes with the spin labels. One can twirl any comparison for \(T\tau\) and use the relative-entropy projection identity to obtain
+\[
+ \Gamma_D(Tx)\le\Gamma_D(x)\le F_T(x)+\Gamma_D(Tx).
+\]
+Adding a pure singlet on one side is a local spin-zero isometry. For a pure covering with \(K\) opposite-side pairs, the reduced state has entropy \(K\ln2\). Its Schur decomposition gives this entropy as \(H(p)+\sum_jp_j[\ln(2j+1)+S(\sigma_{j,D})]\), where \(\sigma_{j,D}\) is the one-side marginal of the pure multiplicity block. The Schmidt-diagonal comparisons give \(\Gamma_D\le K\ln2-B_D\).
+
+Write \(L=\sqrt{s}\), \(\ell=\ln L\), and \(m_0=\lceil L\rceil\). We first treat large \(L\). Set \(m_\star=\lceil C_{\rm tail}\sqrt{\ell}\rceil\), where \(C_{\rm tail}\) is the absolute tail constant chosen below. Let \(R\) contain the first \(m_\star m_0\) sites on each side of the physical cut, clipped at the chain ends. The iterated moving-window estimate gives
+\begin{equation}
+ \int_{s/2}^{s}\sum_{e\subset R}
+    D(\rho_t^e\Vert\rho_t)\,dt\le C_R(\sqrt{\ell}+B_0),
+ \quad \rho_t^e=P_e\rho_tP_e .                               \label{eq:sharp-budget}
+\end{equation}
+The two orders of relative entropy agree by involution. Cover \(R\) by \(O(1+C_{\rm tail})\) windows of the length \(R_s=\lceil C_1\sqrt{s\ln(2+s)}\rceil\) in main-text Eq.~\eqref{main:eq:quantum-recursion}, overlapping at endpoints to cover every bond. Its iteration has the size-independent base term \(B_0\). Thus \(C_R\) depends only on the fixed window multiple, and the right side is \(O_{C_{\rm tail}}(\sqrt{\ell})\). These costs refer to the complete state.
+
+For \(N\le C_{\rm len}L\), with \(C_{\rm len}\) fixed below, Sec.~\ref{app:root-window} bounds the full singlet entropy deficit by \(C(1+N/\sqrt{s})+N\ln2[\max(v_*,N^{7/4})/s]^8\) when \(s\ge\max(v_*,N^{7/4})\). For sufficiently large \(N\), \(s\ge N^2/C_{\rm len}^2\) ensures this condition and bounds the last term by \(C_{\rm len}^{16}\ln2/N\). The remaining finitely many \(N\) are covered by the singlet dimension bound. The maximally mixed singlet is a valid residual comparison: in each matched-label block it is proportional to the identity on the two multiplicities. Its relative entropy from the given state is exactly the singlet entropy deficit. Bounded times at arbitrary \(N\) follow from convexity and \(\E K\le1+2s\), since a cut-bond swap changes the crossing count by at most two. We can now assume \(N>C_{\rm len}L\) and \(L\) sufficiently large.
+
+For this construction use spatial bin width \(q=\lfloor L/\ell^2\rfloor\) and final time scale \(t_{\rm f}=s/(A_0\ell)\). Since \(2t_{\rm f}\le s/2\) for large \(s\), choose a deterministic \(v\in[s-2t_{\rm f},s-t_{\rm f}]\) with bond-cost sum at most \(C_R'\sqrt{\ell}/t_{\rm f}\). The permutation \(\pi\) during the last \(s-v\) time units is independent of the earlier covering. By symmetry take \(A\) to be the shorter side. Color site \(x\) at \(v\) by the side containing \(\pi x\) at \(s\). Here \(D=\pi^{-1}A\) is a set of \(b\) sites. A dimer \(\{x,y\}\) crosses this partition precisely when \(\mathbf 1_D(x)\ne\mathbf 1_D(y)\). Bin locations in \(R\) are deterministic, each of width at most \(q\). Let \(T_\pi\) average permutations within each color of each bin. Convexity at the fixed output cut and relabeling give
+\begin{equation}
+ \Gamma_A(\rho_s)\le
+ \E_\pi\bigl[F_{T_\pi}(\rho_v)+\Gamma_D(T_\pi\rho_v)\bigr].
+ \label{eq:sharp-transfer}
+\end{equation}
+The first subgroup is contained in the product of the full bin groups. The complete cell bound of the main text, Eq.~\eqref{main:eq:quantum-cell}, and telescoping the commuting full-bin averages imply
+\[
+ \sup_\pi F_{T_\pi}(\rho_v)
+  \le Cq^2\ln(2+q)\,C_R'\sqrt{\ell}/t_{\rm f}=O(\ell^{-3/2}).
+\]
+Thus the original, log-inclusive cell inequality suffices. Equation~\eqref{eq:sharp-transfer} does not require monotone instantaneous entropy production or a local operation implementing \(\pi\).
+
+\subsection{Spatial estimates for real dimers}
+
+\textit{Pairing lemma.} At \(t\asymp L^2\), for \(N>C_{\rm len}L\), let \(P_t(x,y)\) be the probability that \(x,y\) form a dimer and set \(\psi(d)=\min(d^2/L^2,d)\). For \(r=1,2\), let \(\mathcal A_r\) specify \(r\) disjoint pairs of lengths \(b_j\). Then
+\begin{align}
+ \Prob_t(\mathcal A_r)
+ &\le \frac{C}{L^r}\exp\!\left[-c\sum_{j=1}^r\psi(b_j)\right],
+                                                               \label{eq:sharp-tag-up}\\
+ P_t(x,y)&\ge \frac{c}{L}\exp[-C(|x-y|/L)^2] .               \label{eq:sharp-tag-low}
+\end{align}
+The upper estimate holds at all separations. The lower one holds for \(|x-y|\le C_{\rm range} L\sqrt{\ell}\) at fixed \(C_{\rm range}\). The proof below gives constants uniform for \(N\ge L\) and for \(t/L^2\) in a fixed compact subset of \((0,\infty)\).
+
+\textit{Proof of the upper estimate.} Write \(p_u(X,Y)\) for the counting-measure kernel of \(k=2r\) ordered tags in the interchange process. It is symmetric since each edge transposition is an involution of the tuple space. For \(u=t/2\) the one-tag reflecting kernel is bounded by
+\[
+ N^{-1}+(2/N)\textstyle\sum_{j=1}^{N-1}e^{-4u j^2/N^2}\le C/L.
+\]
+This follows from the path eigenmodes in Sec.~\ref{app:root-window}. The required ordered event implies simultaneous occupation of the \(k\) target sites by the uncolored set. Its occupancy means are at most \(kC/L\), and exclusion from fixed sites is negatively associated~\cite[Theorems 4.9 and 5.2]{bbl}. Thus \(\sup_{X,Y}p_u(X,Y)\le CL^{-k}\).
+Let \(d=\|X-Y\|_\infty\). Every intermediate tuple \(Z\) satisfies \(\|Z-X\|_\infty\ge d/2\) or \(\|Z-Y\|_\infty\ge d/2\). Split the semigroup sum at \(u\), bound one kernel by its supremum in each part, and reverse the other kernel in the second part. This gives
+\[
+ p_t(X,Y)\le CL^{-k}\!\!\sum_{W=X,Y}
+ \Prob_W(\|Z_u-W\|_\infty\ge d/2).
+\]
+Folding a free one-tag walk onto the open path cannot increase its displacement. Tilting its moment generating function \(\exp[2u(\cosh\theta-1)]\) with \(\theta\asymp\min(d/u,1)\) and taking a union bound over the \(k\) tags gives \(p_t(X,Y)\le CL^{-k}e^{-c\psi(d)}\) at both walls as well as in the bulk.
+
+Run the \(k\) final sites backwards. The maximum coordinate cost dominates \(k^{-1}\sum_{\alpha=1}^k\psi(|X_\alpha-Y_\alpha|)\). For the two ancestors of a pair of length \(b\), at least one displacement is \(\ge(b-1)/2\), with \(\psi((b-1)/2)\ge\psi(b)/4-C\) since \(\psi(b/2)\ge\psi(b)/4\) and \(\psi\) is 2-Lipschitz. Reserve half the exponent for the pair lengths. In the other half, summing over the start \(z\) of an initial dimer costs at most \(2\sum_{z\in\mathbb Z}e^{-c'\psi(|x-z|)}\le CL\), including both orientations. Dropping distinctness between initial dimers only enlarges this positive sum. The \(r\) sums cost \(O(L^r)\), yielding Eq.~\eqref{eq:sharp-tag-up}.
+
+For \eqref{eq:sharp-tag-low}, the gap between two ordered exclusion particles, minus one, has inward rate two when positive and outward rate at most two. The reflected rate-two walk on \([0,N-2]\) dominates this gap, using common attempted unit jumps. The probability of adjacency at \(t-1\) is at least the probability that this walk, started at \(g=|x-y|-1\), is at zero. Folding the free walk retains the term \(\Prob(U-V=-g)\) with \(U,V\) independent Poisson variables of mean \(2(t-1)\). Sum over \(O(L)\) consecutive near-mean values of one count. Stirling's bounds for the other count, a distance \(O(L+g)\) from its mean, give \(cL^{-1} e^{-C(g/L)^2}\) after summation. Both counts are in \([t-1,4(t-1)]\) for large \(L\), where the quadratic bound in Stirling's exponent is uniform. An adjacent pair sits on an initial dimer or can reach one by two allowed moves in the last unit of time, with probability at least \(e^{-4}/2\). The ordering and the moves are valid at the ends of the open chain (main text, pairing-probability lemma).
+
+For disjoint deterministic sets \(U,V\), write \(k_{UV}\) for their dimer count. If \(K(U)\) counts dimers leaving \(U\), then \(2k_{UV}=K(U)+K(V)-K(U\cup V)\). Reverse exclusion from \(U\) gives \(K(U)=|U|-2\sum_j \eta_{2j-1}\eta_{2j}\). The products on disjoint coordinates are negatively associated, so the two-sided Bernstein deviations for \(K(U)\) have bound \(2e^{-c z^2/(|U|+z)}\). We use this for sets of comparable size and separately prove the following sparse-set estimate.
+
+\textit{Sparse-set lemma.} Let \(J\) be a bin of width in \([q/3,q]\), and \(U\) a set of \(n\ge L^{1/4}\) sites contained in an interval \(Q\) disjoint from \(J\). Assume \(t_0=\lfloor q/\ell\rfloor\le |Q|\le q\), with the maximum distance from \(Q\) to \(J\) at most \(C_3 L\). At time \(v\), \(k_{UJ}\ge c(C_3)nq/L\) except with probability \(O_B(L^{-B})\) for every fixed \(B\). The same conclusion applies to any \(U\) in a narrower bin admitting such a containing \(Q\).
+
+\textit{Proof.} Put \(t_{\rm m}=t_0^2\), and take the middle third \(J_*\) of \(J\). Partition \(Q\) into at most \(Cq/t_0\) intervals \(I\) of lengths in \([t_0/3,t_0]\). Here \(t_{\rm m}=O(s/\ell^6)\) and \(v\ge s/2\), so both \(v\) and \(v-t_{\rm m}\) lie in \([s/3,s]\) for large \(s\). At \(v-t_{\rm m}\), Eq.~\eqref{eq:sharp-tag-low} gives \(\E k_{I J_*}\ge c t_0q/L\) for each \(I\). Apply the three-set identity to \(I,J_*,I\cup J_*\). A deficit of half the mean requires one split count to deviate by order \(t_0q/L\), with variance proxy \(O(q)\). A union bound makes all these lower bounds hold apart from probability \(C(q/t_0)\exp[-c t_0^2q/L^2]\).
+
+Condition on any full covering at \(v-t_{\rm m}\) obeying the bounds. Mark the partners of the labels then in \(J_*\), and let \(\xi\) denote that fixed set of marked sites. For every \(x\in U\cap I\), the one-tag transition kernel from each \(z\in I\) to \(x\) in time \(t_{\rm m}\) is at least \(c/t_0\), by the direct folded Poisson term. There are at least \(c t_0q/L\) marks in \(I\). Linearity of one-site exclusion evolution therefore gives
+\[
+ \E_{\xi}\bigl|\xi_{t_{\rm m}}\cap U\bigr|
+  =\sum_{x\in U}\sum_{z\in\xi}p^{(1)}_{t_{\rm m}}(z,x)
+  \ge cnq/L .
+\]
+Negative association for exclusion from this deterministic mark set gives a lower-tail error \(e^{-cnq/L}\). Separately, the labeled particles originally in \(J_*\) all finish in \(J\) except with probability \(Cq e^{-c(q/t_0)^2}\), by the one-tag tail. On their intersection every counted mark has its permanent partner in \(J\), and disjointness of \(U,J\) counts distinct dimers. Summing the three errors gives a superpolynomial bound since \(t_0^2q/L^2\asymp L/\ell^8\), \(nq/L\gtrsim L^{1/4}/\ell^2\), and \((q/t_0)^2\asymp\ell^2\). The bound holds uniformly for any specified \(U\) after conditioning on the independent future \(\pi\). Only the polylogarithmically many chosen color vertices and hub bins are used simultaneously. \(\square\)
+
+\subsection{A connected graph with decreasing outer degrees}
+
+\begin{figure}[tb]
+\includegraphics[width=\columnwidth]{s13_cut_schematic.pdf}
+\caption{(a) An adjacent covering at time \(v\) followed by a swap of sites 4 and 5. Circles and squares mark the final sides \(A\) and \(B\). The dark arcs, \((3,4)\) and \((5,6)\), cross the pulled-back partition even though each lies on one side of the dashed physical cut. (b) Selected bonds between groups of equally marked sites. Each dot denotes one such group in a spatial bin. Core groups connect to the hub, whose bins also support internal bonds. An outer shell \(i\) connects to a parent \(p(i)<i\). Repeating the step reaches the core. The diagram shows a subset of the bonds chosen from a covering, in addition to the crossing pairs accounted for in (a).}
+\label{fig:cut-shells}
+\end{figure}
+
+\textit{Order of constants.} The window coefficient \(C_1\) and cell-width parameter \(\varepsilon\) of main-text Sec.~\ref{main:app:quantum-log} are already fixed. Choose \(A_0\) to control the last swaps and \(C_{\rm tail}\) to control crossings outside \(R\). Take \(C_{\rm range}=4(1+C_{\rm tail})\) in \eqref{eq:sharp-tag-low}. The pair estimates now fix a degree-decay exponent \(\kappa>0\), followed by a parent-shell contraction fraction \(\theta_{\rm p}\). Choose the core-shell cutoff \(i_{\rm c}\) for absorption in the two graph forms below, then the core distance \(C_3=2i_{\rm c}+10\), the common bond quota factor \(\eta>0\), and finally \(C_{\rm len}>10(i_{\rm c}+2)\). These choices precede the large-\(L\) limit. In particular \(C_3 L\le C_{\rm range}L\sqrt{\ell}\) for sufficiently large \(L\).
+
+The reflected-label tail, summed over all starting sites, bounds by \(L^{-10}\) the probability that any site's color disagrees with its physical side beyond depth \(m_0\), if \(A_0\) is sufficiently large. Indeed \(\sum_{d\ge L}\exp[-c\min(d^2/t_{\rm f},d)]\le CL\exp[-c'L^2/t_{\rm f}]\) and \(s-v\le2t_{\rm f}\). Write \(\mathcal F\) for this color-confinement event. Fix any \(\pi\in\mathcal F\) throughout the graph and integral estimates. Conditional on this \(\pi\), the covering at \(v\) has its original law. A site of depth \(d\ge m_\star m_0\) can have an opposite-color partner only at distance \(\ge d-m_0\). Summing Eq.~\eqref{eq:sharp-tag-up} first over partners and then over such depths bounds the expected number of crossing dimers reaching outside \(R\) by \(CL e^{-c'm_\star^2}\), including the exponential tail beyond \(L^2\). Choose \(C_{\rm tail}\) so this tends to zero.
+
+Partition each side of \(R\) into shells of length \(m_0\), numbered \(0,1,\ldots\). Merge a final partial shell with its predecessor, treating a side shorter than \(m_0\) as one shell. Split each shell into nearly equal bins of maximum width \(q\). Except for a side of total length below \(q/3\), bin widths are in \([q/3,q]\). For such a short side, embed its chosen \(U\) in the length-\(q\) interval starting at its outer wall. Since \(q<m_0\), the interval extends less than \(m_0\) into the long side and is disjoint from every hub bin at depth at least \(2m_0\). This interval meets the sparse-set lemma's hypotheses, and the sum there still counts only arrivals in the original \(U\).
+
+Call each nonempty color subset of a bin a vertex and let \(n_x\) be its size and \(r_0\) the total number of vertices. Thus \(r_0=O(m_\star L/q+1)\) is polylogarithmic in \(L\). Choose a fixed integer \(i_{\rm c}\) as specified below. Shells \(i<i_{\rm c}\) form the core. Write \(I_x=i\), \(w_x=e^{-\kappa i^2}\) for an outer vertex and \(I_x=0,w_x=1\) in the core. All outer vertices have only their physical side's color. Use shell 2 on the long side as a hub of pure, full bins. We choose \(C_{\rm len}>10(i_{\rm c}+2)\). In a clipped window this hub still exists for all sufficiently large \(L\). Call core vertices with \(n_x<L^{1/4}\) tiny and set them aside. Their total population \(M\) is at most \(r_0 L^{1/4}\). If \(b<L^{1/4}\), every \(D\)-colored vertex is tiny since \(|D|=b\). When \(L^{1/4}\le b<q/3\), any larger vertex in the short-side bin uses the wall interval above.
+
+For each covering at \(v\) keep \emph{every} dimer with one endpoint in \(D\) and the other in \(D^c\), including dimers whose endpoints are on the same physical side of the original cut at \(v\). Each use of ``crossing'' below refers to this opposite-color condition. Also choose \(\lfloor\eta n_x n_y/L\rfloor\) existing dimers between each nontiny nonhub core vertex \(x\) and each hub bin \(y\). Use the same quota for every unordered pair of hub bins and \(\lfloor\eta n_x^2/L\rfloor\) loops in each hub bin. The sparse-set lemma supplies the inter-bin core quotas. For loops use two disjoint subintervals of the hub bin and the three-set bound. Take the union with the crossings so a selected dimer is counted once. Distinct unordered vertex pairs draw on disjoint covering edges.
+
+For each outer shell \(i\ge i_{\rm c}\) choose its parent \(p(i)=\lfloor(1-\theta_{\rm p})i\rfloor\) on the same side. It exists even if the last shell ends at a wall. Connect every bin \(x\) in the child to every bin \(y\) in the parent with quota
+\[
+               \lfloor\eta\,n_xn_y e^{-\kappa i^2}/L\rfloor .
+\]
+Every such parent has index at least 3 and is monochromatic. First choose \(\kappa>0\) sufficiently small relative to the upper-tail exponent in \eqref{eq:sharp-tag-up} and to \(1/(1+C_{\rm tail})^2\), so that \(w_x\ge L^{-1/20}\) throughout the window for large \(L\). Next choose \(\theta_{\rm p}\in(0,1/2)\) such that the constant of \eqref{eq:sharp-tag-low} times \(2\theta_{\rm p}^2\) is below \(\kappa/2\) (enlarge the constant to allow for \(\lceil L\rceil\)). The parent separation is at most \((\theta_{\rm p} i+5)\lceil L\rceil\). Reducing \(\eta\) by a fixed factor makes the mean at least twice the quota for every outer shell. The core choices can further reduce \(\eta\). The smallest outer quota is \(\gtrsim L^{19/20}/(\ln L)^4\). Three-set concentration, with variance proxy \(O(q)\), gives superpolynomially small failure probability for all outer quotas together. All these constants are independent of the chain, the cut, and the time.
+
+Let \(a_{xy}\) be the adjacency on the retained nontiny vertices, counting each loop twice on the diagonal. Retain in this graph the above quotas and the forced crossing edges with both endpoints among these vertices. Let \(d_x=\sum_y a_{xy}\). Outside an event of conditional probability \(O_B(L^{-B})\),
+\begin{equation}
+             c n_xw_x\le d_x\le C n_xw_x .                   \label{eq:sharp-degrees}
+\end{equation}
+The lower bound sums quotas over the hub or parent. Floors lose at most one per bin pair and the minimum required quota tends to infinity as a positive power of \(L\). Core degrees are at most \(n_x\) because each site belongs to exactly one dimer and each loop uses two distinct sites of the bin. Outer backbone degrees obey the upper bound by summing over the single parent and at most two child shells. To bound additional crossings, for opposite colors the physical distance is at least \((I_x+I_y-2)m_0\) whenever that expression is positive. The one-pair bound then gives
+\[
+ \E k_{xy}\le C(n_x n_y/L)e^{-c(I_x^2+I_y^2)} .
+\]
+The same bound without the exponential is valid inside the core. The sum over \(y\) is \(\le C n_x e^{-c I_x^2}\), since each shell contains \(O(L)\) sites and there are only a fixed number of core shells. For every bin pair the three-set upper deviation above its mean by \(L^{3/5}\) fails with probability at most \(C e^{-c L^{1/5}}\). For an outer bin \(r_0 L^{3/5}=o(n_xw_x)\). This proves \eqref{eq:sharp-degrees}. For each fixed \(\pi\in\mathcal F\), let \(G_\pi\) be the event that the covering obeys these degree bounds and all quotas. Its conditional failure probability is \(O_B(L^{-B})\) for every fixed \(B\).
+
+\subsection{Two spectral estimates}
+
+Put \(D_0=\operatorname{diag}(d_x)\) and \(\mathsf P=D_0^{-1/2}aD_0^{-1/2}\). On \(G_\pi\) connectivity gives a simple top eigenvalue \(\lambda_1=1\). For each fixed \(\pi\in\mathcal F\), the first bound below holds for every \(\nu\ge2\) on every \(G_\pi\) covering. The second averages over coverings at \(v\). With an absolute \(g>0\),
+\begin{equation}
+       |\lambda_\nu|\le1-g,\qquad
+       \E[{\bf1}_{G_\pi}\Tr(\mathsf P^2)\mid\pi]\le C.            \label{eq:sharp-spectrum}
+\end{equation}
+Set \(\mu_x=n_xw_x\), let \(V_i\) be the total population of shell \(i\) on the given side, and denote the hub by \(J_{\rm h}\). For real functions \(f\) set \(\mathcal E_\pm(f)=\tfrac12\sum_{xy}a_{xy}(f_x\pm f_y)^2\). Inside the hub \(a_{xy}\ge c\eta n_xn_y/L\), including on the diagonal. The same lower bound holds from each nontiny nonhub core vertex to each hub bin. Write \(\nu_y=n_y/\sum_{z\in J_{\rm h}}n_z\) there and \(\bar f=\sum_{J_{\rm h}}\nu_y f_y\). The hub population is \(\asymp L\) and the core population is \(O(i_{\rm c} L)\). Jensen on each vertex's hub edges gives the first inequality below. For the second use \(\sum_{x,y\in J_{\rm h}}\nu_x\nu_y(f_x+f_y)^2=2\operatorname{Var}_\nu(f)+4\bar f^2\) and average \(f_x^2\le 2(f_x+f_y)^2+2f_y^2\) over \(y\) for each nonhub vertex. Thus, with \(C_{\rm h}=C(i_{\rm c},\eta)\),
+\begin{align*}
+ \sum_{\rm core} n_x(f_x-\bar f)^2&\le C_{\rm h}\mathcal E_-(f),\\
+ \sum_{\rm core} n_x f_x^2&\le C_{\rm h}\mathcal E_+(f).
+\end{align*}
+
+Use \(g_x=f_x-\bar f\) for the difference form and \(g_x=f_x\) for the plus form. On each child \(i\), multiply \(g_x^2\le2(g_x\pm g_y)^2+2g_y^2\) by \(\mu_x n_y/V_{p(i)}\) and sum over child and parent vertices. Parent shells consist of full monochromatic bins; \(V_{p(i)}\asymp L\). The quotas bound the sum of the first terms over all children by \(C_\eta\mathcal E_\pm(f)\). The coefficient returned to a parent vertex in shell \(j\), relative to its weight \(\mu_y\), is at most
+\[
+  2\sum_{i:p(i)=j}\frac{\sum_{x\in i} n_x}{\sum_{y\in j} n_y}
+                       \frac{w_i}{w_j}.
+\]
+Here \(w_j=1\) in the core. There are at most two children per parent, with population ratios at most two up to rounding. For outer parents \(w_i/w_{p(i)}\le e^{-\kappa(2\theta_{\rm p}-\theta_{\rm p}^2)i^2}\), and for core parents the ratio is \(e^{-\kappa i^2}\). Choose \(i_{\rm c}\) to make the displayed coefficient at most \(1/2\). Summing the core and outer bounds and absorbing \(\tfrac12\sum_x\mu_x g_x^2\) gives, by Eq.~\eqref{eq:sharp-degrees},
+\begin{align*}
+ \min_z\sum_x d_x(f_x-z)^2&\le C_{\rm P}\mathcal E_-(f),\\
+ \sum_x d_x f_x^2&\le C_{\rm P}\mathcal E_+(f).
+\end{align*}
+The variational principles for \(I-\mathsf P\) and \(I+\mathsf P\) give both gaps in Eq.~\eqref{eq:sharp-spectrum} on every good covering, with \(g=1/C_{\rm P}\) after enlarging \(C_{\rm P}\). The choices above make \(C_{\rm P}\) independent of \(N,s,D\).
+
+For the trace estimate, \(\Tr\mathsf P^2=\sum_{xy}a_{xy}^2/(d_xd_y)\). The squared contribution of the union of quotas and crossing edges is at most twice the sum of their individual squares. Normalized core quotas cost \(O((\sum_{\rm core} n_x/L)^2)=O(1)\). All quotas from one outer shell cost at most \(Cw_i/w_{p(i)}\), a summable sequence. For an opposite-color bin pair set \(m_{xy}=n_xn_y/L\). Expanding the square of the true count and using \eqref{eq:sharp-tag-up} for one and two disjoint pairs gives
+\[
+ \E k_{xy}^2\le C e^{-c(I_x^2+I_y^2)}
+                       (m_{xy}+m_{xy}^2).
+\]
+Two different bonds sharing an endpoint cannot occur. Divide by the deterministic lower bounds in \eqref{eq:sharp-degrees} on the good event. Summing the linear terms costs \(O(r_0^2/L)\), and the quadratic terms cost \(O((L^{-1}\sum_x n_x e^{-c' I_x^2})^2)=O(1)\), by the choice of \(\kappa\). This proves the second part of \eqref{eq:sharp-spectrum} in expectation, which is the form needed for an average logarithm.
+
+\subsection{Purity, the small vertices, and the full-state conclusion}
+
+Set aside the \(D\)-crossings with an exterior endpoint and the remaining \(D\)-crossings between two tiny vertices. The mean of their total \(k_*\), conditional on an allowed \(\pi\), is at most \(CL e^{-c'm_\star^2}+CM^2/L=o(1)\). For each remaining \(D\)-crossing joining a tiny vertex to a nontiny vertex \(x\), keep the tiny endpoint as an individual unpermuted leaf and include the endpoint at \(x\) in its vertex twirl. Denote their number at \(x\) by \(u_x\). Same-color pairs incident to tiny sites are spectators. On good coverings the leaf correction satisfies
+\begin{equation}
+ \E\!\left[{\bf1}_{G_\pi}\sum_x u_x/d_x\mid\pi\right]
+ \le \frac{C M}{L}\sum_x w_x^{-1}=o(1).                     \label{eq:sharp-leaves}
+\end{equation}
+Indeed the unconditional mean number of partners of the \(M\) tiny sites in vertex \(x\), at the specified \(\pi\), is at most \(CMn_x/L\). The resulting bound is \(O(r_0^2 L^{1/4-1+1/20})\). Every dimer other than an internal graph edge, a retained leaf pair, or one of the \(k_*\) set-aside pairs is wholly in \(D\) or wholly in \(D^c\).
+
+On this single covering average just the retained endpoints at each nontiny vertex. This subgroup is contained in the full color-bin group. The discarded same-side dimers are pure local spin-zero spectators. Let \(\omega\) be the averaged active state without the \(k_*\) pairs, on \(n=\sum_x(d_x+2u_x)\) spins. The normalized maximally mixed singlet on these spins gives
+\[
+ \Gamma_D(\omega)\le \ln\!\left[\mathrm{Cat}_{n/2}\Tr(\omega^2)\right].
+\]
+Adding \(k_*\) pure pairs before making this comparison leaves the purity unchanged and costs at most \(k_*\ln4\), since \(\mathrm{Cat}_{j+1}/\mathrm{Cat}_j<4\).
+
+For clarity, the graph integral here uses only the internal degrees \(d_x\) in its quadratic form. Let \(b(z)=\binom{z+3}{3}\). In the Hilbert--Schmidt Pauli basis a sitewise phase rotation turns the singlet projector into \(\frac12\sum_{\alpha=0}^3 e_\alpha e_\alpha\). The symmetric-tensor projector on \(m\) sites is \(b(m)\int (|z\rangle\langle z|)^{\otimes m}dz\) on complex dimension four, with Haar probability measure. Each degree-one leaf integrates out exactly because \(b(1)\int|z^{\mathsf T}w|^2dw=1\). Therefore \(2^n\Tr\omega^2\) is the product of \(b(d_x+u_x)\) times the Haar integral of \(\prod_{x\le y}|z_x^{\mathsf T}z_y|^{2k_{xy}^{\rm int}}\), with \(k_{xy}^{\rm int}\) the retained internal edge counts, including loops.
+
+As a normalization check, for one vertex with \(k\) internal dimers the integral is \(\E|z^{\mathsf T}z|^{2k}=k!/(5/2)_k\) by Eq.~\eqref{eq:root-moment}. Thus \(b(2k)k!/(5/2)_k=2^{2k}/\mathrm{Cat}_k\), as also follows from the full permutation average on its singlet subspace.
+
+We need an upper bound on the integral uniform in the different \(m_x=d_x+u_x\). Choose one hub loop and a spanning tree of quota edges. All these edge weights exceed \(L^{1/5}\) for large \(L\), since the minimum core quota is \(\gtrsim L^{1/4}/\ell^2\). Set \(\delta=c_0/(1+r_0)\). If the root's conjugate distance and each tree edge's conjugate distance are at most \(c\delta/r_0\), the triangle inequality places all rays within \(\delta\) of the root's real axis (Sec.~\ref{app:root-window}). Outside this neighborhood one such factor, even after multiplication by \(\prod_x b(m_x)\), bounds the contribution by \(\exp[O(r_0\ln L)-cL^{1/5}/(1+r_0)^4]=o(1)\), since \(m_x\le q\) and \(r_0\) is polylogarithmic.
+
+In the resulting chart put \(z_x=(1,\beta_x)/\sqrt{1+|\beta_x|^2}\) with \(|\beta_x|\le2\delta\), and choose the root phase so \(z_o^{\mathsf T}z_o\ge0\). At fixed root, a common real \(O(4)\) rotation aligns its real part with the first axis, giving \(\operatorname{Re}\beta_o=0\). It preserves every \(z_x^{\mathsf T}z_y\) and the Haar measures of the other vertices. The root orientation integrates to one. The squared conjugate distance is at least \((1-C\delta^2)|\bar\beta_x-\beta_y|^2\) by the affine-coordinate inequality in Sec.~\ref{app:root-window}. Summing with the \emph{internal} edge weights gives the real quadratic \((D_0-a)^{(o)}\) and imaginary quadratic \(D_0+a\); a loop of weight \(k\) contributes \(4k|\operatorname{Im}\beta_x|^2\). For the root radius \(R_o=|\operatorname{Im}\beta_o|\), Eq.~\eqref{eq:root-moment} gives the radial law \(d[(2R_o/(1+R_o^2))^3]\le24R_o^2dR_o\) near zero. Hence the root costs one fixed density factor. Each other vertex has density at most \(6/\pi^3\). The distance inequality bounds the integrand from above by a positive Gaussian. Extending its domain to Euclidean space preserves the upper bound, with a factor \((1-C\delta^2)^{-3(2r'-1)/2}\), where \(r'\le r_0\) is the number of nontiny vertices. With \(b(m)\le(m^3/6)e^{6/m}\), the \(\pi^3\) from each nonroot integral cancels its density and factorial. The inside contribution to \(2^n\Tr\omega^2\) is at most
+\[
+ C e^{C r_0\delta^2+6\sum_x m_x^{-1}}\,
+ \frac{\prod_x m_x^3}{[\det(D_0-a)^{(o)}\det(D_0+a)]^{3/2}} .
+\]
+The exponential prefactor is bounded since \(\min_x m_x\gtrsim L^{1/4}\) on good coverings. The null vector of \(D_0-a\) is constant, and that of \(I-\mathsf P\) has entries \(\sqrt{d_x/\sum_y d_y}\). Using the latter cofactor gives
+\begin{align*}
+ &\det (D_0-a)^{(o)}\,\det(D_0+a)\\
+ &\hspace{7mm}=\frac{2(\prod_x d_x)^2}{\sum_xd_x}
+                      \prod_{\nu\ge2}(1-\lambda_\nu^2).
+\end{align*}
+The superscript deletes the root row and column. The Catalan prefactor \(\mathrm{Cat}_{n/2}2^{-n}\le C(n+1)^{-3/2}\) absorbs \((\sum d_x)^{3/2}\) from the Gaussian integral. Consequently the full logarithmic comparison on a good covering is bounded by
+\begin{equation}
+ C+3\sum_x \frac{u_x}{d_x}
+    -\tfrac32\sum_{\nu\ge2}\ln(1-\lambda_\nu^2)+k_*\ln4.
+ \label{eq:sharp-cost}
+\end{equation}
+The outside-chart \(o(1)\) is absorbed since the multiplicative bound for the inside can be chosen at least one. By the absolute gap, the spectral sum costs at most \(C_g\Tr(\mathsf P^2)\). Equations~\eqref{eq:sharp-spectrum} and \eqref{eq:sharp-leaves} bound the conditional expectation of \eqref{eq:sharp-cost} by an absolute constant.
+
+The actual subcell twirl is independent of the covering at fixed \(\pi\). Its composition with the cover-dependent retained subgroup equals the actual twirl. Monotonicity for each covering followed by convexity thus bounds the second term in \eqref{eq:sharp-transfer}. On a failed quota, degree, or late-color event use \(K\ln2\) for the full-cover cost across the pulled-back cut. Under the joint law this \(K\) is precisely the final number of crossings. The crossing count is bounded by one plus the number of labels changing their original side. The triangle inequality in mean square and the sum of the square roots of the one-label crossing probabilities give \(\E K^2=O((1+L)^2)\) by the folded-walk tail. The total failure probability is at most \(L^{-10}+O_B(L^{-B})\) by averaging over the allowed permutations and including \(\mathcal F^c\). Cauchy--Schwarz thus gives a vanishing contribution under the joint law, uniformly in the length of the chain. We have proved \(\Gamma_A(\rho_s)\le C\).
+
+Finally the spin protocol gives the lower bound in \eqref{eq:sharp-full}. For a covering with \(K\) crossings the spin distribution is that of \(K\) maximally mixed qubits, so \(\E[(2j+1)^2\mid K]=1+3K\). The preceding crossing-count estimate and Jensen's inequality give \(\BD\le\tfrac12\ln(1+3\E K)\le\tfrac14\ln(1+s)+C\).
+
+For a direct lower bound in the joint diffusion limit, take the two intervals of \(\lfloor L\rfloor\) sites abutting the physical cut at the final time \(s\). Eventually both fit and \(N>C_{\rm len}L\). Every opposite-interval pair is at separation at most \(2L\). Equation~\eqref{eq:sharp-tag-low} gives a mean of at least \(cL\) dimers between the intervals. Applying the three-set deviation bound to the two intervals and their union gives \(K\ge c'L\) except with probability \(Ce^{-c''L}\).
+For \(k\) crossing spins write \(m_{k,j}\) for the multiplicity of spin \(j\). Each copy of every allowed spin contains one vector of magnetization zero for even \(k\), or \(1/2\) for odd \(k\). Since the probability of spin \(j\) is \((2j+1)m_{k,j}/2^k\), counting that magnetization subspace gives
+\[
+ \E[(2j+1)^{-1}\mid K=k]
+ =2^{-k}\binom{k}{\lfloor k/2\rfloor}\le C(1+k)^{-1/2}.
+\]
+Jensen therefore yields \(\E[\ln(2j+1)\mid K=k]\ge\tfrac12\ln(1+k)-C\). Averaging on the preceding event and using nonnegativity otherwise gives \(B_D\ge\tfrac12\ln L-C=\tfrac14\ln s-C\). Together with the uniform upper bound this proves the two-sided growth law. The more precise constant for the spin protocol is computed in main-text Eq.~\eqref{main:eq:protocol-constants}.
+
+This proof controls the entanglement of the complete state after discarding the swap history. The mutual information erased by a specified final one-sided twirl involves an additional classical-correlation term for which \eqref{eq:sharp-full} supplies no constant bound.

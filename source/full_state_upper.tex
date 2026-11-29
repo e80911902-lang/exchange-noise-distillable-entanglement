@@ -1,0 +1,72 @@
+\section{Classical entropy production for the short-side bound}\label{app:local}
+
+\subsection{Entropy production near a spatial interval}
+Let \(\mu_v\) be the law of the site permutation at rate-one time \(v\), starting at the identity. For a family \(\mathbf I=(I_g)_g\) of disjoint sets of sites, let \(T_{\mathbf I}\) average the left action of the group \(\prod_g S_{I_g}\). Sites outside the family are an inactive color. Write \(H_{\rm Sh}\) for Shannon entropy and define
+\begin{align}
+ F_{\mathbf I}^{\mathrm{cl}}(v)&=D(\mu_v\|T_{\mathbf I}\mu_v)
+                  =H_{\rm Sh}(T_{\mathbf I}\mu_v)-H_{\rm Sh}(\mu_v),
+ \nonumber\\
+ \delta_e^{\mathrm{cl}}(v)&=D(\mu_v\|\tau_e\mu_v),
+\end{align}
+where \(\tau_e\) is the transposition of the sites of bond \(e\). The first identity is conditional averaging over group orbits~\cite{caputo_parisi}. For \(v>0\) the law has full support, and \(D(\tau_e\mu_v\|\mu_v)=\delta_e^{\mathrm{cl}}(v)\) by involution. Independence and time-independent rates give \(\mu_{v+h}=\mu_h*\mu_v\), with the new increments multiplying on the left. Interchanging \(h\) and \(v\) in this semigroup identity also gives \(\mu_{v+h}=\mu_v*\mu_h\). Right convolution by \(\mu_h\) commutes with the left action of \(\tau_e\), so data processing gives
+\begin{equation}
+ D(\mu_{v+h}\|\tau_e\mu_{v+h})
+ \le D(\mu_v\|\tau_e\mu_v).
+ \label{eq:classical-bond-monotone}
+\end{equation}
+This monotonicity of the classical bond cost is the step that converts the moving-set integral below into an estimate at time \(s\).
+
+In the contribution of \(e\) to \(F'_{\mathbf I}\), put \(p=T_{\mathbf I}\mu_v\) and \(q=T_{\mathbf I}\tau_e\mu_v\). Differentiating the two entropies gives
+\begin{equation}
+ H_{\rm Sh}(q)-H_{\rm Sh}(p)+D(q\|p)-\delta_e^{\mathrm{cl}}(v).
+\end{equation}
+If both endpoints belong to the same active set, \(q=p\). For other edges use \(T_{\mathbf I}\tau_e=\tau_e T_{\tau_e\mathbf I}\) and \(D(q\|p)\le\delta_e^{\mathrm{cl}}(v)\). Consequently,
+\begin{align}
+ F'_{\mathbf I}&\le
+ (\mathcal L_{\rm col}F^{\mathrm{cl}})_{\mathbf I}
+ -\sum_{e:\,e\subseteq I_g\ {\rm for\ some}\ g}\delta_e^{\mathrm{cl}},\nonumber\\
+ (\mathcal L_{\rm col}f)_{\mathbf I}
+   &=\sum_e(f_{\tau_e\mathbf I}-f_{\mathbf I}).
+ \label{eq:local-moving}
+\end{align}
+The colored exclusion generator \(\mathcal L_{\rm col}\) moves the sets by the physical swaps. If \(\mathbf I_u\) follows this process, integrating the derivative of \(\E_{\mathbf I}F_{\mathbf I_u}^{\mathrm{cl}}(s-u)\) for \(0\le u\le s/2\) gives
+\begin{equation}
+ \int_0^{s/2}\E_{\mathbf I}
+ \sum_{e:\,e\subseteq I_g(u)\ {\rm for\ some}\ g}\delta_e^{\mathrm{cl}}(s-u)\,du
+ \le \E_{\mathbf I}F_{\mathbf I_{s/2}}^{\mathrm{cl}}(s/2).
+ \label{eq:local-duhamel}
+\end{equation}
+
+Let \(R_s=\lceil C_1\sqrt{s\ln(2+s)}\rceil\) with a fixed sufficiently large \(C_1\). For large \(s\) and any contiguous \(W\) of length at most \(R_s\), take two grids of length \(8r\) shifted by \(4r\), with \(r=\lceil4\sqrt s\rceil\). In each grid keep the cells meeting \(W\) and clip them to the chain. Every edge of \(W\) has both endpoints in one such initial cell at distance at least \(r\) from the exterior of the cell in the chain. For either endpoint the preimage at time \(u\) is a reflected walk. Folding the free walk bounds its displacement second moment by \(2u\), so both preimages are in that initial cell with probability at least \(1/2\) for \(u\le s/2\). Summing Eq.~\eqref{eq:local-duhamel} for the two grids and using monotonicity gives
+\begin{equation}
+ \sum_{e\subseteq W}\delta_e^{\mathrm{cl}}(s)\le\frac4s
+ \sum_{k=1}^2 \E_{\mathbf I^{(k)}}F_{\mathbf I_{s/2}}^{\mathrm{cl}}(s/2).
+ \label{eq:local-two}
+\end{equation}
+The entropy of each orbit is at most the logarithm of its group order. Thus \(F_{\mathbf I}^{\mathrm{cl}}\le\sum_g\ln(|I_g|!)\), and the right-hand side is at most \(C R_s\ln(2+s)/s\). We sharpen this estimate below.
+
+For fixed contiguous cells \(Q_i\) of length at most \(q\) covering a region \(W'\), let \(H_Q=\prod_i S_{Q_i}\), with \(F_{H_Q}^{\mathrm{cl}}\) the corresponding deficit. The adjacent-transposition log-Sobolev inequality at rate one per bond on a cell of length \(q\) has constant at least \(c/q^2\)~\cite[Theorem~2.12]{caputo_sohier}. Apply it to the square root of the density on each cell orbit. Each in-cell transposition preserves the orbit mass, so its relative entropy decomposes exactly over these orbits. The squared Hellinger distance \(\sum_x(\sqrt{p_x}-\sqrt{p'_x})^2\) is at most \(D(p\|p')\). Using commuting cell averages and data processing for the entropy increments gives
+\begin{equation}
+ F_{H_Q}^{\mathrm{cl}}(v)\le C q^2\sum_{e\subseteq W'}\delta_e^{\mathrm{cl}}(v).
+ \label{eq:local-cell-lsi}
+\end{equation}
+
+Choose \(W'\) to contain both initial families of cells and pad it by \(C_2\sqrt{s\ln(2+s)}\) on both sides, clipping at the chain ends. Its length is \(O(R_s)\). By the free-walk exponential moment \(e^{2v(\cosh\theta-1)}\), folding, and a union bound on \(O(R_s)\) tags, the probability any active color leaves \(W'\) at time \(s/2\) is \(O(s^{-2})\) for fixed large \(C_2\). On this event of containment use the moving cells \(J_g=I_g(s/2)\), a fixed grid of length \(q=\lfloor\varepsilon\sqrt s\rfloor\) clipped to \(W'\), and their intersection cells. The group \(H_R=\prod_{g,i}S_{J_g\cap Q_i}\) is a subgroup of \(H_M=\prod_g S_{J_g}\) and of \(H_Q\). Nesting and mixing over \([H_M:H_R]\) coset representatives give
+\begin{align}
+ F_{H_M}^{\mathrm{cl}}&\le F_{H_Q}^{\mathrm{cl}}+\ln[H_M:H_R]\nonumber\\
+ &\le F_{H_Q}^{\mathrm{cl}}+\sum_g |I_g|H_{\rm Sh}
+     \left(\left(\frac{|J_g\cap Q_i|}{|I_g|}\right)_i\right).
+\end{align}
+The last inequality is the multinomial coefficient bound. Use the full fixed grid for the allocation counts when taking expectations, which agree with the clipped counts on containment. By concavity of Shannon entropy, a group's mean allocation entropy is bounded by the entropy of the grid index of a uniformly chosen tag from that initial group. Relative to the grid index of the initial group's left endpoint, this index \(Y\) has second moment \(O_\varepsilon(1)\) since the initial group has length \(O(\sqrt s)\) and each tag has mean squared displacement at most \(s\). Comparing to the integer law \(Z^{-1}(1+i^2)^{-1}\), with \(Z=\sum_{i\in\mathbb Z}(1+i^2)^{-1}\), gives \(H_{\rm Sh}(Y)\le\ln Z+\ln(1+\E Y^2)\). The complement of containment contributes \(O(1)\) using the orbit size bound. Applying Eq.~\eqref{eq:local-cell-lsi} now gives
+\begin{equation}
+ \E F_{\mathbf I_{s/2}}^{\mathrm{cl}}(s/2)
+ \le C_\varepsilon R_s+C q^2\sum_{e\subseteq W'}\delta_e^{\mathrm{cl}}(s/2).
+ \label{eq:local-budget}
+\end{equation}
+
+Define \(M_{\mathrm{cl}}(s)=(s/R_s)\sup_{|W|\le R_s}\sum_{e\subseteq W}\delta_e^{\mathrm{cl}}(s)\), over contiguous intervals. A bounded number of length-\(R_{s/2}\) intervals cover the edges of \(W'\). This bound is independent of \(\varepsilon\). Equations~\eqref{eq:local-two} and~\eqref{eq:local-budget} give \(M_{\mathrm{cl}}(s)\le C_\varepsilon+C'\varepsilon^2 M_{\mathrm{cl}}(s/2)\). Choose \(\varepsilon\) so \(C'\varepsilon^2\le1/2\), then choose a large fixed \(s_0\) to ensure \(q\asymp\varepsilon\sqrt s\). The rough orbit bound following Eq.~\eqref{eq:local-two} bounds \(M_{\mathrm{cl}}\) on \([s_0,2s_0]\) uniformly. Iteration proves
+\begin{equation}
+ \sum_{e\subseteq W}\delta_e^{\mathrm{cl}}(s)\le C R_s/s
+ \qquad (|W|\le R_s,\ s\ge s_0).
+ \label{eq:local-production}
+\end{equation}

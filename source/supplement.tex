@@ -1,0 +1,424 @@
+\documentclass[aps,prb,reprint,amsmath,amssymb,longbibliography,nofootinbib,floatfix]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Supplemental material for logarithmic growth of distillable entanglement under exchange noise},
+            pdfsubject={Analytic proofs and finite-chain checks for exchange-noise distillation}}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\ED}{E_{\mathrm D}}
+\newcommand{\EN}{E_{\mathrm N}}
+\newcommand{\BD}{B_{\mathrm D}}
+\newcommand{\BN}{B_{\mathrm N}}
+\newcommand{\id}{\mathsf{id}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\externaldocument[main:]{main}[main.pdf]
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\begin{document}
+\title{Supplemental Material for Logarithmic growth of distillable entanglement under exchange noise}
+\input{authors}
+\date{November 22, 2026}
+\maketitle
+Section~\ref{app:sharp-cut-bound} proves the uniform additive bound for the complete unread state. Section~\ref{app:root-window} establishes the window and whole-chain entropy estimates used in that proof. The other sections give the transport lower bounds, the long-bond example, the short-side estimate, and the numerical and finite-size checks cited in the main text.
+
+\section{Proof of the propagator bound}\label{sec:propagator-proof}
+
+\subsection{Exclusion counting and conditional variance}
+Define \(\eta_i=\mathbf{1}_{\{\pi(i)\in A\}}\). The law of \(\eta\) starts from the deterministic occupancy \(f\) and is obtained by applying the random transpositions in reverse chronological order. The deterministic law is strongly Rayleigh, and each step is a partial symmetrization preserving that property, including \(p_\ell>1/2\)~\cite[Theorem 4.20]{bbl}. In particular the law is negatively associated~\cite[Theorem 4.9]{bbl}. Write
+\begin{equation}
+ \begin{aligned}
+ w_{ij}&=-\Cov(\eta_i,\eta_j)\ge0\quad (i\ne j),\\
+ \sum_{j\ne i}w_{ij}&=u_i(1-u_i)\le\tfrac14 .
+ \end{aligned}
+ \label{eq:lap}
+\end{equation}
+The identity follows from \(\sum_i\eta_i=|A|\). The covariance matrix is the Laplacian with weights \(w_{ij}\), and \(2\sum_{i<j}w_{ij}=H\).
+
+For measurement of \(M_A=\sum_{i\in A}S_i^z\), sample a configuration \(\sigma\) from the diagonal of \(\rho_0\) in the \(z\) basis, independently of \(\eta\). If \(U_\sigma\) is its up set, the outcome has the law
+\begin{equation}
+ M_A=|\eta\cap U_\sigma|-|A|/2 .
+ \label{eq:count}
+\end{equation}
+This is a calculation of measurement statistics, with no dephasing of the physical input. For fixed \(\sigma\) the generating polynomial for \(|\eta\cap U_\sigma|\) is obtained by setting variables in \(U_\sigma\) to \(z\) and the rest to 1 in the stable occupancy polynomial. The resulting polynomial has nonpositive real zeros. Factoring it gives a sum of independent Bernoulli variables, including deterministic terms~\cite[Proposition 2.1]{liggett}. The variance is
+\begin{equation}
+ v_\sigma=\sum_{i<j}w_{ij}\mathbf{1}_{\sigma_i\ne\sigma_j}.
+ \label{eq:v}
+\end{equation}
+Thus under the sampling of \(\sigma\), \(v_\sigma\) has the spectral law in \(\rho_0\) of \(R_z=\sum_{i<j}w_{ij}Q_{ij}(z)\), where \(Q_{ij}(\hat n)=(I-\sigma_i^{\hat n}\sigma_j^{\hat n})/2\) is the antiparallel-spin projector and \(\sigma_i^{\hat n}=2S_i^{\hat n}\) is a Pauli operator.
+
+\subsection{Rotation bound and graph decomposition}
+For a matching \(M\), set \(R_{M,\hat n}=\sum_{e\in M}Q_e(\hat n)\). In a pair's Cartesian triplet basis \(I-Q_e(\hat n)\) is the real plane projector \(P_{\hat n}=I-|\hat n\rangle\langle\hat n|\) and it vanishes on the singlet. Sec.~\ref{app:rotation} proves
+\begin{equation}
+ \left\|\E_{\hat n} P_{\hat n}^{\otimes k}\right\|
+ \le\min\!\left\{1,\sqrt{2\pi/(k+1)}\right\}.
+ \label{eq:plane}
+\end{equation}
+The axes are uniform on the real sphere. For \(x>0\), expand each exponential as \(e^{-xQ}=e^{-x}I+(1-e^{-x})(I-Q)\). The number \(k\) of plane factors then has a binomial law with \(|M|\) trials and success probability \(q=1-e^{-x}\). Rotation invariance, Eq.~\eqref{eq:plane}, and Jensen's inequality give \(\Tr\rho_0 e^{-xR_{M,z}}\le\sqrt{2\pi/[(|M|+1)q]}\), using \(\E[1/(k+1)]=[1-(1-q)^{|M|+1}]/[(|M|+1)q]\).
+
+The weights in Eq.~\eqref{eq:lap} decompose into matchings of comparable size. For a positive integer \(b\), put \(\lfloor 2b w_e\rfloor\) parallel copies of each edge in a multigraph. Its maximum degree is at most \(b/2\). Greedy edge coloring with \(b\) colors is possible since any edge has at most \(2(\Delta-1)\) incident competitors. Equalize the color class sizes by swapping two colors along an alternating path with a surplus whenever their sizes differ by at least two~\cite{dewerra}. Each color is a matching. Dividing by \(2b\) and taking a convergent subsequence of the empirical weights on the finite matching set gives
+\begin{equation}
+ R_z=\sum_M \lambda_M R_{M,z}/2 .
+ \label{eq:color}
+\end{equation}
+Here \(\lambda_M\ge0\), \(\sum_M\lambda_M=1\), and \(|M|\ge H-1\) for \(\lambda_M>0\). Indeed the mean color size tends to \(H\), and each size is at least the mean minus one. These matchings are auxiliary; they do not select or condition on physical swap histories.
+
+All \(z\)-axis terms are diagonal in the same basis. Applying scalar convexity of the exponential in Eq.~\eqref{eq:color} and using \(|M|+1\ge H\) gives, for \(H>0\) and \(W_\sigma=1+2v_\sigma\),
+\begin{equation}
+ \E e^{-xW_\sigma}\le\min\!\left\{1,\sqrt{\frac{2\pi}{Hx}}\right\}.
+ \label{eq:laplace}
+\end{equation}
+Here \(xe^{-2x}\le1-e^{-x}\). Rescale the Frullani integral \(\ln y=\int_0^\infty(e^{-x}-e^{-xy})\,dx/x\) by taking \(y=2\pi W_\sigma/H\). The integral with the upper envelope \(\min(1,x^{-1/2})\) in place of the second exponential is \(-\gamma_{\mathrm E}-2\). Hence \(\E\ln W_\sigma\ge\ln[H/(2\pi)]-\gamma_{\mathrm E}-2\).
+
+\subsection{Magnetization and spin}
+By rotation invariance \(M_A|j\) is uniform on the \(d_j\) magnetic levels. Add an independent \(U\) uniform on \([-1/2,1/2]\). Conditional on \(j\), \(|2(M_A+U)|\) is uniform on \([0,d_j]\), so
+\begin{equation}
+ \BD=1+\E\ln|2(M_A+U)|.
+ \label{eq:dither}
+\end{equation}
+For the conditional count at fixed \(\sigma\), the characteristic function has magnitude at most \(\exp[-v_\sigma(1-\cos\theta)]\). Fourier inversion bounds its point masses, and thus the density of \(M_A+U\), by \(b(v)=e^{-v}I_0(v)\le (1+2v)^{-1/2}\). To verify the last inequality, \(I_0'/I_0\) solves \(r'=1-r/v-r^2\) and starts at \(v/2+O(v^3)\). At the barrier \(r=2v/(1+2v)\) its derivative is \(-1/(1+2v)^2\), below that of the barrier. Integrating gives the bound on \(b(v)\). Among probability densities bounded by \(b\), the density \(b\,\mathbf 1_{|x|\le1/(2b)}\) minimizes the expectation of \(\ln|2x|\), by moving mass toward the origin. Equation~\eqref{eq:dither} therefore gives \(\BD\ge\frac12\E\ln W_\sigma\). Taking the larger of zero and the Frullani bound proves Eq.~\eqref{main:eq:log}. Also \(2v_\sigma\le H\) and \(\E(2v_\sigma)\ge H/3\) by the rotational mean of \(Q_e\), \(P_s+P_t/3\). The chord inequality for \(\ln(1+2v_\sigma)\) proves Eq.~\eqref{main:eq:all-h}.
+
+For the low-spin probability let \(q_m=\Prob(M_A=m)\). Uniformity at fixed \(j\) gives \(p_j=d_j(q_j-q_{j+1})\). For a threshold \(J_0\) on the allowed lattice,
+\begin{equation}
+ \sum_{j\le J_0}p_j=\Prob(|M_A|\le J_0)-d_{J_0}q_{J_0+1}.
+ \label{eq:telescoping}
+\end{equation}
+The unconditional mass function is even by rotation invariance. Symmetrizing each conditional mass function of \(M_A|\sigma\) under \(m\mapsto -m\) therefore preserves their average. The contribution of each symmetrized function to the right side of Eq.~\eqref{eq:telescoping} is at most one. Fourier inversion with \(|1-e^{i\theta}|\) bounds each adjacent difference in magnitude by
+\(\min\{1,(4/\pi)\int_0^1 e^{-2v_\sigma(1-u^2)}du\}\le(1+4/\pi)/W_\sigma\).
+Since \(\sum_{j\le J_0}d_j\le d_{J_0}^2\), the conditional contribution for \(d_{J_0}\le x\) is at most \(\min\{1,(1+4/\pi)x^2/W_\sigma\}\). This reasoning uses conditional mass functions, with no assignment of spin probabilities to a fixed \(\sigma\).
+Equation~\eqref{eq:laplace} with Laplace parameter \(1/(2w)\) gives \(\Prob(W_\sigma\le w)\le\sqrt{4\pi e\,w/H}\). Integrating \(\E\min(1,a/W_\sigma)=\int_0^1\Prob(W_\sigma\le a/q)\,dq\) at \(a=(1+4/\pi)r^2H\) proves Eq.~\eqref{main:eq:tail}. For \(H=0\) the event is empty.
+
+\subsection{Finite bound and Markov limit}
+Let \(G_{ij}=\Tr(\rho_0\,\mathbf{S}_i\cdot\mathbf{S}_j)\). This is a real positive semidefinite Gram matrix, with \(G_{ii}=3/4\) and \(G_{ij}\le1/4\) for \(i\ne j\) by the two-spin spectrum. Evaluating the squared spin of the random preimage of \(A\) gives
+\begin{align}
+ \E[j(j+1)]&=u^TGu+\Tr(G\Cov\eta)\nonumber\\
+ &=u^TGu+\tfrac34 H-\sum_{i\ne j}G_{ij}w_{ij}
+ \ \ge\ \tfrac12 H .
+\end{align}
+The last inequality allows positive spin correlations and uses \(\sum_{i\ne j}w_{ij}=H\). Since \(\ln(2j+1)/[j(j+1)]\) decreases for \(j>0\), Eq.~\eqref{main:eq:casimir} follows. Sec.~\ref{app:moment-example} gives a four-site program attaining equality in the moment bound. The low-spin tail uses the separate argument in Eqs.~\eqref{eq:laplace} and~\eqref{eq:telescoping}.
+
+Equation~\eqref{main:eq:generator} is the limit of single-edge steps, each with \(p=(1-e^{-2a\Delta t})/2\). Step approximation of the rates in \(L^1\) and the finite-dimensional product formula give convergence of the state and of \(P\). The bounds pass to the limit through \(p_j\) and \(H\). For the inclusive event in Eq.~\eqref{main:eq:tail}, first use \(r+\varepsilon\) in the approximants and then let \(\varepsilon\) tend to zero.
+
+\section{Transport, examples, and negativity bounds}
+\subsection{Transport on a diffusive chain}
+Let \(X\) be the displacement at time \(2s\) of the free walk with unit rate in each direction, where \(s=at\). Write \(d_{2N}(x)=\min_{m\in\mathbb Z}|x-2Nm|\). Folding a cycle of \(2N\) sites onto the open chain lifts a side of a single cut to an interval of length \(2|A|\). For a translation by \(x\), exactly \(\min\{d_{2N}(x),2b\}\) sites of this interval land in its complement. Each chain site has two lifts with the same folded transition law by symmetry of \(X\). Thus main-text Eq.~\eqref{main:eq:heat-content} gives
+\[
+ H=\tfrac12\E\min\{d_{2N}(X),2b\}.
+\]
+The infinite-line value \(H_\infty=\tfrac12\E|X|\) agrees with the folded count for \(|X|\le2b\) inside the expectation. Since \(\E X^2=4s\), \(0\le H_\infty-H\le\tfrac12\E[|X|\mathbf1_{|X|>2b}]\le s/b\). The central limit theorem and the second-moment bound give \(H_\infty\sim\sqrt{2s/\pi}\), hence the same asymptote for \(H\) when \(s\to\infty\) and \(b/\sqrt{s}\to\infty\). Main-text Eq.~\eqref{main:eq:log} then gives \(\ED\ge\tfrac14\ln s-O(1)\) for arbitrary total-singlet inputs.
+
+For a class of initially decoupled singlets there is also an upper bound on the protocol yield. Suppose \(A\) initially has spin zero and \(\|G\|\) stays bounded with system size; summable spin correlations are sufficient. Then \(f^TGf=0\) and \(Gf=0\). In the fixed-rate process,
+\begin{align}
+ \E[j(j+1)]&=\E[(\eta-f)^TG(\eta-f)] \nonumber\\
+ &\le \|G\|\E\|\eta-f\|^2
+  =2\|G\|C_{\mathrm{heat}}(t).
+\end{align}
+The last identity counts the expected occupancy changes on both sides. Since \(d_j^2=1+4j(j+1)\), Jensen's inequality gives
+\begin{equation}
+ \BD\le\BN\le\tfrac12\ln[1+8\|G\|C_{\mathrm{heat}}(t)] .
+ \label{eq:upper}
+\end{equation}
+For time-dependent rates the upper bound holds with \(C_{\mathrm{heat}}(t)\) replaced by \(\sum_{i\in B}u_i(t)\). Together with Eq.~\eqref{main:eq:log} this pins down \(\BD\) and \(\BN\) as \(\tfrac14\ln(at)+O(1)\) in the homogeneous diffusive window.
+
+\subsection{Formation and negativity bounds}
+For the adjacent-dimer input and a single cut, let \(D\) count occupied sites on the initially empty side in Eq.~\eqref{eq:count}. Conservation gives \(D\) holes on the initially occupied side. Each newly split dimer uses at least one of these \(2D\) sites. The initial crossing contributes at most \(\chi\), so \(K\le\chi+2D\) for every history. Each such covering has entanglement \(K\ln2\). The ensemble bound on entanglement of formation~\cite{bennett_mixed} and the triangle inequality for partial transpose give
+\begin{align}
+ \ED(\rho)&\le E_{\mathrm F}(\rho)\le(\ln2)\E K, \label{eq:full-ed}\\
+ \EN(\rho)&\le\ln\E 2^K\le\chi\ln2+\ln\E 4^D\nonumber\\
+          &\le\chi\ln2+3C_{\mathrm{heat}}(t). \label{eq:full-en}
+\end{align}
+
+The last bound uses the Poisson-binomial generating function and \(\E D=C_{\mathrm{heat}}(t)\). The finite-chain current is stochastically bounded by its free-line counterpart, by the height coupling in Sec.~\ref{app:current}. Applying the step-current asymptotic of Derrida and Gerschenfeld~\cite{derrida_current} with counting parameter \(\ln4\), we obtain
+\begin{align}
+ \limsup\frac{E_{\mathrm F}(\rho)}{\sqrt s}&\le(\ln2)\sqrt{2/\pi},
+ \nonumber\\
+ \limsup\frac{\EN(\rho)}{\sqrt s}&\le\frac1\pi
+       \int_{\mathbb R}\ln(1+3e^{-z^2})\,dz.
+ \label{eq:full-asympt}
+\end{align}
+The constants are approximately \(0.553051\) and \(0.947325\). Both bounds concern the original averaged state. The negativity upper bound holds uniformly in chain length as \(s\to\infty\). In the joint diffusion limit its order remains between the logarithmic lower bound \(\BN\) and the \(O(\sqrt{s})\) upper bound. The formation estimate uses that joint limit.
+
+\subsection{An initially unentangled input outside the covering mixture}
+Take two independent open four-spin antiferromagnetic Heisenberg chains and prepare each in its unique singlet ground state. Turn off the Hamiltonian and apply the exchanges on the joined eight-site chain. The initial product across the cut is not a classical mixture of valence-bond coverings. In each half the singlet-sector Hamiltonian for unit coupling has diagonal entries \(-3/2,0\) and off-diagonal magnitude \(\sqrt{3}/4\) in the adjacent-dimer singlet and orthogonal singlet basis. The ground energy is \(-(3+2\sqrt3)/4\); the largest squared overlap with a local covering is \((2+\sqrt3)/4\). A covering with \(k>0\) bonds across the cut has squared overlap at most \(2^{-k}\) with any product across that cut. Therefore the largest squared overlap with a global covering is \((7+4\sqrt3)/16<1\); purity rules out membership in the convex hull of their projectors.
+
+Figure~\ref{fig:quench} shows the representation yield and the two negativity quantities for a finite example. At \(t=0.4\), \(H=0.49143148\), Eq.~\eqref{main:eq:casimir} guarantees \(0.06591070\) nats, and \(\BD=0.27520686\) nats from the spin distribution of the evolved state. The many-particle calculation was cross-checked by exclusion counting for \(p_j\) at this point. The example illustrates the scope of the finite bound; no scaling fit is used. A product of such four-spin ground states along a longer chain, cut between clusters, is also outside the covering mixture: a covering crossing any cluster boundary could not equal this pure cluster product. Its \(G\) is block diagonal, with \(\|G\|\le3\) from the trace of each four-spin block. Hence this coherent family satisfies Eq.~\eqref{eq:upper} in the diffusive limit.
+
+\begin{figure}[htbp]
+ \includegraphics[width=\columnwidth]{quench.pdf}
+ \caption{Initially decoupled four-spin Heisenberg singlets, followed by exchange noise on the joined chain. The bond rates, from left to right, are \((0.7,1.1,0.4,1.3,0.8,0.5,0.9)\) in a common inverse-time unit. The spin measurement gives the yield \(\BD\) and the negativity bound \(\BN\). Here \(\EN\) is the logarithmic negativity of the averaged state. The lowest curve is Eq.~\eqref{main:eq:casimir}. The vertical guide marks \(t=0.4\).}
+ \label{fig:quench}
+\end{figure}
+
+\subsection{Sharpness and the independence assumption}
+The coefficient of \(\ln(1+H)\) cannot be increased uniformly. Use the adjacent lazy-swap construction of Angel and Holroyd~\cite{angelholroyd} to implement a uniform permutation on \(N\) sites, with \(N\) a multiple of four. An initially separable product of internal dimers becomes the maximally mixed singlet by Schur's lemma. For the balanced cut \(H=N/4\). The exact distillation formula for that state (Result~2 and Sec.~IV~C of Ref.~\cite{moharramipour}) yields \(\ED=\frac12\ln N+O(1)\). The logarithmic negativity has the same leading growth~\cite{moharramipour,sahu,livine}. This example uses exact shuffle probabilities, some above \(1/2\). For a connected fixed-rate chain the same limiting state is approached, so choosing a sufficiently late time for each size also gives sharpness, by continuity of \(\EN\) and \(\ED\le\EN\). Neither construction determines the actual diffusive-time growth.
+
+Independence matters beyond the one-particle kernel. Consider the initial state \(|s_{12}\rangle|s_{34}\rangle\) at the cut \(12|34\). Compare independent swaps on \(13,24\) at rate \(a\) each with simultaneous swaps \(P_{13}P_{24}\) at rate \(a\). The individual labels undergo exactly the same one-particle process. Every simultaneous event exchanges whole dimers and leaves the initial separable density matrix unchanged. Under independent swaps, exactly one edge has odd swap parity with probability \((1-e^{-4at})/2\); then both dimers cross and the triplet probability in \(A\) is \(3/4\). Hence \(\BD=\frac38(1-e^{-4at})\ln3>0\) at \(at>0\) in the independent process. A one-particle kernel alone does not characterize entanglement generation by correlated exchange histories.
+
+\section{Average of plane projectors}\label{app:rotation}
+For \(P_n=I-|n\rangle\langle n|\), Schur--Weyl duality reduces \(P_n^{\otimes k}\) to polynomial irreducible representations of \(GL(3)\). All Young diagrams with a third row vanish because \(P_n\) has rank two. For \(\lambda=(k-b,b)\), put \(s=k-2b\). The \(\lambda\) block is the Cartan component in \(\operatorname{Sym}^s(\mathbb C^3)\otimes\operatorname{Sym}^b(\wedge^2\mathbb C^3)\), generated by the highest-weight vector \(e_1^{\otimes s}\otimes(e_1\wedge e_2)^{\otimes b}\). The intertwining map can be chosen isometric on the unitary group and extends polynomially to \(P_n\). Using the Hodge identification \(\wedge^2 P_n=|n\rangle\langle n|\) for real \(n\), it suffices to bound the norm of the average on the entire product of symmetric powers.
+
+On the first factor, the projector on \(\operatorname{Sym}^s(n^\perp)\) resolves into \((s+1)\E_z|z^{\otimes s}\rangle\langle z^{\otimes s}|\), where \(z\) is a uniform complex unit vector in the plane~\cite[Prop.~6]{harrow}. On the second factor the projector has rank one with vector \(n^{\otimes b}\). The product is a continuous frame. Its frame operator has the same norm as its Gram kernel. Applying the Schur test to the latter bounds that norm by
+\begin{equation}
+ \frac{s+1}{1+s/2}
+ \sup_{\substack{\|w\|=1\\w\perp n_0}}
+ \E_n (1-|\langle w,n\rangle|^2)^{s/2}|n_0\cdot n|^b.
+ \label{eq:schur-row}
+\end{equation}
+Indeed the absolute overlap of \(w^{\otimes s}\otimes n_0^{\otimes b}\) with \(z^{\otimes s}\otimes n^{\otimes b}\) is \(|\langle w,z\rangle|^s|n_0\cdot n|^b\). Averaging over \(z\) gives the projection length of \(w\) into \(n^\perp\) to the power \(s\), times \(1/(1+s/2)\).
+
+For \(s\ge2\), convexity of \(u\mapsto(1-u)^{s/2}\) permits \(w\) to be taken real. In fact \(|\langle w,n\rangle|^2=n^T\operatorname{Re}(ww^\dagger)n\), and the real positive matrix is a convex sum of real rank-one projectors in \(n_0^\perp\). Then \(u=w\cdot n\) is uniform on \([-1,1]\), and \(n_0\cdot n=\sqrt{1-u^2}\cos\phi\) with uniform azimuth \(\phi\). The expectation is bounded by \(c_b\sqrt{\pi/[2(s+b+1)]}\), using the beta integral and log convexity of the gamma function, where \(c_b=\E_\phi|\cos\phi|^b\). The factor in front of the expectation in Eq.~\eqref{eq:schur-row} is at most two. For \(b=0\), \(s=k\) and \(c_0=1\). For \(b\ge1\), \(c_b\le2/\pi\) and \(k+1\le2(s+b+1)\), giving the same bound. For \(s=0,1\), use \(\E_n|n_0\cdot n|^b=1/(b+1)\) directly in Eq.~\eqref{eq:schur-row}. This proves Eq.~\eqref{eq:plane}; the additional bound of one follows by convexity.
+
+\section{Sharper guarantees for covering inputs}\label{app:dimer}
+For an initial fixed perfect singlet matching, the number \(k\) of crossing bonds after the program is \(\sum_{(i,j)\in M}\mathbf{1}_{\eta_i\ne\eta_j}\). Negative correlation gives \(\E k\ge H\). To see the variance bound, let \(D_e=\eta_i\eta_j\) and \(F_e=\eta_i+\eta_j-\eta_i\eta_j\) on each pair. The two sums satisfy \(D+F=|A|\), \(k=|A|-2D\). By negative association \(\Var D=\Var F\le[\sum_e(\Var D_e+\Var F_e)]/2\). The pairwise variance sum equals \(\Var\eta_i+\Var\eta_j-2p_{10}p_{01}\), where \(p_{ab}\) is the joint occupancy probability. This gives \(\Var k\le2H\). The conditional lower tail
+\begin{equation}
+ \Prob[k<(1-\epsilon)H\mid M]\le2/(\epsilon^2H)
+\end{equation}
+is uniform over matchings and therefore holds after mixing them, even though the unconditional variance bound need not hold.
+
+At fixed \(k\) the marginal on the crossing spins is \(I/2^k\), and the spin law is \(q_k(j)=(2j+1)[\binom{k}{k/2-j}-\binom{k}{k/2-j-1}]/2^k\) on the allowed spins. The rescaled dimension \((2j+1)/\sqrt{k}\) has the Maxwell limit of density \(\sqrt{2/\pi}\,y^2e^{-y^2/2}\) for \(y>0\). For example, rewriting \(q_k\) as \((2j+1)^2\binom{k}{k/2-j}/[(k/2+j+1)2^k]\) yields the density by Stirling's formula. The local binomial bound \(2^{-k}\binom{k}{k/2-j}\le c\,k^{-1/2}e^{-c'j^2/k}\) bounds the log integrand near zero by a summable \(y^2|\ln y|\) envelope, and controls the upper tail. This gives \(\E_{q_k}\ln(2j+1)=\frac12\ln k+1-\gamma_{\mathrm E}/2-\ln2/2+o(1)\), and \(\E_{q_k}(2j+1)\sim\sqrt{8k/\pi}\). Taking \(\epsilon=H^{-1/4}\) in the uniform lower tail and using these asymptotics for all \(k\ge(1-\epsilon)H\) yields
+\begin{align}
+ \liminf_{H\to\infty}(\BD-\tfrac12\ln H)
+    &\ge 1-\gamma_{\mathrm E}/2-\ln 2/2,\\
+ \liminf_{H\to\infty}(\BN-\tfrac12\ln H)
+    &\ge \tfrac12\ln(8/\pi).
+\end{align}
+These additive constants use the classical covering hypothesis and are not inferred for general coherent inputs.
+
+\subsection{An extensive unread rate from long initial bonds}\label{app:long-cover}
+At \(s=1\) consider \(N=2b\) with initial bonds \((i,i+b)\), \(1\le i\le b\). Partition each half from its left end into blocks of \(m=63\) sites and discard the remainder. In each pair of corresponding blocks both parties project onto the symmetric subspace of dimension \(d=m+1=64\) and keep joint successes.
+
+For a fixed swap history the state is a covering. If a singlet lies entirely inside the left block, the symmetric projection annihilates it. Otherwise, the left block marginal is \(I/2^m\), so its success probability is \(d/2^m\). The joint success probability, averaged over histories, is therefore \(p\le d/2^m\). Let \(G\) be the event that the clocks on the at most four boundary edges of the two blocks never ring. Its probability is at least \(e^{-4}\). On \(G\) all \(m\) bonds still join the two blocks, and permutations within them act trivially after projection. The joint success probability on \(G\) is \(d/2^m\), since the symmetric subspaces correspond under the spin flip on the singlet partners. The output on success is the same rank-\(d\) maximally entangled state \(\Phi_d\) for every history in \(G\). Thus the conditional state has fidelity with \(\Phi_d\) at least
+\begin{equation}
+ F\ge \frac{\Prob(G)d/2^m}{p}\ge e^{-4}>\frac1d,\qquad
+ p\ge e^{-4}d/2^m .
+\end{equation}
+The protocol uses only the local projection outcomes. The event \(G\) is used to bound their statistics.
+
+A \(U\otimes U^*\) twirl in the bases for \(\Phi_d\) gives an isotropic state of fidelity \(F\). Replacing it by \(I/d^2\) with a shared random choice lowers the fidelity to \(F_0=e^{-4}\). This gives a fixed two-way distillation rate \(r_0>0\) by the Horodecki--Horodecki criterion~\cite{horodecki_reduction}. In fact, for the state \(\alpha\Phi_d+\beta I\) with \(\beta=(1-F_0)/(d^2-1)\) and \(\alpha=F_0-\beta\), projection onto matching two-dimensional local subspaces gives fidelity \((2\alpha/d+\beta)/(2\alpha/d+4\beta)>1/2\) with \(\Phi_2\).
+
+For fixed \(b\), run the block-pair protocols in parallel on many independent copies of the full chain. Each pair uses its own success flags and has its usual marginal iid input. Let \(\Pi_j\) be the projector onto the pure target of the \(j\)th protocol. The inequality \(I-\prod_j\Pi_j\le\sum_j(I-\Pi_j)\) for commuting projectors gives joint infidelity at most the sum of the individual infidelities. Thus the rates add even for correlated block pairs. By the law of large numbers for the success flags in each pair,
+\begin{equation}
+ \ED(\rho_1)\ge \left\lfloor b/m\right\rfloor\, e^{-4}(d/2^m)r_0 .
+ \label{eq:long-cover-rate}
+\end{equation}
+The prefactor in Eq.~\eqref{eq:long-cover-rate} is a conservative yield per block from this protocol. For \(\ell=b\), the time and size factor in main-text Eq.~\eqref{main:eq:bounded-cover} at \(s=1\) is \(\ln 2\), so \(C_\ell=\Omega(\ell)\). The same protocol works for the mirror covering \((i,2b+1-i)\) by indexing the blocks on the right from the right end.
+
+\section{Crossing dimers and the step current}\label{app:current}
+Use rate-one time \(s=at\), place the cut at \((0,1)\), and initially occupy the sites \(x\le0\). Let \(\mathcal I\) contain the left endpoints of the initial dimers. In these coordinates they are even if \(\chi=1\) and odd if \(\chi=0\). The finite gradient \(g_i=u_i-u_{i+1}\) is the heat kernel on bonds killed at the ends, started at \(i=0\). On the line it is \(p_s(i)=e^{-2s}I_{|i|}(2s)\). Expanding each split indicator gives
+\begin{equation}
+ \E K=H+\sum_{i\in\mathcal I}(g_i^2+2w_{i,i+1}).
+ \label{eq:k-mean}
+\end{equation}
+
+For ordered pairs \(x<y\), the negative covariance \(w_{xy}\) starts at zero and evolves by the two-particle exclusion generator with an added source \(\mathbf 1_{y=x+1}g_x^2\). This follows by subtracting the two-particle evolution of \(\E\eta_x\eta_y\) from the equation for \(u_xu_y\): the missing inward jumps contribute \((u_x-u_{x+1})^2\) at adjacency.
+
+On the line the separation minus one is a reflected walk of bond rate two. From adjacency its return kernel is \(p_{2s}(0)+p_{2s}(1)\). The total source at time \(u\) is \(p_{2u}(0)\); hence the total adjacent covariance is the convolution of these two kernels. With \(F_z=1/\sqrt{z(z+8)}\) and \(q_z=(z+4-\sqrt{z(z+8)})/4\), its Laplace transform is \(F_z^2(1+q_z)=(z^{-1}-F_z)/4\). The alternating adjacency observable \(\mathbf 1_{y=x+1}(-1)^x\) is a two-particle eigenfunction with eigenvalue \(-2\). Its signed source is \(\sum_i(-1)^i p_u(i)^2=e^{-4u}\) by Fourier convolution. Therefore
+\begin{align}
+ \sum_i w_{i,i+1}&=\tfrac14[1-p_{2s}(0)],\nonumber\\
+ \sum_i(-1)^i w_{i,i+1}&=\tfrac12(e^{-2s}-e^{-4s}).
+\end{align}
+Using \(\mathbf1_{i\in\mathcal I}=[1+(2\chi-1)(-1)^i]/2\) on the line and summing the gradient squares and covariances gives
+\[
+ \E K-H=\tfrac14[1+p_{2s}(0)+2(2\chi-1)e^{-2s}].
+\]
+
+\textit{Finite-wall estimate.} Let \(d_{\rm w}\) be the distance from the cut to the nearer wall. The finite sum of adjacent covariances is at most \(1/4+O(s\sqrt{1+s}/d_{\rm w}^2)\). To see this, let \(A_i(\tau)\) be the probability of adjacency after time \(\tau\) for two exclusion particles started at \((i,i+1)\) on the finite chain. The symmetric two-particle generator and the covariance source give
+\[
+ \sum_i w_{i,i+1}(s)=\int_0^s\sum_i g_i(u)^2 A_i(s-u)\,du .
+\]
+For \(|i|\le d_{\rm w}/2\), couple the stirring labels to the line until either leaves the chain in the line process. The marginal-walk maximal inequality gives a discrepancy probability \(O((s-u)/d_{\rm w}^2)\). Since \(0\le g_i(u)\le p_u(i)\) and \(\sum_i p_u(i)^2=p_{2u}(0)\), the integrated near-source error is at most
+\[
+ \frac{C}{d_{\rm w}^2}\int_0^s\frac{s-u}{\sqrt{1+u}}\,du .
+\]
+For \(|i|>d_{\rm w}/2\), use \(A_i\le1\) and \(\sum_{|i|>d_{\rm w}/2}g_i(u)^2\le \|p_u\|_\infty\Prob(|Z_u|>d_{\rm w}/2)\), where \(Z_u\) is the free walk. Its second moment \(2u\) bounds the far-source integral by \(C d_{\rm w}^{-2}\int_0^s u/\sqrt{1+u}\,du\). Each error is \(O(s\sqrt{1+s}/d_{\rm w}^2)\). The remaining contribution is bounded by the free-line covariance sum, which is at most \(1/4\).
+
+The full gradient-square sum is at most \(p_{2s}(0)\). Both parity subsets in Eq.~\eqref{eq:k-mean} are bounded by the same full sums of nonnegative terms. As \(d_{\rm w}=b\) and \(H\sim\sqrt{2s/\pi}\), the finite-wall estimate gives main-text Eq.~\eqref{main:eq:crossing-ratio} for any single cut in the joint diffusion limit.
+
+To average the fixed-\(K\) spin asymptotics of Sec.~\ref{app:dimer}, put \(\epsilon=H^{-1/4}\). With probability at least \(1-2H^{-1/2}\) one has \(K\ge(1-\epsilon)H\). This event bounds \(\E\ln(1+K)\) from below by \((1-2H^{-1/2})\ln[1+(1-\epsilon)H]\), while Jensen bounds it above by \(\ln(1+\E K)\). Thus \(\E\ln(1+K)=\ln H+o(1)\). The difference between the fixed-\(k\) spin yield and \(\tfrac12\ln(1+k)\) is bounded for all \(k\ge0\) and tends to the Maxwell constant, so its mean tends to that constant. The same event and Jensen give \(\E\sqrt{1+K}/\sqrt H\to1\). The fixed-\(k\) mean dimension divided by \(\sqrt{1+k}\) tends to \(\sqrt{8/\pi}\). The terms from any fixed finite range of \(k\) contribute \(O(H^{-1/2})\) to the mean dimension scaled by \(\sqrt H\). These limits prove main-text Eq.~\eqref{main:eq:protocol-constants}.
+
+For the step-current comparison, extend the finite configuration by the original step \(f\) outside the chain. For either the finite or the free-line process set \(h_i=\sum_{x>i}(\eta_x-f_x)\). The step and conservation give \(h_i\ge0\), and \(h_0=D\). At an active bond \(i\), update \(h_i\) with a rate-two clock by choosing uniformly the low or high integer in the allowed interval
+\begin{multline}
+ [f_i+h_{i-1}-1,f_i+h_{i-1}]\\
+ {}\cap[h_{i+1}-f_{i+1},h_{i+1}-f_{i+1}+1].
+\end{multline}
+The update is the rate-one exchange, since both endpoints are allowed exactly when the occupations differ. The low and high choices are each increasing in the neighboring heights. Couple common clocks and choices inside the chain and keep the finite outside heights at zero. This preserves \(h_i^{\rm finite}\le h_i^{\rm line}\), proving the stochastic current bound used in Eq.~\eqref{eq:full-asympt}.
+
+To apply the step-current asymptotic at \(\omega=3\), the logarithmic generating function can be continued from its power series at zero. On finite chains it is a sum of \(\ln(1+\omega b_i)\) for Bernoulli parameters \(b_i\in[0,1]\). On compact subsets of \(\operatorname{Re}\omega>-1\) its modulus is bounded by a constant times \(\sum_i b_i=\E D\). The finite-volume limit at fixed \(s\) inherits this analytic bound by convergence of the local current and the normal-family theorem. In particular, the free-line log generating functions divided by \(\sqrt{s}\) are locally bounded. The fixed-order asymptotics of the Taylor coefficients in Ref.~\cite{derrida_current} identify the limit near zero, where the series is dominated by \(\E D/\sqrt{s}\) times \(\sum_{n\ge1}|\omega|^n/n\). Analytic uniqueness then gives the integral in Eq.~\eqref{eq:full-asympt} at \(\omega=3\).
+
+\subsection{Numerical checks in the diffusion window}\label{app:window-numerics}
+For \(N=128,256,512\) and \(\ell=1,2,4,8\), take the covering \(M_\ell\) formed by pairing the first \(\ell\) sites of each \(2\ell\)-site block with their partners at distance \(\ell\). The pairing probabilities are \(e^{vQ_2}\mathbf 1_{M_\ell}\) for the two-particle exclusion generator \(Q_2\). Summing over pairs straddling the cut gives \(\E K\). Table~\ref{tab:scaled-pair} tests the minimum over these regular coverings and the \(D_s=\sqrt{s}\) branch, with \(v\in\{s/4,s/2\}\) and \(y-x\le2\sqrt s\).
+
+\begin{table}[htbp]
+ \centering
+ \caption{Minimum of \(D_s\Prob[(x,y)\in M(v)]\) for the specified regular coverings in the \(D_s=\sqrt{s}\) branch.}
+ \label{tab:scaled-pair}
+ \begin{tabular}{rcccc}
+  \hline
+  \(s\) & \(\ell=1\) & \(\ell=2\) & \(\ell=4\) & \(\ell=8\)\\
+  \hline
+  \(16\)  & 0.0691 & 0.0791 & 0.0806 & 0.00590\\
+  \(64\)  & 0.0612 & 0.0638 & 0.0757 & 0.0785\\
+  \(256\) & 0.0575 & 0.0581 & 0.0613 & 0.0742\\
+  \hline
+ \end{tabular}
+\end{table}
+
+For \(N=256,512\) we sample 4096 independent step-occupancy histories per size at \(s=1,2,4,\ldots,256\). Conditional on the Poisson swap count in each interval, the ordered bonds are uniform independent draws. The sample means of \(K\) agree with the two-particle semigroup within 2.1 estimated standard errors. For adjacent dimers the largest sample variance divided by \(2H\) is 0.66. At \(N=8\) and \(s=1,4,16\) the sampled histogram agrees with the occupancy semigroup within 0.013 per bin. The histograms and seeds accompany the code.
+
+Table~\ref{tab:rate-asymptotes} compares the recorded and spin protocol yields at \(N=256,512\) for adjacent dimers with \(b=N/2\). The corresponding analytic limits are \(\sqrt{2/\pi}\) for \(\E K/\sqrt s\) and \(0.251923\) for \(\BD-\tfrac14\ln s\). The spin entries estimate the latter from the stored histograms.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Protocol diagnostics for the diffusion window. The spin-yield errors are two standard errors. Both sizes give the shown value of \(\E K/\sqrt{s}\) to six decimals. The \(s/b^2\) ratios are in order \(N=256,512\).}
+ \label{tab:rate-asymptotes}
+ \setlength{\tabcolsep}{3pt}
+ \begin{tabular}{@{}rcccc@{}}
+  \hline
+  & \multicolumn{2}{c}{\(\widehat B_{\mathrm D}-\tfrac14\ln s\)}
+  & & \\
+  \(s\) & \(N=256\) & \(N=512\) & \(\E K/\sqrt{s}\) & \(s/b^2\)\\
+  \hline
+   \(4\)   & \(0.3666\pm0.0106\) & \(0.3659\pm0.0106\) & \(0.929059\) & \(2^{-12},\,2^{-14}\)\\
+   \(16\)  & \(0.3175\pm0.0073\) & \(0.3153\pm0.0073\) & \(0.861944\) & \(2^{-10},\,2^{-12}\)\\
+   \(64\)  & \(0.2905\pm0.0048\) & \(0.2895\pm0.0048\) & \(0.829524\) & \(2^{-8},\,2^{-10}\)\\
+   \(256\) & \(0.2734\pm0.0033\) & \(0.2752\pm0.0033\) & \(0.813607\) & \(2^{-6},\,2^{-8}\)\\
+  \hline
+ \end{tabular}
+\end{table}
+
+\section{Leakage from the singlet sector}\label{app:leakage}
+Suppose the initial state has total-singlet weight at least \(1-\epsilon\). The exchanges preserve that weight. A common random spin rotation at the output is LOCC across the cut, leaves the singlet component unchanged, and removes its coherences with nontrivial total-spin sectors. Fix \(0<\delta<1\) and set
+\begin{equation}
+ d=\left\lfloor (\delta/K_1)\sqrt H\right\rfloor .
+\end{equation}
+For \(d\ge2\), measure the two local spins and, on a common outcome with \(r=d_j\ge d\), discard the multiplicities and convert the representation state to rank \(d\). On the singlet component, Alice can use Kraus operators \(M_S=\Pi_S/\sqrt{\binom{r-1}{d-1}}\), indexed by the size-\(d\) subsets \(S\) of the \(r\) Schmidt labels, where \(\Pi_S\) projects onto those coordinates. Each coordinate appears in \(\binom{r-1}{d-1}\) subsets, so \(\sum_S M_S^\dagger M_S=I_r\). Every outcome leaves a maximally entangled state on its subset. The parties communicate \(S\) and relabel its coordinates to obtain the same rank-\(d\) target. Other spin outcomes may output a product state. In the singlet component, Eq.~\eqref{main:eq:tail} gives success probability at least \(1-\delta\). Thus the deterministic output has fidelity (overlap) at least \((1-\epsilon)(1-\delta)\) with the target maximally entangled state. The lower bound also holds with arbitrary behavior in the nonsinglet component.
+
+Twirling that output to an isotropic state preserves the overlap and sets the marginal to \(I/d\). The one-way hashing bound~\cite{devetak_winter} yields
+\begin{equation}
+ \ED\ge(1-2\eta)\ln d-\ln2,\qquad
+ \eta=1-(1-\epsilon)(1-\delta).
+\end{equation}
+Indeed the output entropy is bounded by \(\ln2+\eta\ln(d^2-1)\). For fixed \(\epsilon<1/2\) and \(H\to\infty\), choosing \(\delta=1/\ln(1+H)\) gives a guaranteed rate at least \((1/2-\epsilon)\ln(1+H)-O(\ln\ln(1+H))\). The assumption here concerns leakage in the initial state; all subsequent exchanges preserve total spin.
+
+\section{Conditional pairing and exact upper bounds}\label{app:pairing}
+For mixtures of coverings, an alternative bound uses the conditional pairing distribution given the two internal matchings. Its second moment controls \(\ED\) and \(\EN\) independently of multiplicity positivity. A bounded mean log moment in the joint diffusion limit would give \(\ED=\tfrac14\ln s+O(1)\). For the homogeneous open chain with a balanced cut between adjacent dimers, integer envelopes for the entire pairing moment give the following all-time bounds.
+\begin{equation}
+ \begin{array}{c|cc}
+ N & \ED-\BD & \EN-\BN\\ \hline
+ 8 & 0.085 & 0.282\\
+ 12 & 0.080 & 0.277
+ \end{array}
+ \label{eq:full-finite}
+\end{equation}
+Entries are upper bounds in nats. The certificates control the full averaged state, including spin coherences, at these two sizes. The distillation column gives the upper correction to the spin yield in Fig.~\ref{main:fig:growth}.
+
+Group the coverings by the two internal matchings, with class probability \(p_c\). This fixes the endpoint sets of \(K_c\) crossing singlets. For a single class with \(K=K_c\), the crossing pairing is a permutation \(\pi\in\mathfrak S_K\) of conditional law \(\nu\). Discard the internal pure factors for the following class calculation. Let \(V_\nu\) be its crossing state and \(U\) that of the uniform pairing. If \(m_j\) is the multiplicity of \(j\) in \(K\) spins, put \(q_j=d_jm_j/2^K\), the \(j\) probability in each pairing, and let \(\chi_j\) be the character of its two-row \(\mathfrak S_K\) irrep. Schur orthogonality gives \(U_j=q_j|s_j\rangle\langle s_j|\otimes I/m_j^2\). Using \(U_j/d_j\) as the blocks of a Rains comparison, the relative entropy from \(V_\nu\) to that operator is \(\sum_j q_j\ln d_j+D(V_\nu\|U)\).
+
+The sandwiched R\'enyi divergence of order two upper bounds \(D(V_\nu\|U)\)~\cite[Theorem~7]{muller_lennert}. Its exponential has the two-permutation form
+\begin{align}
+ \Gamma(\nu)&=\|U^{-1/4}V_\nu U^{-1/4}\|_2^2\nonumber\\
+ &=\E_{\pi,\pi'\sim\nu}\left[
+    \left(\sum_j\sqrt{q_j}\,\chi_j(\pi^{-1}\pi')\right)^2
+    \right].
+ \label{eq:gamma}
+\end{align}
+The overlap of two pairing vectors after insertion of \(U^{-1/2}\) is the character sum, since each normalized multiplicity overlap is \(\chi_j/m_j\). Tensor products of two of the two-row representations embed in \((\mathbb C^4)^{\otimes K}\), so the character expansion of the square involves at most four-row diagrams. Define \(F=\sum_c p_c\Gamma(\nu_c)\). Mixing the Rains comparison operators over classes, including the local internal factors, gives
+\begin{equation}
+ \ED\le\BD+\sum_c p_c\ln\Gamma(\nu_c)\le\BD+\ln F .
+\end{equation}
+For negativity put \(T_K=\sum_j q_jd_j\), \(S_K=\sum_j d_j\sqrt{q_j}\), and \(\Delta=V_\nu-U\). The whitened difference \(U^{-1/4}\Delta U^{-1/4}\) has squared Hilbert--Schmidt norm \(\Gamma-1\). In its \(j,k\) block the representation part of the partial transpose has trace norm \(\sqrt{d_jd_k}\). The multiplicity part has trace norm at most \(\sqrt{m_jm_k}\) times its Hilbert--Schmidt norm, because its partially transposed matrix has dimension \(m_jm_k\). Restoring the two factors of \(U^{1/4}\) and applying Cauchy--Schwarz over \(j,k\) gives \(\|\Delta^\Gamma\|_1\le S_K\sqrt{\Gamma-1}\). Thus
+\begin{equation}
+ \|\rho^\Gamma\|_1\le e^\BN+G,\qquad
+ G=\sum_c p_c S_{K_c}\sqrt{\Gamma(\nu_c)-1},
+ \label{eq:full-moment-en}
+\end{equation}
+where \(e^\BN=\sum_c p_c T_{K_c}\).
+
+To certify Eq.~\eqref{eq:full-finite}, let \(A_K\) be the kernel matrix of the squared character sum in Eq.~\eqref{eq:gamma}. It is a Gram matrix, is entrywise nonnegative, and has row sum \(K!\) by Schur orthogonality. For a class weight vector \(w=p_c\nu_c\), its contributions to \(F,G\) are \(w^TA_Kw/(\sum w)\) and \(S_K\sqrt{w^T(A_K-\mathbf1\mathbf1^T)w}\), respectively. Both are convex and positively homogeneous since \(A_K\succeq0\) and \(A_K-\mathbf1\mathbf1^T\succeq0\). The norm \(e^\BN\) is linear in the covering weights. Therefore the bounds \(F\le f_0\) and \(G\le g_0 e^\BN\) pass from all powers of the lazy stochastic exchange matrix to their Poisson mixture.
+
+For \(N=8,12\), the first 178 and 707 powers, respectively, are checked by lower dyadic covering weights and upper dyadic kernels. The discarded weights are bounded using subadditivity of the two convex expressions. If \(M\) is the number of coverings, the remaining powers obey \(\max_i|M p_i-1|\le\epsilon\) for \(\epsilon\le1/16\), by stochastic contraction from the last checked interval. Subtracting the uniform component within each class and using \(\|A_K\|\le K!\) gives \(F\le1+\epsilon^2/(1-\epsilon)\) and \(G/e^\BN\le[\epsilon/(1-\epsilon)]\max_K S_K/T_K\) on this tail. The finite part gives \(F<1.088005,1.082674\) and \(G/e^\BN<0.324732,0.318643\), respectively. The archived integer outputs and reproduction instructions specify the rounding and residual bounds. A common nonnegative time-dependent scale on all bond rates gives the same bounds by a change of time.
+
+\section{Finite-chain multiplicity positivity}\label{app:ppt}
+If the diagonal multiplicity blocks are PPT, their contribution to Eq.~\eqref{main:eq:rains-spin} vanishes. Dephasing costs at most the Shannon entropy of \((p_j)\), as follows by recording \(j\) coherently in an environment and using the entropy triangle inequality. Adding a uniform unit-width dither to \(j\) and bounding the resulting differential entropy by that of a Gaussian gives \(C_j\le\frac12\ln[2\pi e(\Var j+1/12)]\). An all-size diagonal PPT result would therefore imply \(\ED\le\frac12\ln s+O(1)\) in the diffusion window. A uniform bound on the sum of both costs in Eq.~\eqref{main:eq:rains-spin} would give a uniform additive \(O(1)\) above \(\tfrac14\ln s\).
+
+Consider only the adjacent-dimer product input, balanced contiguous cut, and nearest-neighbor exchange generator with no Hamiltonian. Write \(X_{jj}\) for the unnormalized multiplicity factor multiplying the spin-\(j\) representation singlet. The tested positivity is \(X_{jj}^{\Gamma}\succeq0\), with \(\Gamma\) on the \(B\)-multiplicity factor. For \(N=8\), let \(a_i(t)\) be the rate on bond \((i,i+1)\) and set \(\Lambda(t)=\sum_{i=1}^{7}a_i(t)\). Positivity holds for all times if
+\[
+ \max_{1\le i\le 7}\left|\frac{7a_i(t)}{\Lambda(t)}-1\right|\le10^{-4}
+\]
+whenever \(\Lambda(t)>0\).
+
+The \(N=12\) all-time certificate covers equal spatial rates, including a common time-dependent scale. These are separate computer-assisted results for the diagonal blocks.
+
+For uniform rates, the valence matchings evolve by the nonnegative Poisson mixture of powers of \(P=[(N-1)I+\sum_b T_b]/[2(N-1)]\), where \(T_b\) permutes matchings by a nearest-neighbor exchange. At \(N=12\), there are 10395 matchings and the nonscalar multiplicity blocks have sizes 25, 81, and 25. In an integer highest-weight basis, their partial transposes are real local congruences of the physical matrices. For event numbers 0 through 24 the positivity checks use exact integer counts and elimination, allowing kernels. For event numbers 25 through 864 we round the weights down to dyadic integers and subtract the missing weight times a Gram norm bound before checking exact integer congruences for strict diagonal dominance. At event number 865 the certified \(\ell^1\) distance from uniform is below \(1/132\), the eigenvalue of each limiting block in an orthonormal basis. Stochastic contraction and the bound of one on the norm of each matching's partial transpose cover all subsequent events. The eight-site verification uses the full Bruhat-order certificate for \(j=0\), a finite-event margin and a contraction bound for \(j=1\), and scalar \(j=2\). The companion reproduction guide gives separate inputs and commands for each of these certificates and for Eq.~\eqref{eq:full-finite}.
+
+For the spin-dephased state in these regimes, positivity makes its partial-transpose trace norm exactly \(\sum_jp_jd_j\). For distillation from \(m\) copies, conditional on the spin sequence the norm is \(\prod_{\ell=1}^m d_{j_\ell}\), since the multiplicity factors have norm one under partial transpose. The fidelity with a target of rank \(D_m\) is at most this norm divided by \(D_m\)~\cite{vidal}, and at most one. The law of large numbers then gives vanishing fidelity above rate \(\E\ln d_j\), and the representation protocol attains all rates below it. Equation~\eqref{eq:full-finite} separately bounds the full-state gaps for uniform rates.
+
+\input{full_state_upper}
+
+\subsection{Finite checks of the local quantum estimates}\label{app:quantum-checks}
+We exponentiate the full adjacent-transposition generator on \(S_q\) for \(q=2,3,4\). Let \(\mu_{t_*}\) be its law from the identity at the integer time \(t_*\) in Table~\ref{tab:local-checks}. The kernel deviation \(\Delta_q=\max_\pi|q!\mu_{t_*}(\pi)-1|\) checks the \(0.9\)--\(1.1\) comparison. We then evaluate
+\begin{equation}
+ \frac{S(T_Q\rho)-S(\rho)}
+      {t_*\sum_{e\subset Q}D(\rho\|P_e\rho P_e)}
+\end{equation}
+using direct matrices for 48 positive-definite test states per size, with both a trivial reference and an idle qubit. The code uses real Gaussian Gram matrices shifted by \(0.1 I\) and normalized by their traces. The test states mix each matrix with its twirl using weights \(1,\tfrac14,\tfrac1{100}\) on the original matrix, with seed 2026110602. These finite checks compare the quantities in the proof of Lemma~1 of the main text.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Small-cell diagnostics. The last column gives the largest observed entropy ratio.}
+ \label{tab:local-checks}
+ \begin{tabular}{rccc}
+  \hline
+  \(q\) & \(t_*\) & \(\Delta_q\) & Maximum ratio\\
+  \hline
+  \(2\) & \(2\) & \(0.0183\) & \(0.1250\)\\
+  \(3\) & \(3\) & \(0.0998\) & \(0.0984\)\\
+  \(4\) & \(6\) & \(0.0903\) & \(0.0391\)\\
+  \hline
+ \end{tabular}
+\end{table}
+
+For main-text Eq.~\eqref{main:eq:quantum-purity}, we compare exact sphere moments, exact overlap-loop counts, and direct overlaps of the permuted singlet vectors. These methods agree to \(1.5\times10^{-14}\) in five cases with cell sizes at most four, including internal singlets, outside partners, and a singlet entirely outside the active space. We also enumerate 6521 nontrivial partitions of the band graphs with \(2\le r\le7\) and \(1\le h<r\), verifying that a partition into \(k\) parts crosses at least \(kh/2\) edges. The corresponding analytic estimates in Sec.~\ref{main:app:quantum-log} give the bounds at arbitrary size.
+
+\section{Four-site rate and sharp moment example}\label{sec:four-site}
+\subsection{Exact rate for the four-site cut}
+For the cut \(12|34\), use the singlet basis indexed by the common spin \(j=0,1\), choosing the phase of \(j=1\) so that \(P_{23}|0\rangle=|0\rangle/2+\sqrt3|1\rangle/2\). The internal swaps both act as \(\operatorname{diag}(-1,1)\). In this basis \(\rho_s=(I+x\sigma_x+z\sigma_z)/2\) starts at \((x,z)=(0,1)\). Conjugation by the three swaps gives \(\dot x=-9x/2+\sqrt3 z/2\) and \(\dot z=\sqrt3 x/2-3z/2\) in rate-one time. The solution is
+\begin{align}
+ x&=\tfrac12e^{-3s}\sinh(\sqrt3 s),\nonumber\\
+ z&=e^{-3s}\big[\cosh(\sqrt3 s)+\tfrac{\sqrt3}{2}\sinh(\sqrt3 s)\big].
+\end{align}
+Write \(h_2(p)=-p\ln p-(1-p)\ln(1-p)\). Since \(|A|=2\), the hashing and Rains bounds coincide by Eq.~\eqref{main:eq:two-site-exact} of the main text. This gives
+\begin{align}
+ \BD&=\tfrac12(1-z)\ln3,\nonumber\\
+ \ED-\BD&=h_2\!\left(\tfrac{1-z}{2}\right)
+       -h_2\!\left(\tfrac{1-\sqrt{x^2+z^2}}{2}\right).
+ \label{eq:four-site-gap}
+\end{align}
+The gap is positive for finite \(s>0\), since \(x\ne0\) and the binary entropy is strictly increasing on \([0,1/2]\). At late times the entropy expansion gives \(\ED-\BD\sim x^2/2\sim e^{-2(3-\sqrt3)s}/32\).
+
+\subsection{A sharp moment example for the propagator bound}
+\label{app:moment-example}
+Take triplets on pairs \(13,24\) coupled to a total singlet and set \(A=\{1,2\}\). Use two independent swaps with probability \(1/2\), one on each triplet pair, in the discrete program of Eq.~\eqref{main:eq:kernel}. Both swaps act as the identity on the state. Each label has \(u_i=1/2\), so \(H=1\), and \(w_{13}=w_{24}=1/4\) are the only nonzero weights on unordered pairs. They coincide with \(G_{13}=G_{24}=1/4\). Total spin zero gives \(u^TGu=0\), so \(\E[j(j+1)]=H/2\) and \(\Prob(j=1)=1/4\). This example attains the moment bound for general independent exchange programs.
+
+\input{diffusion_coefficient}
+
+\subsection{An all-time check of the full state through fourteen sites}\label{sec:class-max}
+Fix the two internal matchings. The class \(c\) consists of all bijections between the remaining \(k_c\) endpoints on either side. Write \(p_M\) for the probability of a covering, \(p_c=\sum_{M\in c}p_M\), and \(U_c\) for the uniform mixture within that class. The normalized conditional state is bounded in operator order by \([k_c!\max_{M\in c}p_M/p_c]U_c\) when \(p_c>0\). Both states have the spin law of \(k_c\) maximally mixed qubits. Dividing each spin block of \(U_c\) by \(d_j\) gives a feasible Rains comparison by the permutation argument in the main text. Writing this comparison as \(X_c\), one obtains \(D(\rho_c\|X_c)=\BD(\rho_c)+D(\rho_c\|U_c)\), with \(\BD(\rho_c)=B(k_c)\). Operator monotonicity of the logarithm bounds the last term by the logarithm of the order factor. Joint convexity and Jensen's inequality therefore give the full-state bound
+\begin{equation}
+ \ED(\rho)-\BD(\rho)\le\ln U(p),\qquad
+ U(p)=\sum_c k_c!\max_{M\in c}p_M .
+ \label{eq:class-max}
+\end{equation}
+
+For a homogeneous open chain the covering law is a Poisson mixture of powers of \(P=(I+\sum_e T_e/(N-1))/2\), where \(T_e\) swaps neighboring sites. The mean event count is \(2(N-1)s\). The functional \(U\) is convex. To check all powers with integer arithmetic, set \(Q=2^{47}\), \(W_0=Qp_0\) and \(W_{h+1}=\lfloor PW_h\rfloor\) entrywise. Stochasticity gives \(W_h\le QP^h p_0\le W_h+h\) entrywise. For \(M_N=(N-1)!!\) coverings, \(\sum_c k_c!=M_N\), so \(Q\,U(P^hp_0)\le U(W_h)+hM_N\). Once \(M_N(\max W_h+h)/Q\le65/64\), contraction of the maximum under \(P\) bounds \(U\) by \(65/64\) at every subsequent power. The archived integer sums cover every cut up to reflection for even \(2\le N\le14\). At \(N=14\) the tail begins at \(h=1527\). The largest upper bound across all sizes and cuts is \(179927088305362/2^{47}\), giving \(\ED-\BD<0.246\) nats at all times in this size range.
+
+\input{four_block_distillation}
+\input{sharp_cut_bound}
+\bibliography{sources}
+\end{document}

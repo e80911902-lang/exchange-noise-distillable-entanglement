@@ -1,0 +1,124 @@
+\section{The cell-graph spectrum and the full-state coefficient}\label{app:root-window}
+
+We sharpen the cell-merging estimate of main-text Sec.~\ref{main:app:quantum-log} for adjacent initial dimers. Use a time parameter \(u\), set \(L=\sqrt{u}\), \(D=\min(N,L)\) and \(q=\lfloor\varepsilon L/\sqrt{\ln(2+u)}\rfloor\). Take \(v\in[u/4,u/2]\) and a contiguous interval \(J\) of length \(w\ge D\). Split it into \(r=\lceil w/q\rceil\) nearly equal cells of sizes \(n_i\). The applications below have \(r=O_\varepsilon(\ln(2+u))\), or \(N\le u^{4/7}\). All estimates in this section are for sufficiently large \(u\) at fixed \(\varepsilon>0\).
+
+\subsection{Active spins and typical cell degrees}
+
+Write \(F_J^{\rm q}=S(T_J\rho_v)-S(\rho_v)\), and \(T_Q\) for the product of cell twirls. For one covering \(M\), let \(K\) count the bonds joining \(J\) to its exterior. All exterior singlets unconnected to \(J\) factor out under both twirls. The remaining \(w+K\) spins form a total singlet, including when a bond goes through the spatial cut. Both twirls preserve this singlet sector, of dimension \(m_{w+K,0}\le C2^{w+K}/(1+w+K)^{3/2}\). Nested conditional expectations, convexity of relative entropy, and \(S(\tau)\ge-\ln\Tr\tau^2\) give
+\begin{align}
+ F_J^{\rm q}-F_Q^{\rm q}
+ &=D(T_Q\rho_v\|T_J\rho_v)\nonumber\\
+ &\le \E_M D_M
+ \le \E_M\ln\!\left[m_{w+K,0}\Tr[(T_Q\rho_M)^2]\right].
+ \label{eq:active-purity}
+\end{align}
+Here \(D_M=D(T_Q\rho_M\|T_J\rho_M)=S(T_J\rho_M)-S(T_Q\rho_M)\). The first inequality follows by joint convexity before any purity estimate is made.
+For \(r=1\) the merging cost is zero. Otherwise \(q\le D,\ q/3\le n_i\le q\) and \(h=D/q\ge1\). Here \(h\) measures the band width in units of one cell. The integer index cutoff called \(h\) in the main text is \(\min(r-1,\lfloor D/q\rfloor)\). For \(i\ne j\), \(a_{ij}=k_{ij}\) is the number of dimers joining the two cells. Set \(a_{ii}=2k_{ii}\), where \(k_{ii}\) counts internal dimers, \(d_i=\sum_j a_{ij}\), \(H=\operatorname{diag}(d_i)\) and \(P=H^{-1/2}(a_{ij})H^{-1/2}\). In particular \(\sum_i(n_i-d_i)=K\).
+
+With probability at least \(1-Cr^2e^{-c q^3/u}\),
+\begin{align}
+ a_{ij}&\le Cq/h &&\text{for all }i,j,\nonumber\\
+ a_{ij}&\ge cq/h &&\text{for }|i-j|\le\lfloor h\rfloor .
+ \label{eq:typical-band}
+\end{align}
+For the lower means, all site pairs in the specified cells have separation at most \(2L\). Apply the pairing lemma in the main text, also to the \(\binom{n_i}2\) possible internal dimers. For the upper means, run two exclusion particles backwards from the two specified sites. If they land on an initial dimer they are adjacent. Their site means \(p_x\) obey \(\sum_x p_x=2,\ \max p_x\le C/D\). The last bound follows from the reflecting path's cosine heat modes with eigenvalues \(4\sin^2(\pi k/(2N))\ge4k^2/N^2\). Negative association bounds the adjacency probability by \(\sum_x p_xp_{x+1}\le C/D\). For each cell pair use the three split counts in main-text Eq.~\eqref{main:eq:quantum-pair-count}. Each has Bernstein variance proxy \(O(q)\), and for an internal count use \(2k_{ii}=n_i-K(Q_i)\). Deviations of order \(q/h\) thus have tail \(Ce^{-cq^3/u}\), since \(D^2\le u\). This proves Eq.~\eqref{eq:typical-band}. It implies \(cq\le d_i\le q\), also at the ends, because \(r\ge h\).
+
+\subsection{Two graph Laplacians}
+
+Write the eigenvalues of \(P\) as \(1=\lambda_1\ge\cdots\ge\lambda_r\). On the event in Eq.~\eqref{eq:typical-band},
+\begin{equation}
+ -\sum_{j=2}^r\ln(1-\lambda_j^2)\le C(1+r/h).
+ \label{eq:band-determinant}
+\end{equation}
+Indeed \(\Tr P^2\le Cr/h\) since \(a_{ij}/d_i\le C/h\) and \(\sum_i a_{ij}/d_j=1\). Divide the cell indices into \(B\asymp 1+r/h\) consecutive blocks of comparable lengths \(\asymp h\), with every pair in two successive blocks within the band. For \(h\ge8\) one may use blocks of maximum length \(\lfloor h/2\rfloor\), distributing the cells as equally as possible. For bounded \(h\) use singletons. The signless form \(\frac12\sum_{ij}a_{ij}(f_i+f_j)^2\) dominates \(c\sum_i d_i f_i^2\), by summing over each diagonal block. For a singleton the loop supplies this bound.
+
+For the difference form use edges inside and between consecutive blocks. With \(f_t^*\) the arithmetic mean in block \(t\), and \(t(i)\) the block containing \(i\), these edges give the lower bound
+\begin{equation}
+ cq\sum_i(f_i-f_{t(i)}^*)^2
+ +cqh\sum_{t=1}^{B-1}(f_{t+1}^*-f_t^*)^2 .
+\end{equation}
+The reference norm \(\sum_i d_i f_i^2\) is comparable to \(q\sum_i(f_i-f_{t(i)}^*)^2+qh\sum_t(f_t^*)^2\). Each function is uniquely specified by its block means and its zero-mean deviations within each block. In these coordinates the comparison form is the direct sum of the \(B\)-site path form and the identity on the deviations, with the weights just given. The min--max principle gives \(1-\lambda_j\ge c\min\{1,(j-1)^2/B^2\}\). The signless bound gives \(1+\lambda_j\ge c\). The eigenvalues near one therefore contribute at most \(O(B)+2\sum_{j=1}^{B}\ln(B/j)=O(B)\) to Eq.~\eqref{eq:band-determinant}. For the remaining eigenvalues each summand is at most \(C\lambda_j^2\).
+
+\subsection{Integration near the common real ray}
+
+Main-text Eq.~\eqref{main:eq:quantum-purity} gives \(2^{w+K}\Tr[(T_Q\rho_M)^2]\) as \(\prod_i\binom{n_i+3}{3}\) times the normalized Haar integral of \(\prod_{i\le j}|z_i^{\mathsf T}z_j|^{2k_{ij}}\) on \((\mathbb{CP}^3)^r\). The transpose in this expression links each ray to the complex conjugate of its neighbor. The loops select real rays. Fix a root \(o\) and put \(\delta=c_0/(1+r)\) for a small absolute \(c_0\). Choose the root phase so \(z_o^{\mathsf T}z_o\ge0\), and rotate its real part to the first coordinate by a real orthogonal transformation. Its real and imaginary parts are orthogonal. At \(z_o^{\mathsf T}z_o=0\), a null event, the phase choice is immaterial.
+
+Use the chordal projective distance \(\sqrt{1-|\langle z,z'\rangle|^2}\). If the root's distance from its conjugate and the conjugate distances along all consecutive cell pairs are at most \(c\delta/r\), all rays are within \(\delta\) of the root's real axis by the triangle inequality and conjugation invariance. Outside the latter neighborhood one loop or one of those bonds supplies a factor at most \(\exp[-c q/(h(1+r)^4)]\). Even multiplied by all the cell dimensions, its integral is \(o(1)\), since
+\begin{equation}
+ r\ln(2+q)=o\!\left(q/[h(1+r)^4]\right).
+ \label{eq:chart-range}
+\end{equation}
+This holds for \(r=O_\varepsilon(\ln(2+u))\), and for \(N\le u^{4/7}\) because then \(r=O_\varepsilon(1+u^{1/14}\sqrt{\ln(2+u)})\), \(q/h\gtrsim_\varepsilon\sqrt u/\ln(2+u)\).
+
+In this neighborhood write \(z_i=(1,x_i+{\rm i}y_i)/\sqrt{1+|x_i|^2+|y_i|^2}\) with \(x_i,y_i\in\mathbb R^3\) and \(x_o=0\). The Haar density at a nonroot vertex is at most \(6/\pi^3\). At the root, after integrating its real orientation, the radial measure is bounded by \(C|y_o|^2d|y_o|\) near zero. In fact the normalized complex Gaussian moment gives
+\begin{equation}
+ \E |z_o^{\mathsf T}z_o|^{2k}=\frac{k!}{(5/2)_k}.
+ \label{eq:root-moment}
+\end{equation}
+To see this, average the phases of four standard complex Gaussians \(g_j\) and use \(\sum_{\ell\ge0}\binom{2\ell}{\ell}x^\ell=(1-4x)^{-1/2}\). This yields \(\E|\sum_jg_j^2|^{2k}=4^k k!(2)_k\), while \(\E\|g\|^{4k}=(4)_{2k}\). The moments identify the beta law with parameters \(1,3/2\) on \([0,1]\). The distribution function of the root's conjugate distance at \(t\in[0,1]\) is \(t^3\). That distance is \(2|y_o|/(1+|y_o|^2)\). Orthogonal invariance in the remaining three coordinates thus allows integration against \(C\,d^3y_o\) on the root ball. Only one root incurs this constant.
+
+For two affine coordinates \(b_i=x_i+{\rm i}y_i\), the squared conjugate distance is at least \(|\bar b_i-b_j|^2/[(1+|b_i|^2)(1+|b_j|^2)]\), by Cauchy--Schwarz on their transverse components. With \(|b_i|\le2\delta\) the integrand is bounded by a Gaussian with quadratic exponent
+\[
+ -(1-C\delta^2)\sum_{\alpha=1}^3
+ \big[x_\alpha^{\mathsf T}(H-a)x_\alpha+
+      y_\alpha^{\mathsf T}(H+a)y_\alpha\big],
+\]
+where \(a=(a_{ij})\). The real root coordinate is omitted. Extending the integral to Euclidean space costs a scalar factor \(\exp[O(r\delta^2)]\) relative to the unit quadratic exponent. For the root minor \(L_o=(H-a)^{(o)}\), the exact Gaussian determinant is \([\det L_o\det(H+a)]^{-3/2}\) times \(\pi^{3(2r-1)/2}\). Every nonroot density \(6/\pi^3\) cancels the corresponding Gaussian power and the factorial \(6\) in \(\binom{n_i+3}{3}\). The remaining absolute prefactor is independent of \(r\), since \(\binom{n_i+3}{3}\le(n_i^3/6)e^{6/n_i}\) and \(r/q=O_\varepsilon(1)\) in Eq.~\eqref{eq:chart-range}.
+
+The normalized null vector of \(I-P\) has entries \(\sqrt{d_i/\sum d_j}\). Using its cofactor and the ordinary determinant of \(I+P\) gives
+\[
+ \det L_o\det(H+a)
+ =\frac{2(\prod_i d_i)^2}{\sum_i d_i}
+       \prod_{j=2}^r(1-\lambda_j^2).
+\]
+The omitted region contributes \(o(1)\) even to the purity multiplied by all cell dimensions. Since \(m_{w+K,0}\le 2^{w+K}\) and \(m_{w+K,0}\Tr[(T_Q\rho_M)^2]\ge1\), this term changes the logarithmic upper bound by at most \(o(1)\) after the inside estimate is enlarged to at least one. The dimension of the active singlet sector cancels the resulting factor \((\sum_i d_i)^{3/2}\), because \(\sum_i d_i=w-K\le w+K\). Equation~\eqref{eq:active-purity} on a good covering therefore costs at most
+\[
+ C+3\sum_i\ln(n_i/d_i)-\tfrac32\sum_{j=2}^r\ln(1-\lambda_j^2)
+ \le C(1+K/q+r/h).
+\]
+On a bad covering use \(D_M\le 2w\ln2\) directly: both averages preserve the exterior marginal, and \(S(J\mid J^c)\) lies between \(-w\ln2\) and \(w\ln2\). The failure probability in Eq.~\eqref{eq:typical-band} times this cost is bounded in both stated ranges. For any interval, \(\E K\le C D\): initially at most two dimers are split, and every new split requires a label to cross an interval boundary. Summing the folded-walk displacement tail over starting sites costs \(O(L)\) per boundary, while \(K\le N\). For the full chain \(K=0\) exactly. We have proved
+\begin{equation}
+ F_J^{\rm q}-F_Q^{\rm q}\le C(1+w/D+\E K/q).
+ \label{eq:root-merge}
+\end{equation}
+
+\subsection{Full-state consequences and the cost of a long window}\label{sec:whole-chain-entropy}
+
+For \(w=O(L\sqrt{\ln(2+u)})\), Eq.~\eqref{eq:root-merge} is \(O_\varepsilon(\sqrt{\ln(2+u)})\), since \(w\le N\) and \(D/q=O_\varepsilon(\sqrt{\ln(2+u)})\). Substitution into the moving-window recursion of the main text proves its size-independent bound.
+
+For \(J\) the whole chain let \(G(v)=\ln m_{N,0}-S(\rho_v)\). The full permutation average is the normalized singlet projector by irreducibility. Also \(-G'(v)=\sum_e D(\rho_v\|P_e\rho_vP_e)\). In Eq.~\eqref{eq:root-merge} take \(u=2v\). For \(v\ge v_0=\max(v_*,N^{7/4})\) the second range in Eq.~\eqref{eq:chart-range} applies. Take \(\varepsilon\) sufficiently small that the cell entropy coefficient is at most \(v/8\). Then
+\[
+ G(v)+\tfrac18vG'(v)\le C(1+N/\sqrt v).
+\]
+This also holds in the one-cell case. Integrating against \(8v^7\) gives \(G(s)\le C(1+N/\sqrt{s})+N\ln2\,(v_0/s)^8\). For \(s\ge \max(v_0,N^{15/8})\) the last term is bounded. The local whole-side twirl has Rains relative entropy \(\BD\) by main-text Sec.~\ref{main:app:short-side}. Its entropy increase is at most \(G(s)\), since the global twirl contains this local twirl. Thus \({\cal R}(\rho_s)-\BD(\rho_s)\le G(s)\), and this proves the finite-length branch of main-text Eq.~\eqref{main:eq:full-root-bound} in this range. For \(1\le s<N^{15/8}\), \(N/\sqrt{s}>s^{1/30}\) absorbs the size-independent square-root logarithm. Bounded times or sizes are covered by an absolute increase in the constant.
+
+There is also a lower bound on the raw window cost used by this proof. Let \(W\) have \(w\) consecutive sites and \(L=\sqrt{s}\ge1\). Divide part of \(W\) into \(m=\lfloor w/(2d)\rfloor\) blocks of size \(d=\lceil C_0 L\rceil\), where \(C_0\) is a sufficiently large absolute constant. Measuring \(S^z\) in a block \(V\) gives variance \(\E K(V)/4\le CL\): each internal singlet contributes zero and the split spins on a fixed covering are independent. With probability at least \(3/4\) half or more of the blocks have \(|S^z|\le c_1\sqrt L\), by Chebyshev and Markov for a sufficiently large fixed \(c_1\).
+
+In the permuted state \(T_W\rho_s\), the measured bit string on \(W\) is uniform at fixed total magnetization. After exposing any preceding blocks, at least half the window remains. For a population of size \(M\ge2d\), the probability of any specified count \(k\in[d/4,3d/4]\) in a size-\(d\) sample is at most \(C/\sqrt d\), uniformly in the population's number \(t\) of up spins. Indeed the ratio of successive hypergeometric probabilities as \(t\) increases places the maximum at \(|t-k(M+1)/d|\le1\). There \(p=t/M\) is bounded away from zero and one. Writing the probability as the product of two binomial masses of sizes \(d,M-d\), divided by the size-\(M\) binomial mass at its mean, proves the bound by Stirling's inequalities. Thus a block passes the magnetization test with conditional probability at most \(C(1+c_1\sqrt L)/\sqrt d\). Choose \(C_0\) to make this at most \(1/16\) and sum over subsets of at least half the blocks by testing a fixed half-subset at a time. The permuted event probability is at most \(2^m(1/16)^{m/2}\). Binary relative entropy and data processing now give
+\begin{equation}
+ S(T_W\rho_s)-S(\rho_s)\ge c w/\sqrt{s}-C .
+ \label{eq:window-cost-lower}
+\end{equation}
+Small \(m\) are included by adjusting \(C\). This lower bound already holds for the entropy increase of the marginal on \(W\), since the test acts within \(W\). For an unclipped \(w=\lceil C_1\sqrt{s\ln(2+s)}\rceil\), the raw entropy cost has order \(\sqrt{\ln s}\). The remaining question for distillation is how much of this entropy change represents correlations across the cut.
+
+\subsection{The cost of resolving the exterior partners}
+
+A related obstruction occurs already in a single diffusion length if the entropy is bounded separately for each covering. Let \(w=\lceil L\rceil\), \(N\ge3w\), and take the same cells and times as at the start of this section. Then for any such \(J\),
+\begin{equation}
+ \E_M D(T_Q\rho_M\|T_J\rho_M)\ge c\lfloor r/2\rfloor
+ \label{eq:resolved-cost}
+\end{equation}
+for sufficiently large \(u\) at fixed \(\varepsilon\). Here \(r\asymp\sqrt{\ln u}/\varepsilon\). At least one side of the complement has length at least \(w\). On this side choose an adjacent exterior interval of length \(\lfloor L/2\rfloor\). Each of its sites is within \(2L\) of every cell. The main-text pairing lemma gives at least \(c q\) expected bonds joining each cell to this interval. The three split counts in main-text Eq.~\eqref{main:eq:quantum-pair-count} have variance proxies \(O(L)\). Thus, with probability at least \(1-Cr\exp(-c q^2/L)\), each cell has at least \(\theta q\) partners in that exterior interval for a fixed \(\theta>0\). Let \(k_i\) count all its partners outside \(J\), including those elsewhere. Thus \(k_i\ge\theta q\) on this event.
+
+Fix such a covering and measure in the \(z\) basis. Write \(X_i\) for the magnetization of cell \(i\) and \(Y_i\) for the magnetization of its \(k_i\) exterior partners. Under \(T_Q\rho_M\) these measurements have the same law \(P\) as on the covering. The \(Y_i\) are independent sums of fair spins. For each \(i\), \(X_i=-Y_i+Z_i\) with \(Z_i\) independent of all exterior spins, since the other contributions to \(X_i\) come from singlets internal to \(J\). Pair successive cells \(i,j\) and retain the vector \(S\) of the sums \(Y_i+Y_j\), together with the singleton \(Y_r\) if \(r\) is odd. Under \(T_J\rho_M\), given the exterior outcomes, the bit string on \(J\) is uniformly permuted at total magnetization \(-\sum_iY_i\). Hence its cell measurements are conditionally independent of the individual \(Y_i\) at fixed \(S\). Relative entropy to any such conditionally independent law is at least \(I_P(X:Y\mid S)\). Independence of the different pairs' exterior spins given \(S\) and the chain rule yield
+\[
+ I_P(X:Y\mid S)\ge \sum_{(i,j)} I_P(X_i:Y_i\mid S).
+\]
+
+For one pair put \(U=[k_jY_i-k_iY_j]/[(k_i+k_j)\sqrt q]\) and \(V=X_i/\sqrt q\). Exchangeability of the exterior fair spins gives \(\E_P(U\mid S)=0\), while
+\[
+ \E_P UV=-\frac{k_i k_j}{4q(k_i+k_j)}\le-\theta/8 .
+\]
+Under the comparison law \(P_S P_{U|S}P_{V|S}\) the product has zero mean. Under either law \(\E[(UV)^2]\le C\) by Cauchy--Schwarz. Each marginal has a bounded fourth moment because it is a normalized linear combination of independent fair spins with sum of squared coefficients bounded by an absolute constant. Clipping \(UV\) at a sufficiently large fixed absolute value depending on \(\theta\) leaves an expectation difference of at least \(\theta/16\). Total variation and Pinsker's inequality therefore give \(I_P(X_i:Y_i\mid S)\ge I_P(U:V\mid S)\ge c_\theta>0\). Data processing and the preceding probability estimate prove Eq.~\eqref{eq:resolved-cost}.
+
+All uses of \(Z_i\) are within a single pair of cells at a time. The argument permits correlations between the noise variables of different cells. The exterior groups used by the measurement depend on \(M\). For the unread state the difference between the left side of Eq.~\eqref{eq:resolved-cost} and \(D(T_Q\rho_v\|T_J\rho_v)\) equals the loss of Holevo information about \(M\) from \(T_Q\) to \(T_J\), by expanding the entropy differences. This lower bound concerns the entropy cost of merging the same spatial cells on each covering. Section~\ref{app:sharp-cut-bound} bounds the convex relative-entropy functional \(\Gamma_D\) on the pulled-back cut. Equation~\eqref{eq:sharp-transfer} pays the entropy cost of the full color-bin twirl \(T_\pi\). For a covering \(M\), the subgroup twirl \(G_M\) permutes just the retained endpoints. Since \(T_\pi G_M=T_\pi\), one has \(\Gamma_D(T_\pi\rho_M)\le\Gamma_D(G_M\rho_M)\). Convexity allows this upper bound to be averaged over the unread coverings.

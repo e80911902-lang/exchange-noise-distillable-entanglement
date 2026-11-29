@@ -1,0 +1,259 @@
+\documentclass[aps,prb,reprint,amsmath,amssymb,longbibliography,nofootinbib,floatfix]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Logarithmic growth of distillable entanglement under exchange noise},
+            pdfsubject={Distillable entanglement of a spin chain under Poisson exchange}}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\ED}{E_{\mathrm D}}
+\newcommand{\EN}{E_{\mathrm N}}
+\newcommand{\BD}{B_{\mathrm D}}
+\newcommand{\BN}{B_{\mathrm N}}
+\newcommand{\id}{\mathsf{id}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\externaldocument[supp:]{supplement}[supplement.pdf]
+\begin{document}
+\title{Logarithmic growth of distillable entanglement under exchange noise}
+\input{authors}
+\date{November 22, 2026}
+\begin{abstract}
+Consider an open spin-\(1/2\) chain prepared in adjacent singlet dimers and subject to independent nearest-neighbor Poisson swaps at rate \(a\). With the swap record discarded, the distillable entanglement of the complete mixed state grows as \(\tfrac14\ln s+O(1)\) nats, with \(s=at\), whenever \(s\to\infty\) and both sides of the cut grow faster than \(\sqrt{s}\). For every chain length, single cut and time, measuring the total spin of either side attains the full distillation rate to within an absolute additive constant. Its yield in the diffusion limit is \(\tfrac14\ln s+0.251923\ldots+o(1)\). Resolving two intervals on either side gives a further gain with a strictly positive lower limit. The upper bound tracks the cut backwards through the last exchanges and controls all multiplicity sectors and their coherences with a graph of actual singlet bonds. A shared record identifies every crossing singlet and yields order \(\sqrt{s}\) nats. The leading logarithmic coefficient also holds for mixtures of coverings with a fixed initial bond-length cap.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Random exchanges can carry the two spins of a singlet to opposite sides of a cut. A shared swap record identifies which sites form the singlet and yields one Bell pair per crossing bond. After the record is discarded, the state is a mixture over partner assignments. How much entanglement can two parties distill directly from that mixed state?
+
+The homogeneous exchange dissipator is the zero-mean-coupling limit of stochastic Heisenberg exchange studied in spin transport~\cite{claeys}. Independent Poisson measurements of the singlet or triplet on each bond give the same generator upon discarding the outcomes and rescaling the rate. Moharramipour \textit{et al.}~\cite{moharramipour} studied this local channel in a periodic brickwork circuit. They computed the finite-time logarithmic negativity and obtained the exact distillation rate of the stationary maximally mixed singlet. Related equilibrium and steady-state results appear in Refs.~\cite{li_stationary,sahu,livine}. For the same swap dissipator and adjacent-singlet input used here, Zhang~\cite{zhang} studied the operator entanglement of the vectorized density matrix. Individual trajectories give another dynamical observable~\cite{majidy,mcculloch}.
+
+When does measuring the total spin on one side exhaust the distillable entanglement? Eisert \textit{et al.}~\cite{eisert_order} obtained the exact rate when the partners of a fixed set of shared Bell pairs are uniformly shuffled. Zeng~\cite{zeng} obtained equality with the spin yield for a solvable singlet Gibbs dimer chain and a lower bound from that yield for more general high-temperature chains. Mo \textit{et al.}~\cite{mo} showed that the protocol is optimal for singlet Gibbs states of an \(\SU\)-invariant Hamiltonian with no interaction across the cut. Such a state is diagonal in the shared spin, with product multiplicity states at fixed spin. Finite-time Poisson exchange can preserve coherence between different spins. Even at fixed crossing count the partner law generally depends on distance. Inserting a typical crossing count into the uniform-shuffle result suggests the logarithmic growth but leaves the extra distillable entanglement undetermined.
+
+We bound that additional distillable entanglement by an absolute constant for the unread state of adjacent dimers under homogeneous exchange, at every time, chain length and cut. The known spin protocol retains a maximally entangled representation singlet of dimension \(2j+1\) at each shared spin \(j\). Typical dimensions grow as \(s^{1/4}\) in the diffusion window. Resolving more local spins gives a strictly positive additional rate, so equality with the spin yield would miss a physical effect. Our propagator lower bound also applies to coherent total-singlet inputs under independent exchanges. For mixtures of coverings of uniformly bounded bond length we obtain the same leading coefficient in the diffusion limit.
+
+\section{Model and main results}
+\subsection{Exchange dynamics and entanglement measures}
+Let \(N\) be even and let \(\rho_0\) have support in total spin zero. Independent Poisson exchanges of the spin-\(1/2\) sites give the averaged evolution
+\begin{equation}
+ \dot\rho=\sum_{i<j} a_{ij}(t)(P_{ij}\rho P_{ij}-\rho),
+ \label{eq:generator}
+\end{equation}
+with nonnegative, locally integrable rates. Here \(P_{ij}=2\mathbf S_i\cdot\mathbf S_j+I/2\) is the spin swap. The coherent Hamiltonian is zero. Independent Gaussian exchange angles \(d\theta_{ij}=\sqrt{a_{ij}(t)}\,dW_{ij}\), with standard independent Wiener processes \(W_{ij}\), give the same dissipator~\cite{claeys}. Indeed, the averaged drift from \(e^{-iP_{ij}d\theta_{ij}}\) is \(-a_{ij}[P_{ij},[P_{ij},\rho]]/2\), which reduces to Eq.~\eqref{eq:generator} since \(P_{ij}^2=I\). The unread singlet--triplet map on one bond is \(\mathcal M=(\id+\Ad P_{ij})/2\). Poisson measurements at rate \(2a_{ij}\) therefore give the same averaged generator.
+
+Divide the sites into nonempty regions \(A\) and \(B\), and write \(f=\mathbf{1}_A\). We also consider discrete programs, with channels \(\Phi_\ell=(1-p_\ell)\id+p_\ell\Ad P_{e_\ell}\) for specified pairs \(e_\ell\) and probabilities \(p_\ell\in[0,1]\). The random choices are independent. Write \(\pi\) for the permutation taking initial labels to final sites. With columns indexed by initial sites, the single-particle propagator and transport parameter are
+\begin{align}
+ P&=B_m\cdots B_1,\qquad
+ B_\ell=(1-p_\ell)I+p_\ell T_{e_\ell},\nonumber\\
+ u&=P^{T}f,\qquad u_i=\Prob[\pi(i)\in A],
+ \qquad H=\sum_i u_i(1-u_i).
+ \label{eq:kernel}
+\end{align}
+Here \(T_{e_\ell}\) is the one-particle permutation matrix. For Eq.~\eqref{eq:generator}, \(P=P(t,0)\) solves \(\dot P=Q(t)P\), with \(Q_{ij}(t)=a_{ij}(t)=Q_{ji}(t)\) for \(i\ne j\) and zero column sums. The transpose in Eq.~\eqref{eq:kernel} gives the preimage of \(A\), so \(u_i\) is the forward arrival probability from site \(i\). The one-site spin marginals stay maximally mixed. The parameter \(H\) is calculated from the specified label transport.
+
+Let \(j\) be the outcome of measuring the total spin of \(A\) in the final state \(\rho\), \(d_j=2j+1\), and \(p_j=\Prob(j)\). In the total-singlet subspace, the matching spin-\(j\) representations of \(A\) and \(B\) contain a unique singlet. The corresponding block factors into that rank-\(d_j\) maximally entangled state and a state on the local multiplicities. Keeping the representation singlet and the classical outcome gives~\cite{moharramipour,zeng,mo,vidal}
+\begin{equation}
+ \begin{aligned}
+ \ED(\rho)&\ge\BD=\E\ln d_j,\\
+ \EN(\rho)&\ge\BN=\ln\E d_j\ge\BD .
+ \end{aligned}
+ \label{eq:protocol}
+\end{equation}
+Here \(\ED\) is the asymptotic distillation rate under ordinary local operations and classical communication (LOCC), with no symmetry constraint on those operations. For the negativity bound, the protocol produces a direct sum of spin singlets with orthogonal local flags. Its partial-transpose trace norm is \(\sum_jp_jd_j\), since that of a rank-\(d_j\) maximally entangled state is \(d_j\). This gives the bound on \(\EN=\ln\|\rho^{T_B}\|_1\) by LOCC monotonicity. Equation~\eqref{eq:protocol} does not require the multiplicity state to be separable or to have positive partial transpose.
+
+\subsection{Growth of the full mixed state's distillable entanglement}
+Consider a homogeneous open chain with adjacent singlet dimers \((1,2),(3,4),\ldots\) and independent Poisson swaps of common rate \(a>0\) on nearest-neighbor bonds. Set \(s=at\), \(b=\min(|A|,|B|)\) for a single cut, and let \(\chi\) be one if the cut splits an initial dimer and zero otherwise. Write \(\rho_s\) for the state averaged over the swap histories. A common time-dependent bond rate \(a(t)\) gives the same state at \(s=\int_0^t a(u)\,du\). With \(g_b(s)=\ln(1+\chi+\min\{s,\sqrt{s},b\})\), there are absolute constants \(c,C>0\) such that, for all \(s\ge0\),
+\begin{equation}
+ c g_b(s)\le\ED(\rho_s)\le\mathcal R(\rho_s)\le C g_b(s).
+ \label{eq:full-size}
+\end{equation}
+Here \(\mathcal R(\rho)=\inf_{X\ge0,\,\|X^{T_B}\|_1\le1}D(\rho\|X)\) is the Rains relative entropy~\cite{rains,wang_duan}, with \(\mathcal R\le E_R\). For a cut between dimers the short-time rate is \(\Theta(s)\) for \(0<s\le1\).
+
+\begin{theorem}[Uniform distillation bound]\label{thm:uniform-distillation}
+Prepare an even open spin-\(1/2\) chain in adjacent singlet dimers. Evolve it by independent nearest-neighbor Poisson swaps of common rate \(a>0\) and discard the record. For every single cut and every \(s=at\ge0\),
+\begin{equation}
+ 0\le \ED(\rho_s)-\BD(\rho_s)
+ \le E_R(\rho_s)-\BD(\rho_s)\le C ,
+ \label{eq:uniform-excess}
+\end{equation}
+where \(C\) is independent of the chain length, cut position and time. Here \(\BD\) is the total-spin yield in Eq.~\eqref{eq:protocol} and \(E_R\) is the relative entropy to normalized separable states.
+\end{theorem}
+The proof gives no numerical value for \(C\). Equation~\eqref{eq:uniform-excess} implies \(\ED(\rho_s)\le\tfrac14\ln(1+s)+C'\) at every size. In the joint diffusion limit \(s\to\infty,\ b/\sqrt{s}\to\infty\), Eq.~\eqref{eq:protocol-constants} gives \(\BD=\tfrac14\ln s+c_{\rm D}+o(1)\). Thus \(\ED(\rho_s)=\tfrac14\ln s+O(1)\) along every such sequence. Writing \(K\) for the number of crossing dimers, the transport lower bound below, \(H\asymp\min(\sqrt{s},b)\) for \(s\ge1\), and \(\E K\le\min(b,C(1+\sqrt{s}))\) yield
+\[
+ \ED(\rho_s)=\tfrac12\ln[1+\min(\sqrt{s},b)]+O(1).
+\]
+
+For \(b\ge\beta\sqrt{s}\) with any fixed \(\beta>0\), this gives \(\ED=\tfrac14\ln s+O_\beta(1)\) as \(s\to\infty\). The explicit constant \(c_{\rm D}\) above is for the spin protocol in the limit \(b/\sqrt{s}\to\infty\).
+
+\textit{Why the excess stays bounded.}
+An intermediate estimate in Sec.~\ref{app:quantum-log} gives
+\begin{equation}
+ 0\le\mathcal R(\rho_s)-\BD(\rho_s)\le C\sqrt{\ln(2+s)} .
+ \label{eq:full-logarithmic}
+\end{equation}
+Together with the spin yield this already fixes the leading coefficient \(1/4\) in the joint diffusion limit. The remainder comes from averaging all site permutations in a one-sided window wide enough to catch distant crossing partners. For an unclipped window of width \(w\asymp\sqrt{s\ln s}\), magnetization measurements within that side alone detect an entropy cost of order \(w/\sqrt{s}\), as shown in Eq.~\eqref{supp:eq:window-cost-lower} of the Supplemental Material~\cite{supplemental}. This cost includes information about where spins sit within one party's system.
+
+To prove Eq.~\eqref{eq:uniform-excess}, Supplemental Sec.~\ref{supp:app:sharp-cut-bound} bounds the entanglement left after factoring out the spin singlets. Its comparison cost \(\Gamma_A\) includes both coherence between distinct \(j\)'s and the mean relative entropy of entanglement in their multiplicity spaces. It obeys \(E_R\le\BD+\Gamma_A\) [Supplemental Eq.~\eqref{supp:eq:sharp-gamma}]. For long chains the local entropy budget from Eq.~\eqref{eq:quantum-recursion} selects an earlier time \(v<s\). Fix the independent permutation \(\pi\) of the last swaps and mark each earlier site by its \emph{final} side. A pair crosses the final cut exactly when its two marks differ, even if both sites lay to the left at time \(v\). Averaging permutations only within each mark in each small spatial cell defines \(T_\pi\). The entropy cost of this average on the unread state at \(v\) is \(O((\ln\sqrt{s})^{-3/2})\) at large \(s\) [Supplemental Eq.~\eqref{supp:eq:sharp-transfer} and the bound following it].
+
+For each earlier covering \(M\), account for every opposite-mark pair. Those reaching outside the window or joining two sparsely occupied groups are kept unaveraged at a cost of at most \(\ln4\) each. For typical late permutations their expected count vanishes as \(s\to\infty\). Retain additional singlets from \(M\) that connect the well-populated groups (Supplemental Fig.~\ref{supp:fig:cut-shells}). Any same-mark singlets left out are local at the pulled-back cut \(D=\pi^{-1}A\). The average \(G_M\) over selected endpoints in each well-populated marked cell satisfies \(T_\pi G_M=T_\pi\). Convexity and monotonicity at \(D\) give
+\[
+ \Gamma_D(T_\pi\rho_v)\le \E_M\,\Gamma_D(G_M\rho_M).
+\]
+This comparison uses the covering only in the proof. It incurs no cost for merging cells with known exterior partners, which can itself grow [Supplemental Eq.~\eqref{supp:eq:resolved-cost}]. In the retained graph the singlet dimension cancels the uniform mode. On typical coverings two spectral gaps keep the remaining eigenvalues away from \(\pm1\), and the two- and four-label pairing estimates bound the expected sum of their squares. Thus the \emph{total} logarithmic mode cost stays bounded in expectation as the number of cells grows [Supplemental Eqs.~\eqref{supp:eq:sharp-spectrum}--\eqref{supp:eq:sharp-cost}]. The crossing-count second moment controls exceptional events. For \(N=O(\sqrt{s})\) the entropy deficit from the maximally mixed singlet suffices, and for bounded times \(\Gamma_A\le(\ln2)\E K\le(\ln2)(1+2s)\). These estimates give the absolute additive bound in Eq.~\eqref{eq:uniform-excess}.
+
+Applying the intermediate graph estimate on all \(N\) spins gives, for \(s\ge1\),
+\begin{equation}
+ 0\le\mathcal R(\rho_s)-\BD(\rho_s)\le C(1+N/\sqrt{s}).
+ \label{eq:full-root-bound}
+\end{equation}
+The corresponding full-singlet entropy deficit for \(N=O(\sqrt{s})\) is used in the finite-length branch of the additive proof [Supplemental Sec.~\ref{supp:app:root-window}].
+
+The logarithmic order for \(s\ge1\) extends to initial mixtures of singlet coverings \(M_0\) whose bond lengths \(|i-j|\), \((i,j)\in M_0\), are bounded by a fixed integer \(\ell\) in lattice spacings. In the same homogeneous open chain and for all \(s\ge1\),
+\begin{multline}
+ c\ln(1+\min\{\sqrt{s},b\})\le\ED(\rho_s)\\
+ \le\mathcal R(\rho_s)\le C_\ell\ln(1+\min\{\sqrt{s},b\}).
+ \label{eq:bounded-cover}
+\end{multline}
+The lower constant is absolute, and the upper constant depends only on \(\ell\). Each such mixture also satisfies Eq.~\eqref{eq:full-logarithmic} with a constant \(C_\ell\). Hence the full-state leading coefficient is \(1/4\) at every fixed \(\ell\) in the joint diffusion limit. At early times there may be several initially crossing bonds. Section~\ref{sec:bounded-cover} controls this contribution and gives the cutoff for the cell estimates.
+
+For \(N=2b\) and initial bonds \((i,i+b)\), \(1\le i\le b\), the unread state across the central cut has \(\ED(\rho_1)\ge c_* \lfloor b/63\rfloor\) for an absolute \(c_*>0\). The upper bound \(\ED\le b\ln2\) follows from the local dimension. Thus at \(s=1\) this family has an extensive distillable rate, and setting \(\ell=b\) in Eq.~\eqref{eq:bounded-cover} gives \(C_\ell=\Omega(\ell)\). The protocol uses local total-spin projections on disjoint pairs of blocks, followed by two-way distillation within each pair [Supplemental Sec.~\ref{supp:app:long-cover}].
+
+The comparison with a shared record is operational. If the Poisson SWAP history gives covering \(M\) with probability \(p_M\), give each party a classical copy of \(M\). The resulting state is
+\begin{equation}
+ \omega_s=\sum_M p_M|\Psi_M\rangle\langle\Psi_M|
+                  \otimes |M,M\rangle\langle M,M|_{A'B'},
+ \label{eq:record-state}
+\end{equation}
+where \(\Psi_M\) is a product of singlets and \(\rho_s=\Tr_{A'B'}\omega_s\). Reading the flags gives \(K\) Bell pairs when \(M\) has \(K\) crossing dimers. The pure-state ensemble also gives the matching upper bound by entanglement of formation~\cite{bennett_mixed}. Thus \(\ED(\omega_s)=(\ln2)\E K\) at all times, with order \(\sqrt{s}\) in the joint diffusion limit. Figure~\ref{fig:growth} compares this benchmark with the spin yield and gives finite-size results for the full unread rate.
+
+\begin{figure*}[t]
+ \includegraphics[width=\textwidth]{growth_scaling.pdf}
+ \caption{Distillation rates and bounds for balanced cuts between initial dimers in the homogeneous open chain. (a) At \(N=512\), the shared-record rate is evaluated from the two-particle semigroup. The spin yield is estimated by \(\widehat B_{\mathrm D}\) from 4096 exclusion-process histories. Error bars are two standard errors of that estimator. The exact mean \(\BD\) lower bounds \(\ED(\rho_s)\). Dotted curves give the two protocol asymptotes. Panel (a) shows protocol yields. The upper edge \(\BD+C\) from Eq.~\eqref{eq:uniform-excess} depends on an unspecified constant. (b)--(d) Small-chain results. The shared-record rate is \((\ln2)\E K\) and the dashed curve is \(\BD\). Panel (b) gives the exact unread rate for \(N=4\). In (c) and (d), shading gives the rigorous interval \(\BD\le\ED(\rho_s)\le\min\{(\ln2)\E K,\BD+\delta_N\}\), with \(\delta_8=0.085\) and \(\delta_{12}=0.080\) nats.}
+ \label{fig:growth}
+\end{figure*}
+
+The choice of record matters already for a single application of \(\mathcal M\) on bond \(23\) to the four-site state \(|s_{12}s_{34}\rangle\), with cut \(12|34\). The two equiprobable random-SWAP branches have entanglements \(0\) and \(\ln4\), giving a recorded rate \(\ln2\). The singlet--triplet measurement has probabilities \(1/4\) and \(3/4\), with branch entanglements \(\ln4\) and \(\ln4-\tfrac12\ln3\), giving a recorded rate \(\ln4-\tfrac38\ln3\). Both implementations give the same unread state, whose spin-triplet weight is \(3/8\) and whose nonzero eigenvalues are \(3/4,1/4\). Its distillable entanglement from Eq.~\eqref{eq:two-site-exact} is
+\begin{equation}
+ \tfrac38\ln3+h_2(3/8)-h_2(1/4),
+ \label{eq:one-bond-unread}
+\end{equation}
+where \(h_2(p)=-p\ln p-(1-p)\ln(1-p)\).
+
+For sufficiently large \(s\) and \(b\le\sqrt{s}\), permutation averaging the entire shorter side gives
+\begin{equation}
+ 0\le\mathcal R(\rho_s)-\BD(\rho_s)
+ \le C b^2\sqrt{\frac{\ln(2+s)}{s}} .
+ \label{eq:short-side-gap}
+\end{equation}
+This bound applies to any initial total singlet on the same homogeneous open chain. In particular it is \(O(1)\) when \(b=O((s/\ln(2+s))^{1/4})\). For adjacent dimers Eq.~\eqref{eq:uniform-excess} gives \(\ED=\tfrac12\ln(1+b)+O(1)\) already at \(s\gtrsim b^2\), uniformly in the length of the longer side.
+
+\subsection{Propagator bounds for arbitrary singlet inputs}
+For every independent exchange program defined above, every initial total singlet and bipartition, and all \(r>0\) (see Table~\ref{tab:scope}),
+\begin{align}
+ \Prob\!\left[d_j\le r\sqrt H\right]
+    &\le \min\{1,K_1 r\}, \label{eq:tail}\\
+ \ED(\rho)\ \ge\ \BD
+    &\ge \tfrac12\ln(1+H)-C_0, \label{eq:log}\\
+ \BD &\ge \tfrac16\ln(1+H), \label{eq:all-h}\\
+ \BD &\ge \frac{H\ln(2J+1)}{2J(J+1)}. \label{eq:casimir}
+\end{align}
+Here \(K_1=2\sqrt{4\pi e(1+4/\pi)}<17.625\) and \(C_0=\frac12\ln(1+2\pi e^{\gamma_{\mathrm E}+2})<2.214\). Equation~\eqref{eq:log} is positive above \(H=2\pi e^{\gamma_{\mathrm E}+2}\simeq82.69\), while Eq.~\eqref{eq:all-h} is positive for every \(H>0\). At confidence \(1-\delta\), Eq.~\eqref{eq:tail} guarantees a heralded rank exceeding \((\delta/K_1)\sqrt H\) from one copy by measuring local spin and retaining the representation. Equation~\eqref{eq:casimir} uses \(J=\frac12\min(|A|,|B|)\) and also gives \(\Prob(j>0)\ge H/[2J(J+1)]\). An odd \(|A|\) gives \(\BD\ge\ln2\).
+
+\begin{table}[htbp]
+ \caption{Scope of the bounds. The homogeneous case uses an open chain, one cut, and independent nearest-neighbor swaps with a common bond rate. A common time-dependent rate is handled by the time change in Sec.~II\,B.}
+ \label{tab:scope}
+ \centering
+ \setlength{\tabcolsep}{4pt}
+ \begin{tabular}{@{}l p{0.31\columnwidth} p{0.43\columnwidth}@{}}
+  \hline
+  Bounds & Initial state & Exchange and cut\\
+  \hline
+  (\ref{eq:full-size}), (\ref{eq:uniform-excess}) & \raggedright Adjacent singlet dimers & \raggedright Homogeneous, \(s\ge0\)\tabularnewline
+  (\ref{eq:full-root-bound}) & \raggedright Adjacent singlet dimers & \raggedright Homogeneous, \(s\ge1\)\tabularnewline
+  (\ref{eq:bounded-cover}) & \raggedright Covering mixture, fixed cap \(\ell\) & \raggedright Homogeneous, \(s\ge1\)\tabularnewline
+  (\ref{eq:short-side-gap}) & Total singlet & \raggedright Homogeneous, large \(s\)\newline with \(b\le\sqrt{s}\)\tabularnewline
+  (\ref{eq:tail})--(\ref{eq:casimir}) & Total singlet & \raggedright Independent program,\newline any bipartition\tabularnewline
+  \hline
+ \end{tabular}
+\end{table}
+
+For fixed rates write \(C_{\mathrm{heat}}(t)=f^T(I-e^{tQ})f\). Symmetry and conservation give
+\begin{equation}
+ H=|A|-\|e^{tQ}f\|^2=C_{\mathrm{heat}}(2t).
+ \label{eq:heat-content}
+\end{equation}
+
+On the homogeneous open chain, \(H\asymp\min\{s,\sqrt{s},b\}\) by the reflected walk. Each newly split dimer requires a label to change side, so the covering bounds in Supplemental Secs.~\ref{supp:app:dimer} and~S2\,B give \(H\le\E K\le\chi+2C_{\mathrm{heat}}(t)\). This gives the order of the record benchmark in the diffusion window. Supplemental Sec.~\ref{supp:sec:propagator-proof} gives the proof of the general propagator bounds.
+
+\input{logarithmic_growth}
+
+\section{Diffusive constants and numerical evidence}
+\subsection{Diffusion constants at a single cut}
+Place a single cut anywhere in the open chain of adjacent dimers. Its parity determines whether one dimer crosses initially. Both parities have the same diffusive asymptote. The finite-wall covariance estimate in Supplemental Sec.~\ref{supp:app:current} gives
+\begin{equation}
+ \frac{\E K-H}{H}=O(s^{-1/2}+s/b^2)
+ \label{eq:crossing-ratio}
+\end{equation}
+in the joint diffusion limit. In particular, \(\E K\sim\sqrt{2s/\pi}\), giving the coefficient of the recorded rate in Eq.~\eqref{eq:record-state}. The variance bound \(\Var K\le2H\) in Supplemental Sec.~\ref{supp:app:dimer} then gives \(K/H\to1\) in probability. At fixed \(K\) the spin is that of \(K\) maximally mixed qubits. The Maxwell limit of \((2j+1)/\sqrt K\), together with the tail estimates there, gives
+\begin{align}
+ \BD &=\tfrac12\ln H+1-\tfrac12\gamma_{\mathrm E}
+               -\tfrac12\ln2+o(1), \nonumber\\
+ \BN &=\tfrac12\ln H+\tfrac12\ln(8/\pi)+o(1).
+ \label{eq:protocol-constants}
+\end{align}
+Thus \(\BD=\tfrac14\ln s+c_{\mathrm D}+o(1)\) and \(\BN=\tfrac14\ln s+c_{\mathrm N}+o(1)\), where \(c_{\mathrm D}=1-\gamma_{\mathrm E}/2-\tfrac14\ln(2\pi)\simeq0.251923\) and \(c_{\mathrm N}=\tfrac12\ln(8/\pi)+\tfrac14\ln(2/\pi)\simeq0.354460\). These constants apply whenever \(s\to\infty\) and \(b/\sqrt{s}\to\infty\). By Eq.~\eqref{eq:window-gap}, the same \(c_{\mathrm D}\) governs both \(\ED\) and the entanglement of formation after averaging over permutations in the one-sided window.
+
+\subsection{Distillation from spin coherence}
+There is a more selective upper bound on \(\ED\) for any singlet state. Denote the local spin pinching of \(\rho\) by \(\tau=\bigoplus_j p_j|s_j\rangle\langle s_j|\otimes\sigma_j\), with \(|s_j\rangle\) the representation singlet and \(\sigma_j\) the normalized multiplicity state. Define the spin dephasing entropy cost \(C_j(\rho)=S(\tau)-S(\rho)\), with \(S\) the von Neumann entropy. The Rains relative-entropy bound~\cite{rains,wang_duan} gives
+\begin{equation}
+ \ED(\rho)\le\BD+C_j(\rho)+\sum_jp_j\EN(\sigma_j).
+ \label{eq:rains-spin}
+\end{equation}
+For this, take the positive comparison operator
+\begin{equation}
+ T=\bigoplus_{j:p_j>0}
+ \frac{p_j |s_j\rangle\langle s_j|\otimes\sigma_j}
+ {d_j\|\sigma_j^\Gamma\|_1}.
+\end{equation}
+Its partial-transpose trace norm is one, as the blocks occupy orthogonal local spin sectors. Positivity of \(\rho\) ensures its support is contained in that of \(\tau\), and hence in that of \(T\). Evaluating \(D(\rho\|T)\) using \(\Tr(\rho\ln T)=\Tr(\tau\ln T)\) gives Eq.~\eqref{eq:rains-spin}.
+
+For \(|A|\le2\) every spin on \(A\) has multiplicity one. In this case \(S(\rho_B)=S(\tau)+\BD\), so the coherent information \(S(\rho_B)-S(\rho)\) attains the upper bound in Eq.~\eqref{eq:rains-spin} by one-way hashing~\cite{devetak_winter}. Hence
+\begin{equation}
+ \ED=\BD+C_j\qquad (|A|\le2).
+ \label{eq:two-site-exact}
+\end{equation}
+On the homogeneous four-site chain cut between the initial dimers, coherence between \(j=0\) and \(j=1\) makes this rate strictly above \(\BD\) at every finite positive time. Supplemental Sec.~\ref{supp:sec:four-site} gives the exact time dependence.
+
+This gain persists on arbitrarily long chains. Divide each side into two intervals and let \(\tau_4\) average site permutations independently within the four intervals. Measuring their four spins leaves each whole-side spin \(j\) with multiplicity one in the retained representation. The parties exchange the four outcomes and distill the remaining coherence between different \(j\)'s. With \(I_\omega=I(A:B)_\omega\), the original unread state obeys
+\[
+ \ED(\tau_4)=\BD+C_j(\tau_4)
+ \ \le\ \ED(\rho)\ \le\ \ED(\tau_4)+I_\rho-I_{\tau_4}.
+\]
+For the upper bound, local readouts on both states give the same joint law. A recovery bound limits the full-state rate by the quantum mutual information left after subtracting the mutual information of these readouts. Taking the two intervals next to the cut to have width \(\lfloor6\sqrt{s}/5\rfloor\), we obtain \(\liminf(\ED(\rho_s)-\BD)>3.18\times10^{-4}\) nats along every joint diffusion sequence. Cross correlations of the two outer spins give this conservative bound. On eight sites at the central cut and \(s=1\), taking one site next to the cut on either side gives \(0.419395<\ED(\rho_1)<0.420693\) nats, compared with \(\BD\simeq0.413285\). The worked example on Supplemental p.~\pageref{supp:ex:eight-central} identifies the data record and obtains the endpoints from Eqs.~\eqref{supp:eq:four-group-yield} and~\eqref{supp:eq:four-group-lift}.
+
+\subsection{Spin yields and finite-size distillation}\label{sec:finite-evidence}
+Evolve the step occupancy \(\eta=\mathbf 1_A\) by the rate-one exclusion process. By reversal of the homogeneous Poisson record, this occupancy has the law of the preimage of \(A\). Each initial pair \((2i-1,2i)\) contributes \(|\eta_{2i-1}-\eta_{2i}|\) to \(K\). Its distribution gives both \(\ED(\omega_s)=(\ln2)\E K\) and \(\BD=\E B(K)\), where \(B(k)\) is the mean of \(\ln d_j\) for \(k\) maximally mixed spins. In Fig.~\ref{fig:growth}(a) the sample mean \(\widehat B_{\mathrm D}\) estimates \(\BD\). We compute \(\E K\) independently by summing the pairing probabilities for all final pairs that straddle the cut. The dotted curves are \((\ln2)\sqrt{2s/\pi}\) and \(\tfrac14\ln s+0.251923\). Supplemental Sec.~\ref{supp:app:window-numerics} compares both sizes to the asymptotes. The numerical comparison concerns the protocol yields. The uniform upper bound for \(\ED(\rho_s)\) follows from the analytic proof in Supplemental Sec.~\ref{supp:app:sharp-cut-bound}.
+
+For \(N=4,8,12\) we evaluate the distribution of \(K\) by exponentiating the occupancy generator and cross-check it by evolving the full covering distribution. The \(N=4\) unread curve uses the exact time dependence of Eq.~\eqref{eq:two-site-exact}. For \(N=8,12\) the all-time pairing-moment certificates in Supplemental Eq.~\eqref{supp:eq:full-finite} give intervals for the complete state, including spin coherences. At \(N=12\) and \(s=1\) the shared-record rate is approximately \(0.6970\) nats and the unread upper edge is approximately \(0.4933\) nats. A separate integer bound gives \(\ED(\rho_s)-\BD(\rho_s)<0.246\) nats for every cut and all \(s\ge0\) at every even \(N\le14\) [Supplemental Sec.~\ref{supp:sec:class-max}].
+
+\section{Discussion}
+In the joint diffusion limit the complete unread state yields \(\tfrac14\ln s+O(1)\) nats, while a shared swap record yields \((\ln2)\sqrt{2s/\pi}\,[1+o(1)]\). The spin measurement locates the full rate within a bounded interval for arbitrarily long chains. Resolving a second interval on each side gives a strictly positive additional yield. These bounds leave open whether the excess converges and, if it does, its value. A magnetization measurement within one side detects a square-root-logarithmic entropy cost of averaging an entire long window [Supplemental Eq.~\eqref{supp:eq:window-cost-lower}]. The cut-dependent averages used in Eq.~\eqref{eq:uniform-excess} avoid that extensive sequence of local costs. The mutual information erased by a fixed single-sided spatial average can include classical correlations in the spin multiplicities. Its uniform boundedness remains a separate question.
+
+A fixed upper bound on the initial singlet lengths suffices for the local pairing estimate and the control of dimers missed by the averaging window. The long-bond example shows that the same local noise can leave an extensive supply of distillable entanglement already present in the input. The homogeneous path gives the reflected-walk estimates, and the classical entropy argument uses the convolution of time-homogeneous increments. The propagator lower bound extends to coherent inputs and inhomogeneous independent rates. The Supplemental Material gives a finite coherent-quench example, pairing-moment bounds, and finite-size positivity certificates.
+
+The model has a direct exchange-control interpretation. For an isolated bond with Hamiltonian \(J(t)\mathbf S_i\cdot\mathbf S_j\), a pulse of area \(\int J(t)\,dt/\hbar=\pi\) gives a swap up to phase, as used in two-electron spin control~\cite{petta_exchange}. Ideal instantaneous pulses at independent Poisson times realize Eq.~\eqref{eq:generator}. The spin yield can be inferred from the probability \(q_m\) of subsystem magnetization \(m\). Rotational invariance gives \(p_j=(2j+1)(q_j-q_{j+1})\) on the allowed spin lattice [Supplemental Sec.~\ref{supp:sec:propagator-proof}]. This distribution determines the certified rate \(\BD\) without access to the swap record. These observables characterize the ideal singlet-preserving model.
+
+\paragraph{Data availability.}
+The accompanying file \texttt{reproducibility.zip} contains the data and programs for the figures, crossing histograms and random seeds, the finite-chain certificates, and the exact checks of the spin and graph identities. Its README identifies the files and commands for reproducing these results.
+
+\paragraph{AI-assisted methods and writing.}
+OpenAI Codex (GPT-6) and Anthropic Claude Code (including Sonnet~5.5 and Opus~5.5) assisted with literature searches, derivations, counterexample searches, verification code, manuscript drafting and critical reading. An earlier draft also received a critique in ChatGPT on November 8, 2026 (model version unrecorded). The research brief specified the all-size distillation bound and called for searches for counterexamples on the physical Poisson chain. Checks included comparison with primary sources, independent evolution of the covering and occupancy distributions, and exact spin-counting and graph identities in Mathematica.
+
+\nocite{liggett,dewerra,angelholroyd,derrida_current,muller_lennert,brandao_recovery,caputo_parisi,horodecki_reduction}
+\bibliography{sources}
+\end{document}

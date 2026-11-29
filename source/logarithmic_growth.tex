@@ -1,0 +1,228 @@
+\section{Local entropy production for the full-state bound}\label{app:quantum-log}
+
+For a set of sites \(I\), let \(T_I\) uniformly average conjugations by its site permutations. Define the quantum entropy deficit \(F_I^{\mathrm q}(v)=S(T_I\rho_v)-S(\rho_v)\) and the bond cost \(\delta_e^{\mathrm q}(v)=D(\rho_v\|P_e\rho_v P_e)\). At positive times the state has full support in the total singlet sector because the permutation law has full support and the singlet multiplicity representation is irreducible. All twirls preserve this support. Use the length \(R_s=\lceil C_1\sqrt{s\ln(2+s)}\rceil\) with a sufficiently large absolute \(C_1\).
+
+We average permutations in a window of at most \(R_s\) sites on one side of the cut. Lemma~\ref{lem:cell-entropy} bounds the entropy produced inside a small cell by local entropy production. Singlets joining different cells define a weighted graph. Its eigenvalues control the extra cost of averaging over the entire window [Eq.~\eqref{eq:graph-entropy}]. An auxiliary exclusion process transports this estimate to the final window and closes Eq.~\eqref{eq:quantum-recursion}. The resulting \(O(\sqrt{\ln(2+s)})\) bound lifts the spin-protocol comparison to the complete density matrix.
+
+\subsection{Quantum entropy production on a contiguous cell}
+
+\begin{lemma}[Cell entropy budget]\label{lem:cell-entropy}
+Let \(Q\) be a path of \(q\) sites with rate one per adjacent swap, and let \(T_Q\) average the site permutations of \(Q\). For every density operator \(\rho\) on the spins of \(Q\) and any finite idle reference,
+\begin{multline}
+ S(T_Q\rho)-S(\rho)=D(\rho\|T_Q\rho)\\
+ \le Cq^2\ln(2+q)\sum_{e\subset Q} D(\rho\|P_e\rho P_e).
+ \label{eq:quantum-cell}
+\end{multline}
+Here \(C\) is absolute, and \(T_Q\) and \(P_e\) act trivially on the reference.
+\end{lemma}
+
+For the full interchange process on \(S_q\), with \(q\ge2\), each path edge swaps the two labels at rate one. Let \(\nu\) be the uniform law and \(\tau_e\) the adjacent transposition on edge \(e\). Theorem 2.12 of Ref.~\cite{caputo_sohier} gives
+\begin{align}
+ \operatorname{Ent}_\nu(g^2)&\le C_{\mathrm G}q^2\mathcal E_q(g,g),\nonumber\\
+ \mathcal E_q(g,g)&=\tfrac12\sum_{e\subset Q}\E_\nu[(g\circ\tau_e-g)^2].
+ \label{eq:cell-gross}
+\end{align}
+Here \(\operatorname{Ent}_\nu(f)=\E_\nu[f\ln(f/\E_\nu f)]\) and \(C_{\rm G}\) is absolute. This is the normalization of Eqs.~(2.50)--(2.53) of Ref.~\cite{caputo_sohier}. Its proof starts from Yau's two-color exclusion estimate~\cite{yau_exclusion} and treats distinct labels. For related exclusion and random-transposition estimates see Ref.~\cite{lee_yau}.
+
+For a finite reversible chain with semigroup \(P_u\) and \(\alpha\operatorname{Ent}_\nu(g^2)\le\mathcal E(g,g)\), the \(L^p\) norms relative to its stationary law satisfy~\cite[Theorem 3.5(ii)]{diaconis_saloff_coste}
+\begin{equation}
+ \|P_u\|_{2\to p}\le1 \quad (2\le p\le1+e^{4\alpha u}).
+ \label{eq:cell-hypercontractivity}
+\end{equation}
+
+Theorem 3.5(ii) uses the generator \(I-K\). For the interchange chain take \(K\) to swap one uniformly chosen path edge. Multiplication of \(I-K\) by \(q-1\) restores unit rate per edge and multiplies both its Dirichlet form and \(\alpha\) by \(q-1\), as in Eq.~\eqref{eq:cell-gross}.
+
+For a finite trace-symmetric quantum Markov semigroup \(\Phi(t)=e^{-tL}\), let \(E\) be the trace-preserving conditional expectation onto its fixed algebra. The completely bounded return time is
+\begin{multline}
+ t_{\rm cb}=\inf\bigl\{t>0:\ 
+ 0.9E\preceq_{\mathrm{cp}}\Phi(t)\preceq_{\mathrm{cp}}1.1E\bigr\}.
+ \label{eq:cell-cb}
+\end{multline}
+In the convention
+\begin{equation}
+ 2\alpha_{\rm c}D(\rho\|E\rho)\le\Tr[(L\rho)\ln\rho],
+ \label{eq:cell-cmlsi}
+\end{equation}
+the complete constant satisfies \(\alpha_{\rm c}\ge1/(2t_{\rm cb})\)~\cite[Theorem 3.2 and Eqs.~(3.3), (3.7)]{gao_cp}. Equation~\eqref{eq:cell-cmlsi} holds with \(L\) and \(E\) acting trivially on any finite reference.
+
+\textit{Proof.} For \(q=1\) the deficit is zero. For the interchange semigroup \(P_t\) and its uniform average \(\Pi\), set \(p=\max(2,\ln(q!))\) and \(u=(C_{\mathrm G}q^2/4)\ln(p-1)\). Equation~\eqref{eq:cell-hypercontractivity} gives \(\|P_u\|_{2\to p}\le1\). Hence \(\|P_u\|_{2\to\infty}\le(q!)^{1/p}\le e\), and reversibility gives \(\|P_u\|_{1\to2}\le e\). Linearizing Eq.~\eqref{eq:cell-gross} gives a spectral gap \(\lambda\gtrsim q^{-2}\). From \(P_{2u+z}-\Pi=P_u(P_z-\Pi)P_u\) the \(1\)-to-\(\infty\) norm is at most \(e^2e^{-\lambda z}\). Take \(z=O(q^2)\) large enough to make this at most \(0.1\). Testing on a density supported at a single permutation shows that each transition probability at \(t_*=2u+z\) lies between \(0.9/q!\) and \(1.1/q!\).
+
+The quantum semigroup \(\Phi_Q(t)=e^{-tL_Q}\), with \(L_Q=\sum_{e\subset Q}(\id-\Ad P_e)\), averages unitary conjugations with the same weights. It is symmetric for the normalized trace because each swap is an involution. The Dirichlet form of \(L_Q\) vanishes exactly on the commutant of the swaps, onto which \(T_Q\) is the trace-preserving conditional expectation. Taking nonnegative combinations of the conjugations at \(t_*\) gives
+\begin{equation}
+ 0.9T_Q\ \preceq_{\mathrm{cp}}\ \Phi_Q(t_*)\
+ \preceq_{\mathrm{cp}}\ 1.1T_Q .
+ \label{eq:cell-cp-order}
+\end{equation}
+Thus Eq.~\eqref{eq:cell-cb} for \(E=T_Q\) gives \(t_{\rm cb}\le t_*=O(q^2\ln(2+q))\). Applying Eq.~\eqref{eq:cell-cmlsi} gives \(D(\rho\|T_Q\rho)\le t_{\rm cb}\Tr[(L_Q\rho)\ln\rho]\). Normalized-trace and ordinary-trace density conventions give the same relative entropy and entropy production, since the logarithmic additive constant from rescaling the density cancels. By involution,
+\(\Tr[(\rho-P_e\rho P_e)\ln\rho]=D(\rho\|P_e\rho P_e)\).
+For full-rank states this proves Eq.~\eqref{eq:quantum-cell}, with its entropy identity following from the trace-preserving conditional expectation. If any bond cost is infinite the inequality holds directly. Otherwise the corresponding supports coincide, and mixing with the maximally mixed state and removing the regularization gives the same bound. \(\square\)
+
+In the application of Lemma~\ref{lem:cell-entropy}, the rest of the chain is the reference. For a product twirl over disjoint cells, the entropy increments telescope and each is bounded by \(F_{Q_i}^{\mathrm q}(v)\) by data processing.
+
+For a bond \(e\), set \(p=T_I\rho_v\), \(p'=T_I(P_e\rho_vP_e)\). Its contribution to \(\partial_v F_I^{\mathrm q}\) is \(S(p')-S(p)+D(p'\|p)-\delta_e^{\mathrm q}(v)\). For \(e\subset I\), \(p'=p\). For other bonds, data processing bounds \(D(p'\|p)\le\delta_e^{\mathrm q}\) and conjugating the twirl gives \(S(p')=S(T_{\tau_e I}\rho_v)\). Thus \(\partial_v F_I^{\mathrm q}\le(\mathcal L_{\mathrm{ex}}F^{\mathrm q})_I-\sum_{e\subset I}\delta_e^{\mathrm q}\), with \((\mathcal L_{\mathrm{ex}}F^{\mathrm q})_I=\sum_e(F_{\tau_e I}^{\mathrm q}-F_I^{\mathrm q})\). Let \(I_u\) be an auxiliary exclusion process started from \(I\). It acts on the deterministic function \(I\mapsto F_I^{\mathrm q}(s-u)\) of the already averaged state. The derivative of \(\E_I F_{I_u}^{\mathrm q}(s-u)\) is \(\E_I[(\mathcal L_{\mathrm{ex}}F^{\mathrm q})_{I_u}-\partial_v F_{I_u}^{\mathrm q}]_{v=s-u}\), which is at least the mean of the internal bond costs. Integration gives
+\begin{multline}
+ F_I^{\mathrm q}(s)+\int_0^{s-v}\E_I\sum_{e\subset I_u}\delta_e^{\mathrm q}(s-u)\,du\\
+ \le \E_I F_{I_{s-v}}^{\mathrm q}(v).
+ \label{eq:quantum-duhamel}
+\end{multline}
+
+\subsection{Entropy of merging cells}
+
+Fix a deterministic contiguous interval \(J\) of length \(w\), and partition it into \(r\) contiguous cells of sizes \(n_i\le q\). Let \(T_Q=\prod_i T_{Q_i}\). The entropy increase from \(T_Q\rho_v\) to \(T_J\rho_v\) is \(D(T_Q\rho_v\|T_J\rho_v)\), since \(T_J T_Q=T_J\). Joint convexity permits a bound for each pure covering \(M\) followed by an average. For one covering, remove the fixed singlets entirely outside \(J\) and let \(K\) be the number of partners of \(J\) outside it. The active Hilbert-space dimension is \(2^{w+K}\).
+
+In the orthonormal operator basis \(e_0=I/\sqrt2,\ e_a=\sigma_a/\sqrt2\) for \(a=1,2,3\), the singlet projector is the vector \((e_0e_0-\sum_{a=1}^3 e_ae_a)/2\). The sitewise unitary \(\operatorname{diag}(1,i,i,i)\) in this operator space commutes with permutations and changes the vector to \(\tfrac12\sum_{a=0}^3 e_ae_a\). The twirl is the Hilbert--Schmidt orthogonal projection onto symmetric tensors in each cell, so \(\Tr[(T_Q\rho_M)^2]=\langle\rho_M,T_Q\rho_M\rangle_{\rm HS}\). Write \(d(n)=\binom{n+3}{3}\). By the Haar moment identity~\cite[Proposition 6]{harrow}, this projection on \(n\) sites equals \(d(n)\int (|z\rangle\langle z|)^{\otimes n}dz\), where \(z\) is a uniform unit vector in \(\mathbb C^4\). Contracting the active covering bonds gives
+\begin{multline}
+ 2^{w+K}\Tr[(T_Q\rho_M)^2]=\prod_{i=1}^r d(n_i)\\
+ \times\int\prod_{i\le j}|z_i^{\mathsf T}z_j|^{2k_{ij}}\prod_i dz_i,
+ \label{eq:quantum-purity}
+\end{multline}
+where \(k_{ij}\) counts the bonds between the indicated cells, including internal bonds for \(i=j\). Each bond supplies the normalization \(1/4\). An outside partner supplies \(\|z_i\|^2=1\) in the integral.
+
+On a fixed covering the active spins form a total singlet. Their singlet subspace has dimension \(m_{w+K,0}\le C2^{w+K}(1+w+K)^{-3/2}\). Thus \(\ln[m_{w+K,0}\Tr((T_Q\rho_M)^2)]\) upper-bounds the entropy increase when all cells are merged. To evaluate the integral in Eq.~\eqref{eq:quantum-purity}, use the cell adjacency matrix \(a_{ij}=k_{ij}\) for \(i\ne j\), \(a_{ii}=2k_{ii}\), and the degrees \(d_i=\sum_j a_{ij}\). Typical graphs have \(d_i\asymp q\). Near a common real ray the integral has two quadratic forms, the ordinary and signless graph Laplacians, acting on real and imaginary displacements. If \(1=\lambda_1\ge\cdots\ge\lambda_r\) are the eigenvalues of \((a_{ij}/\sqrt{d_i d_j})\), their determinants and the active singlet dimension bound the entropy increase by
+\begin{equation}
+ C+3\sum_i\ln(n_i/d_i)-\tfrac32\sum_{j=2}^{r}\ln(1-\lambda_j^2).
+ \label{eq:graph-entropy}
+\end{equation}
+Supplemental Sec.~\ref{supp:app:root-window} proves this estimate, including the localization and normalization of the integral as the number of cells grows. On exceptional graphs we use \(2w\ln2\), by the conditional entropy range with the exterior of \(J\) fixed.
+
+\subsection{Pairing probability in the diffusive range}
+
+\textit{Lemma.} Let \(D_s=\min(N,\sqrt s)\). There are absolute \(c>0\) and \(s_0\) such that for every even \(N\ge2\), \(s\ge s_0\), \(s/4\le v\le s/2\), and sites \(x<y\) with \(y-x\le2\sqrt s\),
+\begin{equation}
+ \Prob\!\left[(x,y)\text{ is a dimer at time }v\right]\ge c/D_s .
+ \label{eq:pairing-probability}
+\end{equation}
+
+\textit{Proof.} The case \(N=2\) is immediate. Time reversal of the Poisson schedule gives the same law for the inverse permutation. The two preimages of \(x,y\), taken as an unordered set, therefore have the law of two-particle exclusion started at \(\{x,y\}\). For ordered positions \(X<Y\) write \(g=Y-X-1\). Construct inward and outward move attempts with independent rate-two clocks, each choosing a particle with equal probability. Both inward moves are available when \(g>0\). Outward moves can be rejected at the chain walls. Using the same clocks, let \(G\) be the rate-two-per-direction walk on \(\{0,\ldots,N-2\}\), started at \(g_0=y-x-1\) and rejecting steps outside this set. At equal gaps the inward jumps coincide and an outward jump of the exclusion gap forces one of \(G\). When the gaps differ, common unit-step attempts preserve the ordering. Thus \(g_u\le G_u\) for all \(u\).
+
+Put \(M=N-1\) and \(t=v-1\). The law of \(G_t\) is obtained by adding \(Z_t=U-V\) to \(g_0\), with \(U,V\) independent Poisson variables of mean \(\lambda=2t\), and folding modulo \(2M\). The fold maps \(r\in\{0,\ldots,2M-1\}\) to \(r\) for \(r<M\) and to \(2M-1-r\) otherwise. A free step at an endpoint either moves one site inward or is folded back to that endpoint, yielding the required reflected rates. In particular,
+\begin{equation}
+ \Prob(g_t=0)\ \ge\ \Prob(G_t=0)\
+ \ge\ \sum_{k\in\mathbb Z}\Prob(Z_t=2kM-g_0).
+ \label{eq:folded-pair}
+\end{equation}
+For large enough \(s\), \(\lambda\in[s/4,s]\). For each fixed \(A\), Stirling's bounds give \(\Prob(\operatorname{Pois}(\lambda)=j)\ge c_A/\sqrt\lambda\) on \(|j-\lambda|\le A\sqrt\lambda\). In detail, the exponent is \(-\lambda f(j/\lambda)\), where \(f(r)=1-r+r\ln r\) has \(f(1)=f'(1)=0\) and \(f''(r)=1/r\le2\) for \(1/2\le r\le3/2\). Thus \(\lambda f(j/\lambda)\le A^2\), and the Stirling prefactor is bounded below by a constant times \(\lambda^{-1/2}\). If \(|z|\le4\sqrt s\), sum the products \(\Prob(V=m)\Prob(U=m+z)\) over integers in \([\lambda,\lambda+\sqrt\lambda]\). Both Poisson arguments lie within \(9\sqrt\lambda\) of their means, and there are at least \(c\sqrt\lambda\) terms. This gives \(\Prob(Z_t=z)\ge c/\sqrt s\).
+
+If \(N>\sqrt s\), the \(k=0\) term of Eq.~\eqref{eq:folded-pair} suffices. If \(N\le\sqrt s\), keep \(|k|\le\lfloor\sqrt s/M\rfloor\). These are at least \(\sqrt s/M\) distinct displacements and all satisfy \(|2kM-g_0|\le4\sqrt s\). In both cases the probability of adjacency at \(v-1\) is at least \(c/D_s\).
+
+Given adjacency \((\ell,\ell+1)\), an odd \(\ell\) is an initial dimer and holding for one unit of time has probability at least \(e^{-4}\). For even \(\ell\), the allowed ordered moves \((\ell,\ell+1)\to(\ell-1,\ell+1)\to(\ell-1,\ell)\) each have rate one and end on an initial dimer. Integrating the probability density of exactly these moves over their ordered times in the last unit gives at least \(e^{-4}/2\), since the exit rate never exceeds four. The Markov property completes the proof.
+
+\subsection{The typical cell graph and the time recursion}
+
+Let \(w\ge D_s\) and \(w=O(R_s)\). Choose the maximum cell length \(q=\lfloor\varepsilon\sqrt{s/\ln(2+s)}\rfloor\) with \(0<\varepsilon\le1\) and \(s\) sufficiently large. If \(w\le q\), including every \(N\le q\), apply Lemma~\ref{lem:cell-entropy} to \(J\) as a single cell. This gives Eq.~\eqref{eq:quantum-cell-merge} with zero additive term, since \(w^2\ln(2+w)\le q^2\ln(2+q)\).
+
+For \(w>q\), set \(r=\lceil w/q\rceil\) and use lengths as equal as possible in \([q/3,q]\). Now \(q\le D_s\). Use the \(D_s=N\) branch of Eq.~\eqref{eq:pairing-probability} for \(q<N\le\sqrt s\) and the \(D_s=\sqrt s\) branch for \(N>\sqrt s\). Put \(h=\min(r-1,\lfloor\sqrt s/q\rfloor)\). The separation of sites in cells with index distance at most \(h\) is at most \((h+1)q\le2\sqrt{s}\). Equation~\eqref{eq:pairing-probability} gives at least \(\mu_*=c q^2/D_s\) expected bonds between each such pair of cells.
+
+For any site set \(U\), let \(K(U)\) count dimers with exactly one end in \(U\) at time \(v\). If \(M_0\) is the initial matching, then \(K(U)=|U|-2\sum_{(x,y)\in M_0}\eta_x\eta_y\), where \(\eta\) is the reverse exclusion process started from \(U\). The variables \(\eta_x\eta_y\) are increasing functions on disjoint pairs of coordinates. Negative association~\cite[Theorems 4.9 and 5.2]{bbl} therefore applies to their sum. The exponential moment for either tail is bounded by that of independent indicators with the same means, by applying negative association to the nonnegative exponentials, all increasing for a positive parameter and all decreasing for a negative one. The sum of the means is at most \(|U|/2\). Bernstein's bound thus gives tails \(2\exp[-c z^2/(|U|+z)]\) for deviations of \(K(U)\) by \(z\). For disjoint cells \(Q_i,Q_j\), the number of bonds joining them is
+\begin{equation}
+ k_{ij}=\tfrac12[K(Q_i)+K(Q_j)-K(Q_i\cup Q_j)].
+ \label{eq:quantum-pair-count}
+\end{equation}
+For each pair with \(|i-j|\le h\), keep the three deviations in Eq.~\eqref{eq:quantum-pair-count} below \(\mu_*/3\), so \(k_{ij}\) differs from its mean by at most \(\mu_*/2\). Since \(|U|\le2q\) and \(q\le D_s\) when \(r>1\), the probability that any of these pairs has \(k_{ij}<\mu_*/2\) is \(O(r^2e^{-c q^3/s})\).
+
+The same concentration bound controls internal loops and upper deviations for all cell pairs. The reflecting heat kernel and negative association give an upper mean \(Cq^2/D_s\) for each pair. The typical graph contains a band of width of order \(D_s/q\), with each edge in the band weighted by order \(q^2/D_s\). Comparison with a path of blocks of this width bounds the negative log-determinant in Eq.~\eqref{eq:graph-entropy} by \(C(1+w/D_s)\). Also \(\sum_i(n_i-d_i)=K\), so the first sum is at most \(CK/q\). Summing the single-label displacement tails at the boundaries gives \(\E K\le C D_s\). The exceptional probability times \(2w\ln2\) is \(O_\varepsilon(1)\). Since \(w\le\min(N,CR_s)\), Supplemental Eq.~\eqref{supp:eq:root-merge} and Eq.~\eqref{eq:quantum-cell} give
+\begin{multline}
+ F_J^{\mathrm q}(v)\le C q^2\ln(2+q)\sum_{e\subset J}\delta_e^{\mathrm q}(v)\\
+             +C_\varepsilon\sqrt{\ln(2+s)}.
+ \label{eq:quantum-cell-merge}
+\end{multline}
+Both the single-cell and multiple-cell estimates have the same absolute coefficient of the bond costs from Eq.~\eqref{eq:quantum-cell}. The constants from the cell graph and its failure probability enter the additive term.
+
+To use Eq.~\eqref{eq:quantum-duhamel}, take a contiguous \(W\) of length at most \(R_s\) and pad it by \(\lceil4\sqrt s\rceil\) sites on both sides to form \(I\), clipped to the chain. Through moving times \(0\le u\le s/2\), each bond of \(W\) has probability at least \(1/2\) to have both endpoints in \(I_u\), by the reflected label displacement variance bound \(2u\). Pad \(I\) again by a fixed multiple of \(R_s\) to form \(J\), clipping at the ends and choosing \(|J|\ge D_s\). Use this same interval for all \(v\in[s/4,s/2]\). For each such \(v\), the free-walk exponential moment at \(s-v\le3s/4\) and a union bound on the \(O(R_s)\) labels give \(\Prob(I_{s-v}\not\subseteq J)=O(s^{-2})\). On containment use \(F_{I_{s-v}}^{\mathrm q}\le F_J^{\mathrm q}\) by nesting the twirls. The complementary contribution is \(O(1)\) by \(F_{I_{s-v}}^{\mathrm q}\le2|I|\ln2\).
+
+Define \(M_{\mathrm q}(s)=\sup_{|W|\le R_s}\int_{s/2}^s\sum_{e\subset W}\delta_e^{\mathrm q}(t)dt\), over contiguous \(W\). Cover the edges of \(J\) by \(n_J\le1+\lceil (|J|-1)/(R_{s/2}-1)\rceil\) intervals of length at most \(R_{s/2}\), overlapping their endpoints. The bound on \(n_J\) is \(O(1)\) independently of \(\varepsilon\), since \(|J|=O(R_s)\) before the cells are chosen and \(R_s/R_{s/2}=O(1)\). Choose a deterministic \(v\in[s/4,s/2]\) for which
+\begin{multline}
+ \sum_{e\subset J}\delta_e^{\mathrm q}(v)
+ \le \frac{4}{s}\int_{s/4}^{s/2}\sum_{e\subset J}\delta_e^{\mathrm q}(t)dt\\
+ \le \frac{4n_J}{s}M_{\mathrm q}(s/2).
+ \label{eq:quantum-time-choice}
+\end{multline}
+For \(0<\varepsilon\le1\) we have \(q^2\ln(2+q)\le C\varepsilon^2s\) with an absolute constant. Equations~\eqref{eq:quantum-duhamel} and~\eqref{eq:quantum-cell-merge} now give
+\begin{multline}
+ F_W^{\mathrm q}(s)+\tfrac12\int_{s/2}^s\sum_{e\subset W}\delta_e^{\mathrm q}(t)dt\\
+ \le C_\varepsilon\sqrt{\ln(2+s)}+C'\varepsilon^2 M_{\mathrm q}(s/2).
+ \label{eq:quantum-recursion}
+\end{multline}
+After fixing the padding, choose \(\varepsilon\) so \(\lambda=2C'\varepsilon^2\le1/2\), then fix a threshold \(s_0\) above which the cell estimates hold. For \(0<s\le2s_0\), apply Eq.~\eqref{eq:quantum-duhamel} to the padded \(I\) at \(v=s/2\). The bond inclusion bound gives at least half of the integral on \(W\) on the left. The right side is at most \(2|I|\ln2\). Taking the supremum gives
+\[
+ M_{\mathrm q}(s)\le B_0
+ =4\ln2\bigl[R_{2s_0}+2\lceil4\sqrt{2s_0}\rceil\bigr],
+\]
+uniformly in the chain length and cut. For \(s\ge2s_0\), drop \(F_W^{\mathrm q}(s)\ge0\) and take the supremum in Eq.~\eqref{eq:quantum-recursion} to obtain
+\[
+ M_{\mathrm q}(s)\le 2C_\varepsilon\sqrt{\ln(2+s)}+\lambda M_{\mathrm q}(s/2).
+\]
+Iterate until \(s/2^k\in[s_0,2s_0)\). Each square-root logarithm in the iteration is at most \(\sqrt{\ln(2+s)}\), so \(M_{\mathrm q}(s)\le 2C_\varepsilon\sqrt{\ln(2+s)}/(1-\lambda)+B_0\). Substituting this bound at \(s/2\) in Eq.~\eqref{eq:quantum-recursion} gives \(F_W^{\mathrm q}(s)=O(\sqrt{\ln(2+s)})\). For \(s\le2s_0\) the bound \(F_W^{\mathrm q}(s)\le2R_{2s_0}\ln2\) covers the initial interval.
+
+\subsection{Entanglement after averaging permutations on one side}
+
+Take \(W\) to be the width-\(R_s\) interval immediately to the left of the cut, clipped to the chain. Let \(\sigma=T_W\rho_s\). For every positive comparison operator \(X\) with \(\|X^{T_B}\|_1\le1\), the local twirl \(T_W\) preserves this norm constraint by convexity and local-unitary invariance. Data processing gives \(D(\sigma\|T_WX)\le D(\sigma\|X)\). For a twirl-invariant comparison operator, \(\Tr\rho_s\ln X=\Tr\sigma\ln X\). Hence
+\begin{equation}
+ \mathcal R(\rho_s)\le F_W^{\mathrm q}(s)+\mathcal R(\sigma).
+ \label{eq:rains-window}
+\end{equation}
+For a fixed covering \(M\), let \(L\subset W\) be the left ends of its \(K_W\) crossing bonds and let \(\beta:L\to B_W\) be their partner bijection. A permutation \(\pi\) on \(B_W\) acts on the covering projector as the left permutation \(\beta^{-1}\pi^{-1}\beta\) on \(L\), extended by the identity on \(W\setminus L\). The uniform average over \(W\) absorbs this left permutation. Hence \(\sigma_M=T_W\rho_M\) is invariant under the right permutations on \(B_W\).
+
+Schur's lemma makes \(\sigma_M\) block diagonal in the spin \(j\) of \(B_W\), with a maximally mixed right multiplicity factor in each block. Right-local singlets also factor out. The remaining right dimension is \(2^{K_0}d_j\), where \(K_0=K-K_W\) counts crossings missed by \(W\). Every pure state of this block has entanglement at most \(\ln(2^{K_0}d_j)\). Decomposing the blocks separately and restoring the right-local factors therefore bounds the entanglement of formation by \(B(K_W)+K_0\ln2\). Here \(B(k)\) is the mean of \(\ln d_j\) for \(k\) maximally mixed spins, the marginal on \(B_W\) being maximally mixed.
+
+This gives a finite-window bound for \emph{any} mixture \(\rho\) of singlet coverings and any \(W\subseteq A\). On each covering the spin law of \(A\) comes from its \(K\) crossing qubits, since the internal dimers have spin zero. The probabilities are linear in the state, and every permutation in \(A\) preserves its total spin. Thus \(\BD(T_W\rho)=\BD(\rho)=\E B(K)\). Appending one maximally mixed qubit sends \(d\) to \(d\pm1\) with probabilities \((d\pm1)/(2d)\). Convexity of \(x\ln x\), with \(0\ln0=0\), gives \(B(k+1)\ge B(k)\). The spin protocol and convexity of formation now imply
+\begin{align}
+ \BD(\rho)&\le\ED(T_W\rho)\le E_{\mathrm F}(T_W\rho)\nonumber\\
+ &\le \BD(\rho)+(\ln2)\E K_0 .
+ \label{eq:window-gap}
+\end{align}
+The protocol uses only the spin outcome. The covering decomposition enters the upper bound without providing either party with a covering label. For a fixed set of Bell pairs with completely randomized partner order, the optimal spin yield was derived in Ref.~\cite{eisert_order}. Equation~\eqref{eq:window-gap} bounds the error for a spatial window that can miss crossing partners.
+
+To bound the missed dimers \(K_0\), put the cut between \(0\) and \(1\). A contributing initial dimer \((i,i+1)\) has one final endpoint at most \(-R_s\) and another at least \(1\). If \(i\ge-R_s/2\), a label travels left at least \(R_s+i\). If \(i<-R_s/2\), a label travels right at least \(-i\). There are at most two initial dimers for each integer threshold and two labels per dimer. Folding bounds the displacement of each label by that of a free walk \(Z_s\) with rate one per direction. Thus
+\begin{equation}
+ \E K_0\le4\sum_{d\ge\lfloor R_s/2\rfloor}\Prob(|Z_s|\ge d).
+ \label{eq:missed-dimers}
+\end{equation}
+For the last step, \(\Prob(|Z_s|\ge d)\le2e^{2s(\cosh\theta-1)-\theta d}\). Take \(\theta=R_s/(8s)\) for large \(s\) and sum the geometric tail. For a sufficiently large fixed \(C_1\) this is \(O((s/R_s)e^{-cR_s^2/s})=o(1)\), uniformly in chain size and cut. If \(W\) covers the left side, \(K_0=0\).
+
+Consequently \(\ED(\sigma)\) and \(E_{\mathrm F}(\sigma)\) both equal \(\BD(\rho_s)+o(1)\) as \(s\to\infty\), uniformly in size and cut. By convexity and the pure-state Schmidt comparison, \(\mathcal R(\sigma)\le E_{\mathrm F}(\sigma)\). The entropy recursion and Eq.~\eqref{eq:rains-window} now give Eq.~\eqref{eq:full-logarithmic} for the complete state. At bounded times use the pure covering ensemble and \(\mathcal R(\rho_s)\le(\ln2)\E K\le(\ln2)(\chi+2s)\).
+
+\subsection{Initial coverings with bounded bond length}\label{sec:bounded-cover}
+For Eq.~\eqref{eq:bounded-cover}, first fix an initial matching \(M_0\) with all lengths at most \(\ell\). Up to time \(v-1\), the proof of Eq.~\eqref{eq:pairing-probability} gives the same \(c/D_s\) lower bound on adjacency of the two preimages. Starting from adjacent sites \((x,x+1)\), let \(y\) be the partner of \(x\) in \(M_0\). If \(y>x\), hold the left particle fixed and move the right particle to \(y\). If \(y<x\), move the left particle to \(y\), then move the right particle one site left to \(x\). This prescribes at most \(\ell+1\) legal unit-rate hops on the open chain. The probability of making exactly these hops during the final unit of time is at least \(e^{-4}/(\ell+1)!\), by the exit-rate bound and the volume of the ordered jump times. Thus Eq.~\eqref{eq:pairing-probability} holds with \(c_\ell/D_s\), uniformly in the initial matching.
+
+The concentration argument for \(K(U)\) uses products on disjoint initial pairs and applies unchanged. For the upper pairing mean, the reverse two-particle exclusion process gives \(\sum_{(x,y)\in M_0}p_xp_y\le\tfrac12\sum_x p_x^2\le C/D_s\), where \(p_x\) is its one-site occupation mean. This uses negative association and the heat-kernel bound in Supplemental Sec.~\ref{supp:app:root-window}. The typical graph therefore satisfies both band estimates there, with lower constants depending only on \(\ell\). Initially each boundary of \(J\) splits at most \(\ell\) dimers, so \(\E K(J)\le 2\ell+C\sqrt{s}\) and \(K(J)\le N\). The same spectral and integral estimates give an additive \(C_{\varepsilon,\ell}\sqrt{\ln(2+s)}\) in Eq.~\eqref{eq:quantum-cell-merge}. The coefficient of the internal bond costs remains absolute.
+
+Fix the absolute window and padding constants first, with \(C_1\) large enough for the tail at threshold \(R_s/4\). The time-average covering number \(L\) is bounded at this step, before the cells are chosen. Consequently \(C'\) in Eq.~\eqref{eq:quantum-recursion} is independent of \(\varepsilon,\ell,N\), and one can fix \(\varepsilon\) with \(2C'\varepsilon^2\le1/2\). Finally choose \(s_0(\ell,\varepsilon)\) so the graph estimates and \(R_s\ge4\ell\) hold. The geometric condition follows from \(s\ln(2+s)\ge(4\ell/C_1)^2\). The base bound \(B_0\) above uses this \(s_0\). The same iteration with \(C_{\varepsilon,\ell}\) in place of \(C_\varepsilon\) gives \(F_W^{\mathrm q}(s)=O_\ell(\sqrt{\ln(2+s)})\) uniformly in \(N\), \(W\), and the matching.
+
+Use the left window \(W\) clipped at the chain end as in the adjacent case. If it covers the whole side, \(K_0=0\). Otherwise, consider an initial bond \((i,j)\) with \(i<j\le i+\ell\). If \(i\ge-R_s/2\), a crossing counted by \(K_0\) requires displacement to the left of at least \(R_s+i\). If \(i<-R_s/2\), it requires displacement to the right of at least \(1-i-\ell\). Both thresholds are at least \(R_s/4\) when \(R_s\ge4\ell\). In each branch the threshold uniquely determines the smaller endpoint \(i\), so at most two initial bonds have any given threshold. The folded-walk sum in Eq.~\eqref{eq:missed-dimers} with \(R_s/4\) gives \(\E K_0=o(1)\). Equations~\eqref{eq:window-gap} and~\eqref{eq:rains-window} give \(\mathcal R(\rho_s)-\BD(\rho_s)\le C_\ell\sqrt{\ln(2+s)}\) for large \(s\). At bounded \(s\), use \(\mathcal R(\rho_s)\le(\ln2)(\ell+2s)\). The spin yield is linear in the state, so convexity of \(\mathcal R\) extends the excess bound to every allowed mixture.
+
+All these coverings have \(K\le b\) and \(\E K\le\ell+2C_{\rm heat}(t)\). The spin law at fixed \(K\) has \(\E[d_j^2\mid K]=1+3K\), so \(\BD\le\tfrac12\ln(1+3\E K)\) for mixtures as well. In the joint diffusion limit the lower bound~\eqref{eq:log} and \(H\asymp\sqrt{s}\) give \(\BD=\tfrac14\ln s+O_\ell(1)\) and \(\ED/\ln s\to1/4\). For all \(s\ge1\), combine the logarithmic time bound with Eq.~\eqref{eq:short-side-gap}, splitting times at a sufficiently large constant times \((b+2)^4\ln(b+2)\) as in Sec.~\ref{app:short-side}. The propagator lower bound~\eqref{eq:all-h} with \(H\asymp\min\{\sqrt{s},b\}\) supplies the lower side of Eq.~\eqref{eq:bounded-cover}.
+
+\section{Short sides and the spin yield}\label{app:short-side}
+\subsection{Local and full-chain mixing estimates}
+Let \(A\) be the shorter side of length \(b\). For any total-singlet input, the permutation average on \(A\) pinches the distinct spin sectors and makes the multiplicity on \(A\) maximally mixed. This follows because the permutation representations on its distinct spin multiplicities are inequivalent irreducible representations. Write
+\begin{equation}
+ T_A\rho_s=\bigoplus_j p_j|s_j\rangle\langle s_j|
+        \otimes\frac{I_{m_{A,j}}}{m_{A,j}}\otimes\sigma_{B,j},
+ \label{eq:short-side-twirl}
+\end{equation}
+where \(m_{A,j}\) is the \(A\) multiplicity dimension and \(\sigma_{B,j}\) is a density matrix on the \(B\) multiplicity. The spin probabilities are preserved. Dividing each block by \(d_j\) gives a feasible Rains comparison operator with relative entropy \(\BD\) to \(T_A\rho_s\). Thus \(\mathcal R(T_A\rho_s)=\BD(\rho_s)\), by the spin-protocol lower bound. The lifting argument of Sec.~\ref{app:quantum-log} gives
+\begin{equation}
+ \mathcal R(\rho_s)-\BD(\rho_s)\le D(\rho_s\|T_A\rho_s).
+ \label{eq:short-side-lift}
+\end{equation}
+For any initial singlet \(\rho_0\), the channel from the classical permutation to \(U_\pi\rho_0U_\pi^\dagger\) commutes with the left permutation average on \(A\). Data processing bounds the right side by \(D(\mu_s\|T_A\mu_s)\). Applying the cell inequality~\eqref{supp:eq:local-cell-lsi} of the Supplemental Material to \(A\) gives \(C b^2\sum_{e\subset A}\delta_e^{\mathrm{cl}}(s)\). The pointwise classical bound~\eqref{supp:eq:local-production} gives \(C b^2 R_s/s\) for \(b\le R_s\) at sufficiently large \(s\). This proves Eq.~\eqref{eq:short-side-gap}. Making this bound \(O(1)\) gives the sufficient scale \((b+2)^4\ln(b+2)\). The factor \(b^2\) comes from the short-side log-Sobolev comparison and the entropy sum uses a window of length \(R_s\).
+
+Let \(u_N\) be uniform on \(S_N\). Averaging over \(A\) preserves \(u_N\), and the entropy chain rule gives
+\[
+ D(\mu_s\|T_A\mu_s)=D(\mu_s\|u_N)-D(T_A\mu_s\|u_N).
+\]
+Writing \(f_s=\mu_s/u_N\), the whole-path log-Sobolev inequality gives \(D(\mu_s\|u_N)\le C N^2\mathcal E(\sqrt{f_s},\sqrt{f_s})\). The derivative of \(D(\mu_s\|u_N)\) equals \(-\sum_e\delta_e^{\rm cl}(s)\) by involution. The inequality \(D(p\|p')\ge\sum_x(\sqrt{p_x}-\sqrt{p'_x})^2\) bounds the Dirichlet form by half this sum of costs. Since the initial permutation is fixed, integration gives the alternative
+\begin{equation}
+ 0\le\mathcal R(\rho_s)-\BD(\rho_s)
+       \le\ln(N!)e^{-cs/N^2}.
+ \label{eq:global-side-gap}
+\end{equation}
+In particular, when \(b\asymp N\), an \(O(1)\) gap already follows at \(s\gtrsim N^2\ln(2+N)\).
+
+\subsection{The finite-size growth law}
+To prove Eq.~\eqref{eq:full-size}, use the rate-one reflected kernel to write \(H=\sum_{x\in A,y\in B}P_{2s}(x,y)\). This is at most \(b\), at most \(2s\) by the Dirichlet energy of the step function \(f\), and at most \(\E|X_{2s}|\le2\sqrt{s}\) by folding the free walk \(X\) and summing displacement tails. A single step of the free walk across the cut has probability \(2s e^{-4s}\), giving a lower bound of order \(s\) for \(0<s\le1\). For \(1\le s\le b^2\), take the \(\lfloor\sqrt{s}\rfloor\) nearest sites to the cut on each side. The reflected kernel for each pair includes a free-walk term with displacement at most \(2\sqrt{s}\), of order at least \(s^{-1/2}\). This gives a lower bound of order \(\sqrt{s}\). The spectral form \(H=\langle f,(I-P_{2s})f\rangle\) makes \(H\) increasing, so \(H\gtrsim b\) for \(s\ge b^2\). Together with Eq.~\eqref{eq:all-h} and the spin parity bound \(\BD\ge\chi\ln2\), this proves the lower bound.
+
+For the upper bound, the number of split dimers obeys \(K\le b\). Except for the initial straddling dimer if present, each newly split dimer uses a label that changed side. The number of such labels is at most twice the number of exchanges across the cut. Hence \(\E K\le\chi+2s\). Each pure covering has Rains bound at most \(K\ln2\), by the separable comparison diagonal in its Schmidt basis. Convexity proves the required bound for \(s\le1\).
+
+For \(s\ge1\) and \(b\ge\sqrt s\), Eq.~\eqref{eq:full-logarithmic} supplies the desired time bound. When \(b<\sqrt s\), set \(s_b=C_*(b+2)^4\ln(b+2)\) with \(C_*\) a sufficiently large absolute constant. Up to \(s_b\), the time bound gives \(\mathcal R=O(\ln(1+b))\), because \(\ln(2+s_b)=O(\ln(1+b))\). For \(s\ge s_b\), the shorter-side comparison~\eqref{eq:short-side-gap} and the spin Casimir give \(\mathcal R\le\BD+O(1)\le\tfrac12\ln(1+3b)+O(1)\). This proves Eq.~\eqref{eq:full-size} throughout the size crossover. The sharper lower bound in Eq.~\eqref{eq:log} with \(H\gtrsim b\) proves the late-time coefficient \(\tfrac12\) of \(\ln b\).
