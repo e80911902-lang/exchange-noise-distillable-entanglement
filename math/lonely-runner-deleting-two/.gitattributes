@@ -1,0 +1,8 @@
+# Keep reviewed source files byte-identical across checkouts.
+* -text
+*.lean text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.tex text eol=lf
+*.patch text eol=lf
+SHA256SUMS text eol=lf

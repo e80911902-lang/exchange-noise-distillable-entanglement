@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[a4paper,margin=26mm,top=23mm,bottom=22mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\LR}{\operatorname{LR}}
+\newcommand{\dist}[1]{\left\lVert #1\right\rVert}
+\hypersetup{pdftitle={Deleting speed two in the lonely runner problem},
+ pdfsubject={Equality in a two-entry modification of consecutive integer speeds}}
+\begin{document}
+\begin{center}
+{\LARGE Deleting speed two in the lonely runner problem\par}
+\smallskip{\small 30 November 2026\par}
+\end{center}
+\begin{abstract}
+Replace speed \(2\) and one other entry of \(1,\ldots,n-1\) by two
+distinct integers at least \(n\). For \(n\ge5\), the maximum loneliness
+strictly exceeds \(1/n\) in every case except the known eight-runner
+configuration \(\{1,4,5,6,7,11,13\}\). We prove its uniqueness in this
+family for arbitrarily large replacement speeds. An interval near half
+a period bounds the smaller new speed. A second interval bounds the
+larger speed separately for each remaining case. Only 418 explicit
+quadruples require a final intersection test. A Lean proof covers
+both infinite tails and the finite classification.
+\end{abstract}
+
+\section{The equality problem}
+
+For a real number \(z\), let \(\dist{z}=\min_{j\in\mathbb Z}|z-j|\).
+For a nonempty finite set \(V\) of positive integer speeds, the maximum
+distance achieved by the stationary observer from the nearest runner is
+\[
+  \LR(V)=\max_{t\in\mathbb R}\min_{w\in V}\dist{wt}.
+\]
+The nearest integer is one of \(\lfloor z\rfloor,\lfloor z\rfloor+1\).
+The time-dependent minimum is continuous and one-periodic, so it attains
+its supremum on \([0,1]\). With \(n-1\) speeds the lonely runner
+conjecture predicts \(\LR(V)\ge1/n\). The consecutive speeds
+\([n-1]=\{1,\ldots,n-1\}\) attain equality. Indeed, two of the \(n\)
+points \(0,t,\ldots,(n-1)t\) are at circular distance at most \(1/n\),
+and \(t=1/n\) gives equality.
+
+\begin{theorem}\label{thm:main}
+Let \(n\ge5\), \(1\le r<n\), \(r\ne2\), and \(n\le u<v\) be integers.
+Put \(V=([n-1]\setminus\{2,r\})\cup\{u,v\}\).
+Then \(\LR(V)>1/n\) unless
+\((n,r,u,v)=(8,3,11,13)\), in which case \(\LR(V)=1/8\).
+\end{theorem}
+
+Yuhan Zhang asks for the equality cases under two arbitrary replacements
+\cite[Question 8.1]{zhang}. His Theorem~6.3 excludes equality throughout
+our family for \(n\ge19\). His Theorem~6.10 tests all replacements for
+\(8\le n\le140\) with \(v\le8n\), and his Theorem~6.4 goes to \(40n\)
+when both 2 and 3 are removed and \(8\le n\le18\).
+Goddyn and Wong \cite[p.~2]{gw} listed the eight-runner example as
+\(T_3\). Yongxian Zhang \cite{bound} subsequently obtained the
+general bound \(v\le130(n-1)^2\) when \(\LR(V)\le1/n\).
+The issue here is exclusion outside the earlier search ranges in small
+dimensions. We use two short interval arguments to give a self-contained
+verification for this branch of the question.
+
+\section{Two speeds on an interval}
+
+Scale time by \(x=nt\). Write \(C_g(y)\) if
+\(nj+g<y<n(j+1)-g\) for some \(j\in\mathbb Z\). A strict witness for
+\(w\) means \(C_1(wx)\). If \(0\le g<n/2\), \(w>0\), and
+\(w(b-a)>2g\), then some \(s\in(a,b)\) satisfies \(C_g(ws)\).
+Indeed, \(j=\lfloor(wa+g)/n\rfloor\) gives \(nj+g\le wa+2g<wb\)
+and \(n(j+1)-g>wa\). The two open intervals overlap.
+
+\newpage
+\begin{lemma}\label{lem:two}
+Let \(n\ge5\) and \(0<u\le v\). If \(u(b-a)>7\), there is
+\(x\in(a,b)\) such that both \(C_1(ux)\) and \(C_1(vx)\) hold.
+\end{lemma}
+\begin{proof}
+Put \(h=5/(4u)\). The interval \((a+h,b-h)\), multiplied by \(u\),
+has length greater than \(9/2\). The preceding observation with
+\(g=9/4<n/2\) gives a point \(s\) there with \(C_{9/4}(us)\).
+Throughout \((s-h,s+h)\) the displacement of \(ux\) from \(us\)
+is less than \(uh=5/4\), so \(C_1(ux)\) holds. Now
+\(v(2h)\ge5/2>2\). The observation with \(g=1\) gives a strict
+witness for \(v\) in this same interval.
+\end{proof}
+
+\section{Reduction to finite arithmetic}
+
+Write \(x=n/2+y\). Every retained old speed has a strict witness
+at each point of the interval
+\begin{equation}\label{eq:shell}
+             \frac14<y<\frac{n-2}{2(n-1)}.
+\end{equation}
+For even \(w\ne2\) one has \(w\ge4\), so \(1<wy<(n-2)/2\)
+and \(wx\equiv wy\pmod n\). For odd \(w<n\) the representative
+\(n/2+wy\) lies strictly between 1 and \(n-1\). This is the
+half-period interval also used in \cite[Corollary 2.8]{zhang}.
+The displayed upper endpoint works for both parities of \(n\).
+Its length is \((n-3)/(4(n-1))\). By Lemma~\ref{lem:two}, any tuple
+without a strict witness therefore satisfies
+\begin{equation}\label{eq:bounds}
+  5\le n\le30,\qquad n\le u\le \left\lfloor
+                    \frac{28(n-1)}{n-3}\right\rfloor .
+\end{equation}
+For \(n\ge31\) we would have \(u(n-3)\ge28n>28(n-1)\).
+
+For each triple \((n,r,u)\) in \eqref{eq:bounds}, start with
+\(\mathcal I=\{(0,1/2)\}\) in ordinary time. Process all retained
+old speeds and then \(u\). For speed \(w\), replace each
+\((a,b)\in\mathcal I\) by its nonempty open intersections with
+\begin{equation}\label{eq:cut}
+  \left(\frac{nj+1}{nw},\frac{n(j+1)-1}{nw}\right),
+  \qquad \lfloor wa\rfloor\le j\le\lfloor wb\rfloor .
+\end{equation}
+Every strict point in \((a,b)\) has \(j=\lfloor wt\rfloor\), which
+proves completeness at each step. Periodicity and reflection reduce
+a whole period to \([0,1/2]\). A strict witness at a boundary point
+persists in an open neighbourhood by continuity.
+
+In all 4,639 triples the resulting list is nonempty. Let \(\ell\) be
+the longest interval length. If \(nv\ell>2\) the observation in
+Section~2 with \(g=1\) gives a witness there. For
+\(u<v\le\lfloor2/(n\ell)\rfloor\), apply \eqref{eq:cut} once more.
+Table~\ref{tab:checks} reports the exact rational calculation. The
+only empty result is \((8,3,11,13)\).
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+\(n\) & Triples after \eqref{eq:bounds} & Final quadruples & Largest \(v\) tested\\\midrule
+5--8   & 692 & 134 & 37\\
+9--12  & 874 & 159 & 26\\
+13--18 & 1,407 & 125 & 30\\
+19--30 & 1,666 & 0 & \(\cdots\)\\\bottomrule
+\end{tabular}
+\caption{A final quadruple is tested only when the interval left by
+the smaller replacement does not already certify the larger one.}
+\label{tab:checks}
+\end{table}
+
+\newpage
+\section{The exceptional configuration and verification}
+
+For \(n=8,\ r=3,\ u=11\), the six speeds before adding \(v\)
+are \(1,4,5,6,7,11\). Formula \eqref{eq:cut} leaves exactly
+\[
+   \left(\frac{17}{56},\frac5{16}\right)
+   \quad\text{and}\quad
+   \left(\frac{41}{88},\frac{15}{32}\right).
+\]
+Multiplication by 13 sends the first interval within distance \(1/8\)
+of 4 and the second within distance \(1/8\) of 6. Thus this speed
+eliminates every strict witness. At \(t=1/8\) the seven residues are
+\(1,4,5,6,7,3,5\) modulo eight. The minimum circular distance is
+exactly \(1/8\), which completes the proof of Theorem~\ref{thm:main}.
+For comparison within the same row, replacing 13 by 14 gives a minimum
+distance \(2/13\) at \(t=4/13\).
+
+\paragraph{Smaller dimensions.}
+For \(n=3\) both old speeds are removed. Divide the replacements by
+their gcd to obtain \(a<b\) with \(\gcd(a,b)=1\). Scaling speeds
+reparametrises time. Put \(s=a+b\). Choose \(k\) with
+\(ak\equiv\lfloor s/2\rfloor\pmod s\). At \(t=k/s\), \(a\) and
+\(b\) have opposite residues and both distances are
+\(\lfloor s/2\rfloor/s>1/3\) if \(s\ge4\).
+For \(s=3\) the triple of points \(0,t,2t\) has a pair at distance
+at most \(1/3\). Its possible pairwise distances are \(\dist t\)
+and \(\dist{2t}\). Time \(1/3\) attains the bound.
+Thus precisely \(v=2u\) gives equality.
+For \(n=4\) the three-speed lower bound and equality classification
+give \(\{1,2,3\}\) up to a common scale
+\cite[Theorem 5.2 and Corollary 5.3]{kravitz}. The retained old speed
+is either 1 or 3 and is smaller than \(u,v\). The condition
+\(u\ge4\) leaves only \(r=1,\ (u,v)=(6,9)\). Two distinct deletions
+require \(n\ge3\).
+
+\paragraph{Formal proof and reproducibility.}
+The accompanying Lean 4.36.0 proof treats every \(n\ge5\).
+In scaled time it verifies 452 rows of interval certificates
+indexed by \((n,u)\). Their 574 intervals have rational endpoints
+\(A/D,B/D\). Endpoint inequalities certify each old speed and \(u\).
+For the finite values of \(v\), the integer
+\(j=\lfloor(vA+D)/(nD)\rfloor\) satisfies
+\(vA<D(n(j+1)-1)\). The checker tests \(D(nj+1)<vB\).
+These inequalities give an overlap with the open good band. A width
+inequality at the row cutoff covers all larger \(v\).
+A separate closed cover of \([0,1]\) verifies the exceptional upper
+bound. The public theorems give strict real-time witnesses, the
+supremum value for the exception and the numerical equality
+classification. The small dimensions above use the indicated direct
+argument and published theorem. Running \texttt{lake build} in the
+supplied Lean package checks the proof. Running
+\texttt{python verify.py} in the verification directory reproduces
+Table~\ref{tab:checks}'s total counts by exact interval intersection.
+
+\begin{thebibliography}{9}\small
+\bibitem{gw} L. Goddyn and E. B. Wong, \emph{Tight instances of the
+lonely runner}, Integers 6 (2006), A38.
+\href{https://zenodo.org/records/8275490}{Article and original table}.
+\bibitem{kravitz} N. Kravitz, \emph{Barely lonely runners and very lonely
+runners}, Combinatorial Theory 1 (2021), no.~17.
+\href{https://escholarship.org/uc/item/3wx931fh}{Published article}.
+\bibitem{zhang} Y. Zhang (Yuhan), \emph{Tight instances of the lonely
+runner conjecture: one-entry modifications and the growth of speeds},
+\href{https://arxiv.org/abs/2608.13599v3}{arXiv:2608.13599v3} (2026).
+\bibitem{bound} Y. Zhang (Yongxian), \emph{A quadratic speed bound
+for two-entry lonely runner modifications}, November 2026.
+\href{https://doi.org/10.5281/zenodo.24567477}{Archived manuscript}.
+\end{thebibliography}
+\end{document}
