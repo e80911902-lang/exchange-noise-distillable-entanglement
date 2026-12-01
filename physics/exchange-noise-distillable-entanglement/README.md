@@ -18,7 +18,7 @@ To follow the sharp bound, start with the local entropy estimate behind Eq. (6) 
 
 ## Reproduce the calculations
 
-Download [reproducibility.zip](https://github.com/e80911902-lang/exchange-noise-distillable-entanglement/releases/download/v1.0/reproducibility.zip) and extract it. The README inside the archive maps the paper's figures, finite-chain certificates, Mathematica checks and eight-site example to the exact programs, inputs and saved outputs. The calculation programs use Python with NumPy, SciPy and Matplotlib, or Wolfram Mathematica, as listed there.
+Download [reproducibility.zip](https://github.com/e80911902-lang/math-physics-papers/releases/download/v1.0/reproducibility.zip) and extract it. The README inside the archive maps the paper's figures, finite-chain certificates, Mathematica checks and eight-site example to the exact programs, inputs and saved outputs. The calculation programs use Python with NumPy, SciPy and Matplotlib, or Wolfram Mathematica, as listed there.
 
 For the eight-site example in Supplemental Sec. S12 A, run this in the extracted archive's root directory.
 

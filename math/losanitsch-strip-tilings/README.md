@@ -9,4 +9,4 @@ This paper proves Mathar’s Conjectures 25–30 from Table 55. On a five-row bo
 
 Run `lake build` in `lean/` to check the formal proofs. From this paper’s directory, run `python -B verification/check_table55.py` to enumerate the tilings. The [reproduction instructions](supplement/novelty.md#验证与复现) also cover the printed table and all six rational identities.
 
-Run `sha256sum -c SHA256SUMS` from this directory to verify the reviewed PDF, TeX source, proof and code. The archived logs and review patches retain the [file paths used at the time of review](https://github.com/e80911902-lang/exchange-noise-distillable-entanglement/tree/858243b0edaceb436ca6883521d13d5c94468516/math).
+Run `sha256sum -c SHA256SUMS` from this directory to verify the reviewed PDF, TeX source, proof and code. The archived logs and review patches retain the [file paths used at the time of review](https://github.com/e80911902-lang/math-physics-papers/tree/858243b0edaceb436ca6883521d13d5c94468516/math).
