@@ -13,7 +13,7 @@
 | 各列生成函数和恰有两个交点的数列 | Lang 于 2001 年 5 月 8 日已将该三角形的一般列生成函数录入 OEIS，Kong 于 2005 年记下反读双色串的解释。恰有两个标记的位置给出 A002620。转回本题时，$m$ 个块对应的串长为 $m-1$，无交点列须补空板，原文的长度变量满足 $x=z^6$。[A034851 官方条目原始记录](https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A034/A034851.seq) · [A002620](https://oeis.org/A002620) |
 | 对 $0<a<b$、$a\nmid b$，高 $a+b$ 时可铺当且仅当长度为 $\operatorname{lcm}(a,b)$ 的倍数 | 这条存在性结论直接由 de Bruijn–Klarner 判据推出。Bower、Michael 第 7 页推论 6 明确允许砖旋转。取高 $a+b$，$a,b$ 都不能整除这一边，故二者都须整除另一边。该判据本身只判定能否铺满。[推论 6 原文](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v11i1n7/pdf/#page=7) |
 | 一般尺寸下，单个标准块的两种排布 | Rémila 在 2005 年 §4.1.1、图 4 明列了两条横带上下交换的局部变换。令 $g=\gcd(a,b)$，代入互素的 $a/g,b/g$，再放大 $g$ 倍，就是本稿的整个标准块。他研究多边形铺法的局部变换和连通性。这个单块及其交换已有文献归属。[Rémila，论文 DOI](https://doi.org/10.1007/s00454-005-1173-3) |
-| 条带铺法与相同方向接缝的反读类之间的双射 | 在每条接缝记下左右块是否同向。记号串和首块能重建铺法，更换首块相当于上下反射，左右反射使记号串反读。于是表中的正长度一行正好对应三角形的一整行。短文的定理 1 给出一般尺寸的结构及统计量的证明。[本文定理 1](tilings.pdf#page=1) |
+| 条带铺法与相同方向接缝的反读类之间的双射 | 在每条接缝记下左右块是否同向。记号串和首块能重建铺法，更换首块相当于上下反射，左右反射使记号串反读。于是表中的正长度一行正好对应三角形的一整行。短文的定理 1 给出一般尺寸的结构及统计量的证明。[本文定理 1](../tilings.pdf#page=1) |
 
 一般尺寸推广包括无穷多个互不相似的例子，如 $2\times b$、奇数 $b\ge3$。任一单位列必须恰有一段高 $a$、一段高 $b$，最大连续同型列段的两个横带同时封口。这个事实既给出标准块宽度，也保证交点只能出现在同型块的接缝。两个方向的全板反射都要计算，直接将保留方向的计数除以 4 会漏掉有额外对称性的铺法。
 
@@ -40,23 +40,25 @@ $$
 
 ## 验证与复现
 
-从项目根目录运行。命令把原始 PDF 保存到临时目录，供程序读取第 37 页。[原文 PDF](https://arxiv.org/pdf/1311.6135v1)
+从论文目录 `math/losanitsch-strip-tilings/` 运行。命令把原始 PDF 保存到临时目录，供程序读取第 37 页。[原文 PDF](https://arxiv.org/pdf/1311.6135v1)
 
 ```powershell
 $matharLake = Join-Path $env:USERPROFILE '.elan/bin/lake.exe'
-& $matharLake build MathResearch.Mathar28.Columns
-& $matharLake env lean MathResearch/MatharTable55.lean
 $matharPdf = Join-Path $env:TEMP 'mathar-1311.6135v1.pdf'
 curl.exe -fL 'https://arxiv.org/pdf/1311.6135v1' -o $matharPdf
+Push-Location lean
+& $matharLake build MathResearch.Mathar28.Columns
+& $matharLake env lean MathResearch/MatharTable55.lean
 & $matharLake build
-uv run --with sympy python -B research/mathar28/check_table55.py --algebra $matharPdf
+Pop-Location
+uv run --with sympy python -B verification/check_table55.py --algebra $matharPdf
 ```
 
-Lean 4.36.0 通过了按任意 $t$ 的合法列串商与反读串商的显式等价 `orbitEquiv`。同一模块还验证了合法长度等价于 $6\mid n$、不相容长度对任意 $t$ 均无铺法、空列串唯一且有零个交点，以及 $t=2$ 的商与猜想 28 中的商等价。这五项的公理依赖均为 `propext`、`Classical.choice`、`Quot.sound`。猜想 28 的系数及形式幂级数也已通过 Lean。平面砖块与列串的双向解释、几何四角点与列谓词的对应、两种反射生成全板对称群、一般 $a,b$ 的论证和其余生成函数的推导见正文。默认构建成功，共 2966 个任务，项目 Lean 源码扫描无 `sorry`、`admit`、附加公理声明、`unsafe` 或 `native_decide`。[全交点数 Lean 源码](../../../MathResearch/MatharTable55.lean) · [猜想 28 的几何与形式化细节](../proof.md)
+Lean 4.36.0 通过了按任意 $t$ 的合法列串商与反读串商的显式等价 `orbitEquiv`。同一模块还验证了合法长度等价于 $6\mid n$、不相容长度对任意 $t$ 均无铺法、空列串唯一且有零个交点，以及 $t=2$ 的商与猜想 28 中的商等价。这五项的公理依赖均为 `propext`、`Classical.choice`、`Quot.sound`。猜想 28 的系数及形式幂级数也已通过 Lean。平面砖块与列串的双向解释、几何四角点与列谓词的对应、两种反射生成全板对称群、一般 $a,b$ 的论证和其余生成函数的推导见正文。默认构建成功，共 2966 个任务，项目 Lean 源码扫描无 `sorry`、`admit`、附加公理声明、`unsafe` 或 `native_decide`。[全交点数 Lean 源码](../lean/MathResearch/MatharTable55.lean) · [猜想 28 的几何与形式化细节](conjecture-28/proof.md)
 
-对原题，逐砖程序枚举了全部整数长度 $0\le n\le48$，按全板对称与交点数分组，所有组的计数均一致。对 $2\times5$、$3\times4$、$4\times6$、$3\times7$ 四种砖，同一程序枚举直到三个标准块的宽度（分别为 30、36、36、63），包括中间所有不能铺满的长度。程序另从原文第 37 页读取表格，18 个行和及 270 个已印分项均相符。SymPy 1.14.0 对二元生成函数分别取总和和前五列，将其与原文的六个有理式逐项相减并作精确约分，结果均为零。[复现程序](../check_table55.py)
+对原题，逐砖程序枚举了全部整数长度 $0\le n\le48$，按全板对称与交点数分组，所有组的计数均一致。对 $2\times5$、$3\times4$、$4\times6$、$3\times7$ 四种砖，同一程序枚举直到三个标准块的宽度（分别为 30、36、36、63），包括中间所有不能铺满的长度。程序另从原文第 37 页读取表格，18 个行和及 270 个已印分项均相符。SymPy 1.14.0 对二元生成函数分别取总和和前五列，将其与原文的六个有理式逐项相减并作精确约分，结果均为零。[复现程序](../verification/check_table55.py)
 
-编译器输出、逐砖枚举结果与源文件 SHA-256 摘要保存在实测日志中。稿件由一个 LaTeX 文件组成，图用 TikZ 绘制。在稿件目录运行两遍 `pdflatex -halt-on-error tilings.tex` 即可生成带交叉引用的三页 PDF。[实测日志](verification.txt) · [LaTeX 源稿](tilings.tex)
+编译器输出、逐砖枚举结果与源文件 SHA-256 摘要保存在实测日志中。稿件由一个 LaTeX 文件组成，图用 TikZ 绘制。在 `source/` 中运行两遍 `pdflatex -halt-on-error tilings.tex` 即可生成带交叉引用的三页 PDF。[实测日志](../verification/verification.txt) · [LaTeX 源稿](../source/tilings.tex)
 
 ## 独立评审与修订
 

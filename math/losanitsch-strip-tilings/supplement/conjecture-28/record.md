@@ -27,7 +27,7 @@
 
 ## 复现方法
 
-在项目根目录运行下列命令。新签出、尚无本地模块编译产物时，先执行 `lake build MathResearch.Mathar28.Columns` 以构建前两层模块，再做逐文件检查。
+在论文目录的 `lean/` 子目录运行下列命令。新签出、尚无本地模块编译产物时，先执行 `lake build MathResearch.Mathar28.Columns` 以构建前两层模块，再做逐文件检查。
 
 ```powershell
 & "$env:USERPROFILE\.elan\bin\lake.exe" env lean --version
@@ -35,10 +35,10 @@
 & "$env:USERPROFILE\.elan\bin\lake.exe" env lean MathResearch/Mathar28/Columns.lean
 & "$env:USERPROFILE\.elan\bin\lake.exe" env lean MathResearch/Mathar28.lean
 & "$env:USERPROFILE\.elan\bin\lake.exe" build
-python research/mathar28/check_tilings.py
+python -B ../verification/check_tilings.py
 ```
 
-根目录的 `lean-toolchain` 和 `lake-manifest.json` 固定了 Lean 4.36.0 及相应 mathlib。实测 Lean 提交号为 `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`。三个文件各自经 `lake env lean` 退出码 0。接入默认目标后，`lake build` 退出码 0，输出 `Build completed successfully (2964 jobs).`。`wordSetoid_iff`、`class_count`、`raster_read`、`boardCount_blocks`、`quarter_square` 和 `conjecture28` 的 `#print axioms` 输出均为 `[propext, Classical.choice, Quot.sound]`。源文件检查无占位证明或自设公理。
+Lean 工程内的 `lean-toolchain` 和 `lake-manifest.json` 固定了 Lean 4.36.0 及相应 mathlib。实测 Lean 提交号为 `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`。三个文件各自经 `lake env lean` 退出码 0。接入默认目标后，`lake build` 退出码 0，输出 `Build completed successfully (2964 jobs).`。`wordSetoid_iff`、`class_count`、`raster_read`、`boardCount_blocks`、`quarter_square` 和 `conjecture28` 的 `#print axioms` 输出均为 `[propext, Classical.choice, Quot.sound]`。源文件检查无占位证明或自设公理。
 
 `check_tilings.py` 逐次取最左、同列最下的未铺单元格，尝试两种方向的单砖。覆盖该格的下一块砖一定以它为左下格，否则会与一个更早已铺格重叠。程序直接数内点的砖角并对四种全板变换取代表。实测遍历所有整数长度 $0\le n\le48$，其中 $n=0,6,\ldots,48$ 的两交点类数依次为 $0,0,0,1,2,4,6,9,12$。另将闭式与表 55 从 $n=6$ 到 $108$ 的全部 18 个已印系数核对，全部相符。这两项有限核对用于排错，一般性来自证明和 Lean 定理。
 
