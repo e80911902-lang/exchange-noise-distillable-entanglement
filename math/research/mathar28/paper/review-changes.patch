@@ -1,0 +1,200 @@
+--- a/research/mathar28/paper/tilings.tex
++++ b/research/mathar28/paper/tilings.tex
+@@ -54,25 +54,30 @@
+ The existence assertion also follows from the de Bruijn--Klarner
+ tileability criterion \cite[Corollary~6]{BM}. Since neither \(a\)
+ nor \(b\) divides \(H\), that criterion requires both to divide \(n\).
+-We describe each tiling in order to keep track of its meetings.
++The two fillings of a single block are the configurations exchanged by
++R\'emila's weak vertical flip, after dividing the dimensions by
++\(\gcd(a,b)\) \cite[\S4.1.1, Fig.~4]{Remila}. We describe how blocks
++fit together along the strip and how their meetings behave under reflection.
+ 
+ \begin{proof}
+ In the interior of any unit column the brick heights sum to \(a+b\).
+ There is at most one height \(b\), since \(2b>a+b\). There must be one,
+ since otherwise \(a\) would divide \(a+b\) and hence \(b\). The remaining
+-height is exactly \(a\). Call a column \(A\) or \(B\) according as its
+-lower brick has height \(a\) or \(b\).
+-
+-At a change of type the two columns have no entire vertical brick
+-interval in common. No brick crosses that boundary. Each maximal run
++height \(a\) is filled by one brick of height \(a\). Call a column \(A\)
++or \(B\) according as its lower brick has height \(a\) or \(b\).
++
++At a change of type the vertical intervals \([0,a],[a,H]\) on one side
++differ from both \([0,b],[b,H]\) on the other. No brick crosses that boundary. Each maximal run
+ of a single type therefore starts and ends at a full-height cut or an
+ outer edge. Its two bands are filled uniquely from their common left
+ end by bricks of widths \(b\) and \(a\). Their right ends coincide after
+ a multiple of \(D\) columns. Cutting also at each intermediate multiple
+ of \(D\) gives a unique word of \(m\) standard blocks. Conversely, every
+-word in \(A,B\) produces a tiling by concatenation.
+-
+-Within a block a meeting would require a vertical brick boundary in
++word in \(A,B\) produces a tiling by concatenation, and the lower
++brick in each block recovers its letter.
++
++Within a block a meeting must lie on its sole internal horizontal seam.
++It would require a vertical brick boundary in
+ both bands at the same positive distance, strictly less than \(D\), from
+ the left side. There is no such common multiple of \(a,b\). At a block
+ boundary the two horizontal cuts agree exactly when the blocks have the
+@@ -81,11 +86,12 @@
+ 
+ For a block word \(w_1\cdots w_m\) record \(s_i=1\) if
+ \(w_i=w_{i+1}\), and \(s_i=0\) otherwise. The seam word \(s\) and a
+-choice of \(w_1\) reconstruct the tiling. The two choices differ by
+-reflection across the horizontal midline. Reflection across the vertical
+-midline reverses \(s\), since each individual block is left-right
+-symmetric. These two reflections generate all board symmetries. Indeed,
+-writing \(a=gu,b=gv\) for \(g=\gcd(a,b)\) gives \(2\le u<v\), so
++choice of \(w_1\) reconstruct the tiling. Reflection across the horizontal
++midline exchanges the two choices and preserves \(s\). Reflection across
++the vertical midline reverses \(s\), since each band in a block is a row
++of equal-width bricks symmetric about its midpoint. These two reflections
++generate all board symmetries. Indeed, writing \(a=gu,b=gv\) for
++\(g=\gcd(a,b)\) gives coprime \(2\le u<v\), so
+ \(uv>u+v\) and \(Dm\ge D=guv>H\). Conversely, equal seam words have
+ congruent tilings, and reversal is realized by a board reflection.
+ \end{proof}
+@@ -118,8 +124,8 @@
+ modulo reversal. These are the entries of Losanitsch's triangle
+ \cite[Theorem~3.5]{Cigler}. Amdeberhan, Can and Moll gave their binomial
+ formula and row polynomials \cite[Theorem~2.8 and Eq.~(2.13) in the
+-preprint]{ACM}. Theorem~\ref{thm:words} identifies row \(6m\) of
+-Mathar's table with row \(\ell=m-1\) of this triangle.
++preprint]{ACM}. For \(m\ge1\), Theorem~\ref{thm:words} identifies the row
++of Mathar's table indexed by \(n=6m\) with row \(\ell=m-1\) of this triangle.
+ 
+ For clarity, give each one in a word weight \(y\). Averaging the
+ weights of all words and of words fixed by reversal gives the row
+@@ -150,7 +156,9 @@
+  =1+\frac{x}{2}\left(\frac{1}{1-x(1+y)}
+        +\frac{1+x(1+y)}{1-x^2(1+y^2)}\right).
+ \end{equation}
+-The initial \(1\) accounts for the empty board.
++The initial \(1\) accounts for the empty board. By Theorem~\ref{thm:words},
++every length \(n\) with \(6\nmid n\) has zero count, so the generating
++function by actual board length is \(F(z^6,y)\).
+ 
+ \begin{corollary}\label{cor:columns}
+ Let \(F_t(x)=[y^t]F(x,y)\), \(h=\lfloor(t+1)/2\rfloor\), and
+@@ -167,8 +175,9 @@
+ If their lengths sum to \(j\), the board has \(t+1+j\) blocks.
+ All gaps are free for the identity. For reversal, the \(h\) pairs
+ of opposite gaps must have equal lengths, and a central gap, when
+-present, is free. Averaging the two generating functions gives
+-\eqref{eq:column}, with the empty board accounted for separately.
++present, is free. Burnside's lemma applies to the finite set of gap
++tuples for each fixed \(j\). Summing those averages gives \eqref{eq:column},
++with the empty board accounted for separately.
+ \end{proof}
+ 
+ After removing the empty-board term and the factor \(x\) for the first
+@@ -177,11 +186,13 @@
+ 
+ For the row sums, setting \(y=1\) in \eqref{eq:bivariate} gives
+ \[
+- F(x,1)=\frac14\left(1+\frac1{1-2x}\right)
++ F(x,1)=1+\frac{x}{2}\left(\frac1{1-2x}+\frac{1+2x}{1-2x^2}\right)
++       =\frac14\left(1+\frac1{1-2x}\right)
+           +\frac{1+x}{2(1-2x^2)}.
+ \]
+-This is Conjecture~25. Substitution into \eqref{eq:column} gives the
+-remaining five identities in the original order.
++This is Conjecture~25. Its positive-degree coefficients are the row
++sums recorded as OEIS A005418 \cite{OEIS}. Substitution into
++\eqref{eq:column} gives the remaining five identities in the original order.
+ \[
+ \begin{array}{@{}ccl@{}}
+ \toprule
+@@ -198,17 +209,18 @@
+ All series are formal. In particular \(x^3=z^{18}\) in Conjecture~28.
+ 
+ \paragraph{Formal verification.}
+-For \(a=2,b=3\), accompanying Lean~4 code proves the equivalence in
+-Theorem~\ref{thm:words} for all meeting counts from a local column
+-encoding. Each column specifies which band is lower and the two
+-horizontal offsets inside the bricks. The offsets start at zero,
+-advance modulo the corresponding widths, and end at the last
+-position of each brick. If a brick continues, its band stays fixed.
+-Placing a brick at each offset zero recovers the grid tiling.
+-The code also verifies \eqref{eq:square} and the formal power-series
+-identity for Conjecture~28. The interpretation of the column encoding
+-as a planar covering, the arbitrary-brick statement, and the remaining
+-generating-function calculations are proved here.
++For \(a=2,b=3\), accompanying Lean~4 code proves the orbit equivalence
++for every meeting count from a local column encoding. It also checks
++the allowable lengths, the empty board, \eqref{eq:square}, and the
++formal power-series identity for Conjecture~28. Each column specifies
++which band is lower and the horizontal offset in each brick. The offsets
++advance modulo the brick widths, with complete bricks at both ends.
++A continuing brick keeps its band. Starting a brick in the indicated
++band at each zero offset recovers the tiling. The planar argument in
++Theorem~\ref{thm:words} identifies the coded meetings with four-brick
++corners and the two coded reflections with generators of the full board
++symmetry group. These geometric identifications, the general brick sizes,
++and the other generating functions are justified by the written proofs.
+ 
+ \begin{thebibliography}{9}
+ \bibitem{ACM}
+@@ -235,7 +247,12 @@
+ \href{https://arxiv.org/abs/1406.7788}{arXiv:1406.7788}.
+ \bibitem{OEIS}
+ OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer
+-Sequences}, \href{https://oeis.org/A034851}{A034851}.
+-Column generating function contributed by W. Lang, 8 May 2001.
++Sequences}, \href{https://oeis.org/A034851}{A034851} and
++\href{https://oeis.org/A005418}{A005418}. Column generating function
++for A034851 contributed by W. Lang, 8 May 2001.
++\bibitem{Remila}
++E. R\'emila, Tiling a polygon with two kinds of rectangles,
++\emph{Discrete Comput. Geom.} \textbf{34} (2005), 313--330.
++\href{https://doi.org/10.1007/s00454-005-1173-3}{doi:10.1007/s00454-005-1173-3}.
+ \end{thebibliography}
+ \end{document}
+--- a/MathResearch/MatharTable55.lean
++++ b/MathResearch/MatharTable55.lean
+@@ -16,6 +16,26 @@
+   {xs : List Column // xs.length = 6 * (s + 1) ∧ Legal xs ∧ junctions xs = t}
+ 
+ abbrev Flags (s t : ℕ) := {v : List Bool // v.length = s ∧ v.count true = t}
++
++/-- The possible lengths of legal column lists, including the empty board. -/
++theorem legal_length_iff (n : ℕ) :
++    (∃ xs : List Column, Legal xs ∧ xs.length = n) ↔ 6 ∣ n := by
++  constructor
++  · rintro ⟨xs, hx, rfl⟩
++    refine ⟨(readBlocks xs).length, ?_⟩
++    simpa only [length_raster] using (congrArg List.length (raster_read xs hx)).symm
++  · rintro ⟨m, rfl⟩
++    exact ⟨raster (List.replicate m false), legal_raster _, by simp⟩
++
++theorem no_board_of_not_dvd {n : ℕ} (t : ℕ) (hn : ¬ 6 ∣ n) :
++    IsEmpty {xs : List Column // xs.length = n ∧ Legal xs ∧ junctions xs = t} :=
++  ⟨fun xs => hn ((legal_length_iff n).mp ⟨xs.val, xs.property.2.1, xs.property.1⟩)⟩
++
++theorem zero_length_iff (xs : List Column) (t : ℕ) :
++    (xs.length = 0 ∧ Legal xs ∧ junctions xs = t) ↔ xs = [] ∧ t = 0 := by
++  cases xs with
++  | nil => simp [Legal, junctions, eq_comm]
++  | cons p qs => simp
+ 
+ def reversal (s t : ℕ) : Setoid (Flags s t) where
+   r u v := u.val = v.val ∨ u.val = v.val.reverse
+@@ -85,6 +105,14 @@
+     induction q using Quotient.inductionOn with
+     | _ v => exact congrArg (Quotient.mk (reversal s t)) (to_from v)
+ 
++/-- At weight two this quotient is the board quotient used in Conjecture 28. -/
++def twoMeetingEquiv (s : ℕ) : Quotient (symmetries s 2) ≃ BoardClasses (6 * (s + 1)) :=
++  Equiv.refl _
++
++#print axioms legal_length_iff
++#print axioms no_board_of_not_dvd
++#print axioms zero_length_iff
+ #print axioms orbitEquiv
++#print axioms twoMeetingEquiv
+ 
+ end MathResearch.MatharTable55

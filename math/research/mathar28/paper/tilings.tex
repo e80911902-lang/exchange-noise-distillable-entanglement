@@ -1,0 +1,258 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=26mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!55!black]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\hypersetup{pdftitle={Losanitsch's triangle in tilings of a five-row strip},
+ pdfsubject={Rectangular tilings, four-corner meetings and reversal classes}}
+\begin{document}
+\begin{center}
+{\LARGE Losanitsch's triangle in tilings of a five-row strip\par}
+\end{center}
+\begin{abstract}
+Mathar conjectured six generating functions for tilings of a five-row
+rectangle by \(2\times3\) bricks, counted up to symmetry and refined by
+the number of points at which four brick corners meet. We identify the
+tilings with binary words up to reversal, with each four-corner meeting
+recorded by a one. The resulting entries form Losanitsch's triangle.
+Its row polynomials give all six conjectures, including a quarter-square
+formula for two meetings. The same correspondence holds for \(a\times b\)
+bricks on a strip of height \(a+b\) whenever \(a<b\) and \(a\nmid b\).
+\end{abstract}
+
+\section{From brick tilings to reversible words}
+
+Work on the unit square grid. Bricks are unlabelled, their sides follow
+the grid, and either orientation is allowed. A \emph{meeting} is an
+interior vertex at which four distinct bricks have corners. Two tilings
+are congruent if an isometry of the whole board takes one to the other.
+Mathar observed that a tiling of a \(5\times6m\) rectangle by \(2\times3\)
+bricks breaks into \(m\) blocks of two types, and obtained
+\(2\binom{m-1}{t}\) oriented tilings with \(t\) meetings for \(m\ge1\)
+\cite[\S5.1, p.~31]{Mathar13}. The same two choices appear as five-step
+cycles in his transfer graph \cite[\S3.4, Fig.~10]{Mathar14}.
+His Table~55 in \cite{Mathar13} counts congruence classes.
+The six generating functions for its row sums and first five columns
+are Conjectures~25--30 \cite[\S5.2, pp.~36--37]{Mathar13}.
+
+\begin{theorem}\label{thm:words}
+Let \(a,b\) be positive integers with \(a<b\) and \(a\nmid b\), and set
+\(H=a+b\), \(D=\lcm(a,b)\). A nonempty \(H\times n\) board admits a
+tiling by \(a\times b\) bricks exactly when \(n=Dm\) for an integer
+\(m\ge1\). For each such \(m\) and each \(t\ge0\), tilings with \(t\)
+meetings, up to congruence, are in bijection with length-\((m-1)\)
+binary words having \(t\) ones, up to reversal.
+\end{theorem}
+
+The existence assertion also follows from the de Bruijn--Klarner
+tileability criterion \cite[Corollary~6]{BM}. Since neither \(a\)
+nor \(b\) divides \(H\), that criterion requires both to divide \(n\).
+The two fillings of a single block are the configurations exchanged by
+R\'emila's weak vertical flip, after dividing the dimensions by
+\(\gcd(a,b)\) \cite[\S4.1.1, Fig.~4]{Remila}. We describe how blocks
+fit together along the strip and how their meetings behave under reflection.
+
+\begin{proof}
+In the interior of any unit column the brick heights sum to \(a+b\).
+There is at most one height \(b\), since \(2b>a+b\). There must be one,
+since otherwise \(a\) would divide \(a+b\) and hence \(b\). The remaining
+height \(a\) is filled by one brick of height \(a\). Call a column \(A\)
+or \(B\) according as its lower brick has height \(a\) or \(b\).
+
+At a change of type the vertical intervals \([0,a],[a,H]\) on one side
+differ from both \([0,b],[b,H]\) on the other. No brick crosses that boundary. Each maximal run
+of a single type therefore starts and ends at a full-height cut or an
+outer edge. Its two bands are filled uniquely from their common left
+end by bricks of widths \(b\) and \(a\). Their right ends coincide after
+a multiple of \(D\) columns. Cutting also at each intermediate multiple
+of \(D\) gives a unique word of \(m\) standard blocks. Conversely, every
+word in \(A,B\) produces a tiling by concatenation, and the lower
+brick in each block recovers its letter.
+
+Within a block a meeting must lie on its sole internal horizontal seam.
+It would require a vertical brick boundary in
+both bands at the same positive distance, strictly less than \(D\), from
+the left side. There is no such common multiple of \(a,b\). At a block
+boundary the two horizontal cuts agree exactly when the blocks have the
+same type. There is then one meeting. Different types give two
+T-junctions at different heights.
+
+For a block word \(w_1\cdots w_m\) record \(s_i=1\) if
+\(w_i=w_{i+1}\), and \(s_i=0\) otherwise. The seam word \(s\) and a
+choice of \(w_1\) reconstruct the tiling. Reflection across the horizontal
+midline exchanges the two choices and preserves \(s\). Reflection across
+the vertical midline reverses \(s\), since each band in a block is a row
+of equal-width bricks symmetric about its midpoint. These two reflections
+generate all board symmetries. Indeed, writing \(a=gu,b=gv\) for
+\(g=\gcd(a,b)\) gives coprime \(2\le u<v\), so
+\(uv>u+v\) and \(Dm\ge D=guv>H\). Conversely, equal seam words have
+congruent tilings, and reversal is realized by a board reflection.
+\end{proof}
+
+The hypothesis \(a\nmid b\) matters. If \(a\mid b\), one can fill an
+\((a+b)\times b\) rectangle entirely with bricks of height \(a\).
+Such a column has more than two bands.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.46cm,y=.46cm,line width=.65pt,line cap=round]
+  \draw (0,0) rectangle (18,5);
+  \foreach \x in {6,12} {\draw (\x,0)--(\x,5);}
+  \draw (0,2)--(12,2) (12,3)--(18,3);
+  \foreach \x in {3,9} {\draw (\x,0)--(\x,2);}
+  \foreach \x in {2,4,8,10} {\draw (\x,2)--(\x,5);}
+  \foreach \x in {14,16} {\draw (\x,0)--(\x,3);}
+  \draw (15,3)--(15,5);
+  \fill (6,2) circle[radius=2.5pt];
+  \foreach \x/\letter in {3/A,9/A,15/B} {\node at (\x,-.55) {\small\(\letter\)};}
+\end{tikzpicture}
+\caption{The block word \(AAB\) on the \(5\times18\) board. The dot
+marks its only four-corner meeting. Its seam word is \(10\).}
+\label{fig:blocks}
+\end{figure}
+
+\section{Enumeration and the six generating functions}
+
+Let \(L(\ell,t)\) count length-\(\ell\) binary words with \(t\) ones
+modulo reversal. These are the entries of Losanitsch's triangle
+\cite[Theorem~3.5]{Cigler}. Amdeberhan, Can and Moll gave their binomial
+formula and row polynomials \cite[Theorem~2.8 and Eq.~(2.13) in the
+preprint]{ACM}. For \(m\ge1\), Theorem~\ref{thm:words} identifies the row
+of Mathar's table indexed by \(n=6m\) with row \(\ell=m-1\) of this triangle.
+
+For clarity, give each one in a word weight \(y\). Averaging the
+weights of all words and of words fixed by reversal gives the row
+polynomial. A mirrored pair in a fixed word contributes \(1+y^2\),
+and an unpaired central position contributes \(1+y\). Thus
+\begin{equation}\label{eq:row}
+ R_\ell(y)=\sum_{t\ge0}L(\ell,t)y^t
+ =\tfrac12\bigl((1+y)^\ell+
+ (1+y^2)^{\lfloor \ell/2\rfloor}(1+y)^{\ell\bmod2}\bigr).
+\end{equation}
+In particular, two marked positions are fixed as a set exactly when
+they are a mirror pair. There are \(\lfloor\ell/2\rfloor\) such pairs.
+It follows that
+\begin{equation}\label{eq:square}
+ L(\ell,2)=\tfrac12\left(\binom{\ell}{2}+
+ \left\lfloor\tfrac{\ell}{2}\right\rfloor\right)
+ =\left\lfloor\tfrac{\ell^2}{4}\right\rfloor.
+\end{equation}
+For \(m=1,2,3\) this gives \(0,0,1\) tiling classes, respectively.
+
+For \(2\times3\) bricks let \(A_{m,t}\) denote the number of classes on
+the \(5\times6m\) board. Set \(A_{0,0}=1\) and \(A_{0,t}=0\) for
+\(t>0\). Write \(x=z^6\), so that \(x\) marks blocks and \(z\) marks
+actual board length. Summing \eqref{eq:row} over even and odd \(\ell\)
+gives
+\begin{equation}\label{eq:bivariate}
+ F(x,y)=\sum_{m,t\ge0} A_{m,t}x^m y^t
+ =1+\frac{x}{2}\left(\frac{1}{1-x(1+y)}
+       +\frac{1+x(1+y)}{1-x^2(1+y^2)}\right).
+\end{equation}
+The initial \(1\) accounts for the empty board. By Theorem~\ref{thm:words},
+every length \(n\) with \(6\nmid n\) has zero count, so the generating
+function by actual board length is \(F(z^6,y)\).
+
+\begin{corollary}\label{cor:columns}
+Let \(F_t(x)=[y^t]F(x,y)\), \(h=\lfloor(t+1)/2\rfloor\), and
+\(\epsilon=(t+1)\bmod2\). Then
+\begin{equation}\label{eq:column}
+ F_t(x)=\mathbf 1_{t=0}
+ +\frac{x^{t+1}}2
+ \left(\frac1{(1-x)^{t+1}}+
+       \frac1{(1-x^2)^h(1-x)^\epsilon}\right).
+\end{equation}
+\end{corollary}
+\begin{proof}
+A seam word with \(t\) ones has \(t+1\) ordered gaps of zeros.
+If their lengths sum to \(j\), the board has \(t+1+j\) blocks.
+All gaps are free for the identity. For reversal, the \(h\) pairs
+of opposite gaps must have equal lengths, and a central gap, when
+present, is free. Burnside's lemma applies to the finite set of gap
+tuples for each fixed \(j\). Summing those averages gives \eqref{eq:column},
+with the empty board accounted for separately.
+\end{proof}
+
+After removing the empty-board term and the factor \(x\) for the first
+block, \eqref{eq:column} is the column generating function recorded by
+Lang in 2001 for OEIS A034851 \cite{OEIS}.
+
+For the row sums, setting \(y=1\) in \eqref{eq:bivariate} gives
+\[
+ F(x,1)=1+\frac{x}{2}\left(\frac1{1-2x}+\frac{1+2x}{1-2x^2}\right)
+       =\frac14\left(1+\frac1{1-2x}\right)
+          +\frac{1+x}{2(1-2x^2)}.
+\]
+This is Conjecture~25. Its positive-degree coefficients are the row
+sums recorded as OEIS A005418 \cite{OEIS}. Substitution into
+\eqref{eq:column} gives the remaining five identities in the original order.
+\[
+\begin{array}{@{}ccl@{}}
+\toprule
+ \text{Conjecture} & t & F_t(x)\\
+\midrule
+ 26&0&1/(1-x)\\
+ 27&1&x^2/\bigl((1+x)(1-x)^2\bigr)\\
+ 28&2&x^3/\bigl((1+x)(1-x)^3\bigr)\\
+ 29&3&x^4(1+x^2)/\bigl((1+x)^2(1-x)^4\bigr)\\
+ 30&4&x^5(1+x^2)/\bigl((1+x)^2(1-x)^5\bigr)\\
+\bottomrule
+\end{array}
+\]
+All series are formal. In particular \(x^3=z^{18}\) in Conjecture~28.
+
+\paragraph{Formal verification.}
+For \(a=2,b=3\), accompanying Lean~4 code proves the orbit equivalence
+for every meeting count from a local column encoding. It also checks
+the allowable lengths, the empty board, \eqref{eq:square}, and the
+formal power-series identity for Conjecture~28. Each column specifies
+which band is lower and the horizontal offset in each brick. The offsets
+advance modulo the brick widths, with complete bricks at both ends.
+A continuing brick keeps its band. Starting a brick in the indicated
+band at each zero offset recovers the tiling. The planar argument in
+Theorem~\ref{thm:words} identifies the coded meetings with four-brick
+corners and the two coded reflections with generators of the full board
+symmetry group. These geometric identifications, the general brick sizes,
+and the other generating functions are justified by the written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{ACM}
+T. Amdeberhan, M. B. Can and V. H. Moll,
+Broken bracelets, Molien series, paraffin wax, and an elliptic curve
+of conductor 48, \emph{SIAM J. Discrete Math.} \textbf{25} (2011),
+1843--1859. \href{https://doi.org/10.1137/110819925}{doi:10.1137/110819925}.
+\href{https://arxiv.org/abs/1106.4693}{arXiv:1106.4693}.
+\bibitem{BM}
+R. J. Bower and T. S. Michael, When can you tile a box with translates
+of two given rectangular bricks?, \emph{Electron. J. Combin.}
+\textbf{11} (2004), N7.
+\href{https://doi.org/10.37236/1848}{doi:10.37236/1848}.
+\bibitem{Cigler}
+J. Cigler, Some remarks on Rogers--Szeg\H{o} polynomials and
+Losanitsch's triangle, 2017. \href{https://arxiv.org/abs/1711.03340}{arXiv:1711.03340}.
+\bibitem{Mathar13}
+R. J. Mathar, Paving rectangular regions with rectangular tiles:
+tatami and non-tatami tilings, 2013.
+\href{https://arxiv.org/abs/1311.6135v1}{arXiv:1311.6135v1}.
+\bibitem{Mathar14}
+R. J. Mathar, Tilings of rectangular regions by rectangular tiles:
+counts derived from transfer matrices, 2014.
+\href{https://arxiv.org/abs/1406.7788}{arXiv:1406.7788}.
+\bibitem{OEIS}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer
+Sequences}, \href{https://oeis.org/A034851}{A034851} and
+\href{https://oeis.org/A005418}{A005418}. Column generating function
+for A034851 contributed by W. Lang, 8 May 2001.
+\bibitem{Remila}
+E. R\'emila, Tiling a polygon with two kinds of rectangles,
+\emph{Discrete Comput. Geom.} \textbf{34} (2005), 313--330.
+\href{https://doi.org/10.1007/s00454-005-1173-3}{doi:10.1007/s00454-005-1173-3}.
+\end{thebibliography}
+\end{document}
