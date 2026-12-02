@@ -1,1 +1,0 @@
-{"conversation_id":"874d8a55-7305-4be5-acda-033ee432d384","status":"ERROR","response":"","error":"There was a network issue connecting to the server, please try again.","duration_seconds":1088.5750555,"num_turns":1,"usage":{"input_tokens":160474,"output_tokens":78149,"thinking_tokens":63335,"cache_read_tokens":1829162,"total_tokens":238623},"finished_reason":"error"}

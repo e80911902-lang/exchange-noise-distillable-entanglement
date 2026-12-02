@@ -1,0 +1,42 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,left=25mm,right=25mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array}
+\usepackage[hidelinks,unicode]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.1em minus 0.08em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\hypersetup{pdftitle={Finite reduction and interval certificates}}
+\begin{document}
+{\small Supplement to \emph{Deleting speed two in the lonely runner problem}\par}
+\vspace{0.4em}
+{\LARGE\bfseries Finite reduction and interval certificates\par}
+\vspace{0.65em}
+
+\textbf{Setting.} Yuhan Zhang, \emph{Tight instances of the Lonely Runner Conjecture: one-entry modifications and the growth of speeds}, arXiv:2608.13599v3, 18 October 2026, Question 8.1, p. 18, asks for the tight modifications of two entries of $[n-1]$. Fix the stationary observer. For integer speeds $V$, put $L(V)=\max_{t\in\mathbb R}\min_{w\in V}\min_{j\in\mathbb Z}|wt-j|$. Continuity, finiteness of $V$ and period one give a maximum. Tight means $L(V)=1/n$. \href{https://arxiv.org/html/2608.13599v3\#S8}{Question 8.1}
+
+\textbf{Theorem.} Let $n\ge5$, $1\le r<n$, $r\ne2$, and $n\le u<v$ be integers. Set $V=([n-1]\setminus\{2,r\})\cup\{u,v\}$. Then $L(V)>1/n$ except for $(n,r,u,v)=(8,3,11,13)$, where $L(V)=1/8$.
+
+Use scaled time $x=nt$. A speed $w$ is strictly clear at $x$ if $nj+1<wx<n(j+1)-1$ for some integer $j$. More generally write $C_g(y)$ if $nj+g<y<n(j+1)-g$ for some $j$. All intervals below are open unless specified otherwise.
+
+\textbf{Interval lemma.} Suppose $0\le g<n/2$, $w>0$ and $w(b-a)>2g$. Then some $s\in(a,b)$ satisfies $C_g(ws)$. In fact, with $j=\lfloor(wa+g)/n\rfloor$, one has $nj+g\le wa+2g<wb$ and $n(j+1)-g>wa$. The two open intervals overlap. For $n\ge5$, $0<u\le v$ and $u(b-a)>7$, there is an $x\in(a,b)$ with $C_1(ux)$ and $C_1(vx)$. Put $h=5/(4u)$. Trim $h$ from either end and use the first assertion for $u$ and $g=9/4$. The scaled length exceeds $7-5/2=9/2$, and $9/4<n/2$. At the resulting centre $s$, the whole interval $(s-h,s+h)$ preserves $C_1(ux)$ because $uh=5/4$. Its length multiplied by $v$ is at least $5/2>2$. Apply the first assertion to $v$ with $g=1$.
+
+\textbf{First reduction.} Write $x=n/2+y$ and take
+\[
+ \tfrac14<y<\frac{n-2}{2(n-1)}.
+\]
+For even $1\le w<n$ with $w\ne2$, one has $w\ge4$ and $1<wy<(n-2)/2$. For odd $w$, the residue of $wx$ modulo $n$ lies at $n/2+wy\in(1,n-1)$. Thus every retained speed is strictly clear on this interval. Its length is $(n-3)/(4(n-1))$. The two-speed lemma gives a witness whenever $u(n-3)>28(n-1)$. Consequently a tuple without a strict witness satisfies $5\le n\le30$ and $u\le\lfloor28(n-1)/(n-3)\rfloor$. Indeed $n\ge31$ would imply $u(n-3)\ge28n>28(n-1)$.
+
+\clearpage
+\textbf{Second reduction and finite check.} In ordinary time, restrict to $(0,1/2)$. A strict witness at an endpoint would, by continuity, also give an interior witness. Periodicity and reflection cover all other times. For a speed $w$ retain the intervals
+\[
+ \left(\frac{nj+1}{nw},\,\frac{n(j+1)-1}{nw}\right).
+\]
+Intersecting these intervals for the retained speeds and $u$ gives their exact strict set. For each surviving interval $(a,b)$ the iteration need consider only $\lfloor wa\rfloor\le j\le\lfloor wb\rfloor$ when processing speed $w$. All 4,639 triples $(n,r,u)$ from the first reduction have a nonempty strict set. For its longest component of ordinary length $\ell$, the interval lemma with $g=1$ in scaled time settles all $v$ with $nv\ell>2$. The other 418 quadruples, with $v\le37$, are decided by a final intersection. Exactly $(8,3,11,13)$ has empty strict set. At $t=1/8$ the residues of $1,4,5,6,7,11,13$ modulo eight are $1,4,5,6,7,3,5$ and the minimum distance is $1/8$. This gives both directions, including equality.
+
+\textbf{Kernel verification.} The accompanying Lean project independently checks integer certificates for the finite part. There are 452 rows indexed by $(n,u)$ and 574 intervals. A record contains an interval $(A/D,B/D)$ in scaled time and an optional additional deleted speed. Old-speed endpoint inequalities put the entire open interval within a single allowed band for each retained speed and $u$. For a finite $v$, the checker uses $j=\lfloor(vA+D)/(nD)\rfloor$ and checks $D(nj+1)<vB$. This and $vA<D(n(j+1)-1)$ imply a strict witness in the interval. For the infinite tail it checks $2D<c(B-A)$ at the row's cutoff $c$ and uses the interval lemma for every $v\ge c$. Each nonexceptional small $v$ and every allowable $r$ must pass. The exceptional upper bound is certified by 27 closed bands covering $[0,1]$ and integral periodicity. The time $1/8$ gives its lower bound. The formal classification uses the original real time and every integer $j$ in the distance inequality. The formal proofs are for $n\ge5$. The check uses Lean 4.36.0.
+
+\textbf{Smaller dimensions.} For $n=3$ one necessarily removes both old speeds. Up to a common factor write the new speeds as $a<b$ with $\gcd(a,b)=1$ and put $s=a+b$. A multiplier inverse to $a\bmod s$ gives a time with residues $\pm\lfloor s/2\rfloor\bmod s$ after rescaling. This gives a value larger than $1/3$ for $s\ge4$. For $s=3$ the speeds are $1,2$ up to dilation. The three circle points $0,t,2t$ give a pair at distance at most $1/3$, and $t=1/3$ attains it in the normalized instance. Thus precisely $v=2u$ is tight. For $n=4$ the unique tight triple up to scaling is $1,2,3$ by Kravitz, Corollary 5.3, with the three-speed lower bound given by Theorem 5.2. The retained old speed is the smallest one, either $1$ or $3$. The constraint $u\ge4$ leaves only $r=1$ and $(u,v)=(6,9)$. With $n<3$ two distinct old speeds cannot be removed. \href{https://escholarship.org/content/qt3wx931fh/qt3wx931fh.pdf\#page=10}{Kravitz, §5}
+\end{document}

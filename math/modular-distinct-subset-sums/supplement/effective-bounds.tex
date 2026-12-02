@@ -1,10 +1,35 @@
-# 模子集和的三分之一阈值
+\documentclass[UTF8,scheme=plain,fontset=none,11pt,a4paper]{ctexart}
+\IfFontExistsTF{SimSun}{%
+  \setCJKmainfont[BoldFont=SimHei]{SimSun}%
+  \setCJKsansfont{SimHei}%
+  \setCJKmonofont{SimSun}%
+}{%
+  \setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}%
+  \setCJKsansfont{FandolHei-Regular.otf}%
+  \setCJKmonofont{FandolFang-Regular.otf}%
+}
+\usepackage[a4paper,left=25mm,right=25mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array}
+\usepackage[hidelinks,unicode]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.1em minus 0.08em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\hypersetup{pdftitle={模子集和三分之一界的显式估计}}
+\begin{document}
+{\small Supplement to \emph{The one-third bound for modular distinct subset sums}\par}
+\vspace{0.4em}
+{\LARGE\bfseries 模子集和三分之一界的显式估计\par}
+\vspace{0.65em}
 
-本文保留推导显式小参数估计时的证明。第 5 节末所述的缺口后来由主论文第 3–5 节补上。一般 \(t\) 的完整论证见[论文](../modular-third.pdf)。
+设 \(t\) 为非负整数，\(N=2^n+t\)，\(A=\{a_1,\ldots,a_n\}\) 为正整数集。假设所有指标子集（含空集）的和模 \(N\) 两两不同。对 \(0\le t\le5\) 和 \(n\ge24000\)，本补充给出显式界
+\[
+ \sum_{i=1}^n\left(\frac{a_i}{N}-\frac13\right)_+>10^{-5},
+ \qquad \max A>\frac N3+\frac{N}{100000n}.
+\]
+任意固定 \(t\) 的存在性结论见主文定理 1.1。原问题是 Cambie、Gao、Kim、Liu 的猜想 1.1。\href{https://arxiv.org/pdf/2308.03748v1}{原始预印本，第 1–2 页}
 
-设 \(N=2^n+t\)，\(A=\{a_1,\ldots,a_n\}\) 是正整数集。假设从指标子集到 \(\mathbb Z/N\mathbb Z\) 的求和映射是单射，空集的和取零。Cambie、Gao、Kim、Liu 的猜想 1.1 要求对每个固定整数 \(t\ge0\)，存在 \(n_0(t)\)，使所有 \(n\ge n_0(t)\) 都有 \(3\max A\ge N\)。本文给出 \(t=4,5\) 的证明，以及任意固定 \(t\) 的必要条件。原文的渐近定理和小 \(t\) 分类见第 1–2 页。[原始预印本](https://arxiv.org/pdf/2308.03748v1)
-
-## 1. 缺失余数的两个矩
+\section{缺失余数的两个矩}
 
 记 \(x_i=a_i/N\)，\(H\) 是全部未出现的余数，故 \(|H|=t\)。令 \(e(v)=\exp(2\pi i v)\)，\(M_k=\sum_{h\in H}e(kh/N)\)，\(F_k(x)=2|\cos(\pi kx)|\)。对每个 \(N\nmid k\)，完整的等比数列之和为零，展开乘积便得
 
@@ -23,7 +48,7 @@
 
 若一阶和为零，任取旋转即可。式 (1) 在 \(k=1\) 时也是原论文定理 1.2 的出发点。
 
-## 2. 对所有 \(t\) 的约束及整数情形
+\section{对所有 \(t\) 的约束及整数情形}
 
 设 \(N>1\)。对 \(0\le x\le1/3\)，函数 \(\log(2\cos(\pi x))\) 是凹函数。两端点之间的弦给出 \(\log(2\cos(\pi x))\ge(1-3x)\log 2\)。因此若所有 \(a_i\le N/3\)，必有
 
@@ -34,7 +59,7 @@
 当 \(t=0,\ n\ge1\) 时，式 (1) 已经排除这种情形。对 \(t\ge1\)，式 (3) 表明
 \(\sum_i(1/3-x_i)\le(\log_2 t)/3\)。候选反例中，离 \(1/3\) 向下至少 \(\eta>0\) 的归一化元素至多有 \((\log_2 t)/(3\eta)\) 个。
 
-**整数推论。** 设 \(t\) 为非负整数。假设 \(0<a_1<\cdots<a_n\) 的普通整数子集和两两不同，且 \(\sum_i a_i<2^n+t\)。对每个 \(1\le j\le n\) 满足 \(2^j\ge8t\) 的指标，都有
+\textbf{整数推论。} 设 \(t\) 为非负整数。假设 \(0<a_1<\cdots<a_n\) 的普通整数子集和两两不同，且 \(\sum_i a_i<2^n+t\)。对每个 \(1\le j\le n\) 满足 \(2^j\ge8t\) 的指标，都有
 \[
  2^{j-1}\le a_j\le2^{j-1}+t. \tag{4}
 \]
@@ -42,7 +67,7 @@
 
 先对 \(j=n\) 证明。置 \(M=2^j+t\)，总和小于 \(M\)，所以模 \(M\) 仍然单射。若 \(a_j\le M/3\)，式 (3) 给出 \(t>2^{j-3}\)，与假设矛盾。因而 \(3a_j>M\)。若又有 \(a_j<2^{j-1}\)，将整数 \(0,\ldots,2a_j-1\) 配成 \(a_j\) 对 \((u,u+a_j)\)。前 \(j-1\) 个数的子集和每对至多占一个，否则加上 \(a_j\) 产生碰撞。这些子集和共有 \(2^{j-1}>a_j\) 个，所以最大者至少为 \(2a_j\)。全部元素的总和至少为 \(3a_j>M\)，矛盾。另一方面，前缀总和至少为 \(2^{j-1}-1\)，得到式 (4) 的上界。删去 \(a_j\) 后，余下总和严格小于 \(2^{j-1}+t\)。反向归纳直至所需指标。这个证明也包括 \(t=0\) 和 \(j=1\) 的适用情形。
 
-## 3. 零点的位置
+\section{零点的位置}
 
 下面实际上证明一个较强的结论。存在常数 \(\delta>0,n_0\)，使每个 \(0\le t\le5,\ n\ge n_0\) 的上述集合均满足
 \[
@@ -65,7 +90,7 @@
 \]
 约分后分母中 2 的指数恰为 \(j\)，所以七个极限两两不同，最终所选指标也两两不同。特别地 \(r_1=1/6\)，而 \(r_2\) 只能是 \(1/12\) 或 \(1/4\)。同一论证可同时用于任意预先指定的有限个 \(j\)。
 
-## 4. 排除 \(t\le5\)
+\section{至多五个缺失余数时的超额下界}
 
 再次取子列使 \(P,D\) 收敛，以 \(p,d\) 记其极限。记 \(f(b)=2\cos(\pi(1-b)/3)\)，则 \(f\) 在 \([0,1]\) 上递增且为凹函数，并有 \(f(0)=1,\ f(1/4)=\sqrt2\)。对 \(j\ge3\)，式 (6) 给出
 \[
@@ -86,7 +111,7 @@
 
 这证明式 (5)。如果任何正的 \(\delta\) 和整数 \(n_0\) 都不能成立，就可以逐次选 \(n\ge m\) 与 \(E(A)<1/m\)。
 
-### 显式阈值
+\subsection*{显式阈值}
 
 实际可取 \(n_0=24000,\ \delta=1/100000\)。令 \(u=1/100000\)，反设 \(E(A)\le u,\ n\ge24000,\ t\le5\)。下面只涉及有限个频率。
 
@@ -107,19 +132,18 @@
 \]
 与式 (2) 冲突。若 \(r_2=1/12\)，利用 \(r_1=1/6\) 对应的因子有 \(D\le5V(1+16u)/(17/10-8u)<3\)，而 \(P\ge L(17/10)(19/10)(29/20)>9/2\)，仍与式 (2) 冲突。所有最终比较都是有理数的严格比较。因此 \(E(A)>10^{-5}\)，从而 \(\max A>N/3+N/(100000n)\)。
 
-## 5. 任意固定 \(t\) 的整除障碍
+\section{主文极限论证的两个估计}
 
-固定整数 \(t\ge1\)，假设 \(n\to\infty,\ E(A)\to0\) 且各子集和模 \(2^n+t\) 互异。取子列使 \(t\) 个归一化缺失余数在圆周 \(\mathbb R/\mathbb Z\) 上分别收敛，记极限计数测度为 \(\mu\)，重合的原子保留重数。设 \(J\) 是有限个不同的正整数，并在同一子列中对每个 \(j\in J\) 有元素趋于一个既约分母为 \(2^j\) 的有理数。则
+在主文引理 2.1 中，先固定整数 \(k\equiv1\bmod3\)。排序后的偏差满足 \(d_{n,i}\le C/i\)，且 \(F_k(1/3)=1\)。由 \(F_k\) 的 Lipschitz 常数至多为 \(2\pi |k|\)，取 \(J\) 使 \(C/(J+1)<1/(4\pi|k|)\)，就有
 \[
-             3\nmid t \quad\Longrightarrow\quad 2^{|J|}\le t. \tag{7}
+ F_k(1/3-d)>1/2 \qquad (0\le d\le C/(J+1)).
 \]
+因此尾部实对数避开零点，泰勒展开的二阶余项由固定 \(k\) 的常数控制。
 
-为证此式，取正整数 \(k\) 满足 \(3\nmid k\)、\(v_2(k)=j-1\)。在上述分母为 \(2^j\) 的极限点，\(F_k=0\)。对所有其余元素，用 \(F_k(1/3)=1\) 和
-\(F_k(x)\le\exp(2\pi k|x-1/3|)\)。因此其乘积在这个固定 \(k\) 上有统一上界。由式 (1)，\(\widehat\mu(k)=0\)，这里采用正指数约定。
-
-可假设 \(J\ne\varnothing\)。令 \(m=\max J,\ L=3\cdot2^m\)，按映射 \(h\mapsto Lh\) 的原像将有限多个原子分组。每组 \(C\) 选代表 \(h_C\)，其原子是 \(h_C+v/L\)，\(0\le v<L\)。记 \(P_C(X)=\sum_v c_{C,v}X^v\)，其中各系数为非负整数。对 \(j\in J\) 取 \(k_0=2^{j-1}\)。在 \(k_0+qL,\ q\ge0\) 上皆有傅里叶系数为零。以 \(q=0,\ldots,\#\{C\}-1\) 写出方程，各组的 \(e(Lh_C)\) 不同，范德蒙德矩阵可逆，故 \(P_C(e(k_0/L))=0\)。于是每个 \(P_C\) 都被各个互异的圆分多项式 \(\Phi_{3\cdot2^{m-j+1}}\) 的积整除，商属于 \(\mathbb Z[X]\)。
-
-令 \(\omega=e(1/3)\)。对 \(s\ge1\)，有
-\(\Phi_{3\cdot2^s}(X)=X^{2^s}-X^{2^{s-1}}+1\)，在 \(\omega\) 处的值是 \(-2\omega^{2^{s-1}}\)。故 \(P_C(\omega)\in 2^{|J|}\mathbb Z[\omega]\)。每个非零 Eisenstein 整数的绝对值至少为 1，因为其范数为正整数。若 \(t<2^{|J|}\)，则 \(|P_C(\omega)|\le P_C(1)\le t\) 迫使每组都有 \(P_C(\omega)=0\)。这意味着三个模 3 系数和相等，故 \(3\mid P_C(1)\)，再相加得到 \(3\mid t\)。式 (7) 得证。
-
-式 (6) 仍允许所有极限的既约分母都含因子 3。例如取 \(r_1=1/6\) 及 \(r_j=1/3-2^{-j}\)（\(j\ge2\)）。这些数满足每一层的零点要求，且 \(\sum_j(1/3-r_j)<\infty\)。这个实数序列只检验必要条件，尚未给出任何整数模子集和构造。当 \(t\ge6\) 时，排除这些选择或在原整数问题中实现它们，是一般猜想仍需解决的步骤。
+在主文第 5 节的负虚轴上，记 \(v_i=Qw_i>0\)、\(\lambda_i=\exp(2\pi\mathrm i r_i)\)，其中 \(\sum_{i>J}v_i<\infty\)、\(0\le r_i<1/3\)。令 \(\theta_i(y)=\arg(1+\lambda_i\exp(-2\pi v_i y))\)，取右半平面内的连续分支。主文的对数导数估计给出 \(|\theta_i'(y)|\le4\pi v_i\)，因而每个有限 \(Y\ge0\) 都满足
+\[
+ \sum_{i>J}\sup_{0\le y\le Y}|\theta_i(y)-\theta_i(0)|
+ \le4\pi Y\sum_{i>J}v_i<\infty.
+\]
+于是各因子从起点算起的辐角变化在有限区间上一致可和。
+\end{document}

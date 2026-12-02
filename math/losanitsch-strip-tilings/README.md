@@ -1,12 +1,11 @@
 # Losanitsch’s triangle in tilings of a five-row strip
 
-This paper proves Mathar’s Conjectures 25–30 from Table 55. On a five-row board, recording which adjacent blocks have the same orientation gives a binary word. Each one records a point where four brick corners meet, and a reflection reads the word backwards. The paper also proves this correspondence for a family of rectangular bricks. [Paper (PDF)](tilings.pdf) · [LaTeX source](source/tilings.tex) · [Mathar’s original conjectures](https://arxiv.org/pdf/1311.6135#page=36)
+[Paper (PDF)](paper/tilings.pdf) · [Paper source](paper/tilings.tex) · [Supplement (PDF)](supplement/conjecture-28.pdf) · [Supplement source](supplement/conjecture-28.tex) · [Code](code/)
 
-- [Literature search, contribution and independent model review (Chinese)](supplement/novelty.md)
-- [Detailed proof of Conjecture 28 (Chinese)](supplement/conjecture-28/proof.md)
-- [Lean equivalence for every crossing count](lean/MathResearch/MatharTable55.lean) and [formal power-series proof of Conjecture 28](lean/MathResearch/Mathar28.lean)
-- [Enumeration and generating-function checks](verification/check_table55.py) and [verification log](verification/verification.txt)
+On a five-row board, the orientations of consecutive blocks encode a tiling up to symmetry and record every point where four brick corners meet. The resulting generating function proves Mathar’s Conjectures 25–30. The supplement develops the two-crossing case and its Lean proof. [Original conjectures](https://arxiv.org/pdf/1311.6135v1#page=36)
 
-Run `lake build` in `lean/` to check the formal proofs. From this paper’s directory, run `python -B verification/check_table55.py` to enumerate the tilings. The [reproduction instructions](supplement/novelty.md#验证与复现) also cover the printed table and all six rational identities.
+## Reproduction
 
-Run `sha256sum -c SHA256SUMS` from this directory to verify the reviewed PDF, TeX source, proof and code. The archived logs and review patches retain the [file paths used at the time of review](https://github.com/e80911902-lang/math-physics-papers/tree/858243b0edaceb436ca6883521d13d5c94468516/math).
+Run `python -B code/verification/check_table55.py` to enumerate tilings. With SymPy installed, add `--algebra` to verify the six rational identities. With Poppler’s `pdftotext` available, pass the path to the original arXiv PDF to compare all 18 row totals and 270 printed entries.
+
+Run `lake build` in [code/lean/](code/lean/) with the pinned Lean 4.36.0 toolchain. Compile the paper with pdfLaTeX and the supplement with XeLaTeX, each twice in its own directory.
