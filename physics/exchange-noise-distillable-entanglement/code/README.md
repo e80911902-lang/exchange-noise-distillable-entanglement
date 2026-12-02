@@ -19,7 +19,7 @@ The figure and table commands use the supplied diffusion data. To regenerate the
 
 ## Finite-chain positivity certificates
 
-The six large certificate inputs are distributed in the 79,865,874-byte v1.0 archive. Its SHA-256 is `8656cdd1e7010d3c766667baa52b409e7fae71bcfb823ea8b6b3f80481f1a295`. The restore command checks the archive and each certificate before placing the inputs in `results/`. [Download reproducibility.zip](https://github.com/e80911902-lang/math-physics-papers/releases/download/v1.0/reproducibility.zip)
+In the complete paper ZIP, the six large certificate inputs are already in `results/`. For a Git checkout, download the original 79,865,874-byte v1.0 data archive and run the restore command below. Its SHA-256 is `8656cdd1e7010d3c766667baa52b409e7fae71bcfb823ea8b6b3f80481f1a295`. The restore command checks the archive and each certificate before placing the inputs in `results/`. [Download reproducibility.zip](https://github.com/e80911902-lang/math-physics-papers/releases/download/v1.0/reproducibility.zip)
 
 ```sh
 python -B restore_certificates.py "/path/to/reproducibility.zip"
