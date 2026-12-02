@@ -18,7 +18,7 @@
 \newcommand{\Ad}{\operatorname{Ad}}
 \newtheorem{lemma}{Lemma}
 \newtheorem{theorem}{Theorem}
-\externaldocument[supp:]{supplement}[supplement.pdf]
+\externaldocument[supp:]{../supplement/supplement}[../supplement/supplement.pdf]
 \begin{document}
 \title{Logarithmic growth of distillable entanglement under exchange noise}
 \input{authors}
@@ -132,7 +132,7 @@ The comparison with a shared record is operational. If the Poisson SWAP history 
 where \(\Psi_M\) is a product of singlets and \(\rho_s=\Tr_{A'B'}\omega_s\). Reading the flags gives \(K\) Bell pairs when \(M\) has \(K\) crossing dimers. The pure-state ensemble also gives the matching upper bound by entanglement of formation~\cite{bennett_mixed}. Thus \(\ED(\omega_s)=(\ln2)\E K\) at all times, with order \(\sqrt{s}\) in the joint diffusion limit. Figure~\ref{fig:growth} compares this benchmark with the spin yield and gives finite-size results for the full unread rate.
 
 \begin{figure*}[t]
- \includegraphics[width=\textwidth]{growth_scaling.pdf}
+ \includegraphics[width=\textwidth]{figures/growth_scaling.pdf}
  \caption{Distillation rates and bounds for balanced cuts between initial dimers in the homogeneous open chain. (a) At \(N=512\), the shared-record rate is evaluated from the two-particle semigroup. The spin yield is estimated by \(\widehat B_{\mathrm D}\) from 4096 exclusion-process histories. Error bars are two standard errors of that estimator. The exact mean \(\BD\) lower bounds \(\ED(\rho_s)\). Dotted curves give the two protocol asymptotes. Panel (a) shows protocol yields. The upper edge \(\BD+C\) from Eq.~\eqref{eq:uniform-excess} depends on an unspecified constant. (b)--(d) Small-chain results. The shared-record rate is \((\ln2)\E K\) and the dashed curve is \(\BD\). Panel (b) gives the exact unread rate for \(N=4\). In (c) and (d), shading gives the rigorous interval \(\BD\le\ED(\rho_s)\le\min\{(\ln2)\E K,\BD+\delta_N\}\), with \(\delta_8=0.085\) and \(\delta_{12}=0.080\) nats.}
  \label{fig:growth}
 \end{figure*}

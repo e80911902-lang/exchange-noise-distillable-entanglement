@@ -1,0 +1,7 @@
+__pycache__/
+/output/
+/results/*
+!/results/four_block_checks.json
+!/results/natural_singlet_quench.json
+!/results/pairing_moment_exact_2026-11-05.json
+!/results/ppt_L12_uniform_exact_2026-11-05.json

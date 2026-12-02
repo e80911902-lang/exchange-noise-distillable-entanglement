@@ -1,0 +1,231 @@
+{
+  "weight_denominator": 140737488355328,
+  "tail_threshold_ratio": "65/64",
+  "normalization": "P=(I+sum_b T_b/(N-1))/2",
+  "records": [
+    {
+      "N": 2,
+      "coverings": 1,
+      "tail_event": 0,
+      "tail_numerator": 140737488355328,
+      "bounds_by_cut": [
+        {
+          "cut": 1,
+          "peak_finite_numerator": 0,
+          "peak_event": 0,
+          "all_time_numerator": 140737488355328
+        }
+      ]
+    },
+    {
+      "N": 4,
+      "coverings": 3,
+      "tail_event": 21,
+      "tail_numerator": 142533001000911,
+      "bounds_by_cut": [
+        {
+          "cut": 1,
+          "peak_finite_numerator": 140737488355364,
+          "peak_event": 20,
+          "all_time_numerator": 140737488355328
+        },
+        {
+          "cut": 2,
+          "peak_finite_numerator": 164193736414552,
+          "peak_event": 2,
+          "all_time_numerator": 164193736414552
+        }
+      ]
+    },
+    {
+      "N": 6,
+      "coverings": 15,
+      "tail_event": 89,
+      "tail_numerator": 142837718778900,
+      "bounds_by_cut": [
+        {
+          "cut": 1,
+          "peak_finite_numerator": 140737488356093,
+          "peak_event": 88,
+          "all_time_numerator": 140737488355328
+        },
+        {
+          "cut": 2,
+          "peak_finite_numerator": 162636241543464,
+          "peak_event": 4,
+          "all_time_numerator": 162636241543464
+        },
+        {
+          "cut": 3,
+          "peak_finite_numerator": 151060641468635,
+          "peak_event": 14,
+          "all_time_numerator": 151060641468635
+        }
+      ]
+    },
+    {
+      "N": 8,
+      "coverings": 105,
+      "tail_event": 238,
+      "tail_numerator": 142911910526595,
+      "bounds_by_cut": [
+        {
+          "cut": 1,
+          "peak_finite_numerator": 140737488368970,
+          "peak_event": 237,
+          "all_time_numerator": 140737488355328
+        },
+        {
+          "cut": 2,
+          "peak_finite_numerator": 162006569730807,
+          "peak_event": 6,
+          "all_time_numerator": 162006569730807
+        },
+        {
+          "cut": 3,
+          "peak_finite_numerator": 155232450107442,
+          "peak_event": 27,
+          "all_time_numerator": 155232450107442
+        },
+        {
+          "cut": 4,
+          "peak_finite_numerator": 164557955401535,
+          "peak_event": 12,
+          "all_time_numerator": 164557955401535
+        }
+      ]
+    },
+    {
+      "N": 10,
+      "coverings": 945,
+      "tail_event": 503,
+      "tail_numerator": 142927972845840,
+      "bounds_by_cut": [
+        {
+          "cut": 1,
+          "peak_finite_numerator": 140737488610235,
+          "peak_event": 502,
+          "all_time_numerator": 140737488355328
+        },
+        {
+          "cut": 2,
+          "peak_finite_numerator": 161704889860579,
+          "peak_event": 7,
+          "all_time_numerator": 161704889860579
+        },
+        {
+          "cut": 3,
+          "peak_finite_numerator": 155858451663542,
+          "peak_event": 39,
+          "all_time_numerator": 155858451663542
+        },
+        {
+          "cut": 4,
+          "peak_finite_numerator": 166161191538681,
+          "peak_event": 40,
+          "all_time_numerator": 166161191538681
+        },
+        {
+          "cut": 5,
+          "peak_finite_numerator": 165386087128070,
+          "peak_event": 55,
+          "all_time_numerator": 165386087128070
+        }
+      ]
+    },
+    {
+      "N": 12,
+      "coverings": 10395,
+      "tail_event": 920,
+      "tail_numerator": 142933516307505,
+      "bounds_by_cut": [
+        {
+          "cut": 1,
+          "peak_finite_numerator": 140737493422126,
+          "peak_event": 919,
+          "all_time_numerator": 140737488355328
+        },
+        {
+          "cut": 2,
+          "peak_finite_numerator": 161533641292961,
+          "peak_event": 9,
+          "all_time_numerator": 161533641292961
+        },
+        {
+          "cut": 3,
+          "peak_finite_numerator": 155871963407207,
+          "peak_event": 49,
+          "all_time_numerator": 155871963407207
+        },
+        {
+          "cut": 4,
+          "peak_finite_numerator": 166545160721030,
+          "peak_event": 56,
+          "all_time_numerator": 166545160721030
+        },
+        {
+          "cut": 5,
+          "peak_finite_numerator": 169990582611591,
+          "peak_event": 90,
+          "all_time_numerator": 169990582611591
+        },
+        {
+          "cut": 6,
+          "peak_finite_numerator": 174432436454962,
+          "peak_event": 88,
+          "all_time_numerator": 174432436454962
+        }
+      ]
+    },
+    {
+      "N": 14,
+      "coverings": 135135,
+      "tail_event": 1527,
+      "tail_numerator": 142928693963055,
+      "bounds_by_cut": [
+        {
+          "cut": 1,
+          "peak_finite_numerator": 140737597176893,
+          "peak_event": 1526,
+          "all_time_numerator": 140737488355328
+        },
+        {
+          "cut": 2,
+          "peak_finite_numerator": 161413712887669,
+          "peak_event": 11,
+          "all_time_numerator": 161413712887669
+        },
+        {
+          "cut": 3,
+          "peak_finite_numerator": 155850884829482,
+          "peak_event": 58,
+          "all_time_numerator": 155850884829482
+        },
+        {
+          "cut": 4,
+          "peak_finite_numerator": 166561151370669,
+          "peak_event": 67,
+          "all_time_numerator": 166561151370669
+        },
+        {
+          "cut": 5,
+          "peak_finite_numerator": 171598964933793,
+          "peak_event": 125,
+          "all_time_numerator": 171598964933793
+        },
+        {
+          "cut": 6,
+          "peak_finite_numerator": 178918980525022,
+          "peak_event": 138,
+          "all_time_numerator": 178918980525022
+        },
+        {
+          "cut": 7,
+          "peak_finite_numerator": 179927088305362,
+          "peak_event": 153,
+          "all_time_numerator": 179927088305362
+        }
+      ]
+    }
+  ]
+}

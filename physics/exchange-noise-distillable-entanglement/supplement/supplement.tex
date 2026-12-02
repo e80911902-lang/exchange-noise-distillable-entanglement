@@ -16,14 +16,14 @@
 \newcommand{\BN}{B_{\mathrm N}}
 \newcommand{\id}{\mathsf{id}}
 \newcommand{\Ad}{\operatorname{Ad}}
-\externaldocument[main:]{main}[main.pdf]
+\externaldocument[main:]{../paper/main}[../paper/main.pdf]
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\theequation}{S\arabic{equation}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thetable}{S\arabic{table}}
 \begin{document}
 \title{Supplemental Material for Logarithmic growth of distillable entanglement under exchange noise}
-\input{authors}
+\input{../paper/authors}
 \date{November 22, 2026}
 \maketitle
 Section~\ref{app:sharp-cut-bound} proves the uniform additive bound for the complete unread state. Section~\ref{app:root-window} establishes the window and whole-chain entropy estimates used in that proof. The other sections give the transport lower bounds, the long-bond example, the short-side estimate, and the numerical and finite-size checks cited in the main text.
@@ -150,7 +150,7 @@ Take two independent open four-spin antiferromagnetic Heisenberg chains and prep
 Figure~\ref{fig:quench} shows the representation yield and the two negativity quantities for a finite example. At \(t=0.4\), \(H=0.49143148\), Eq.~\eqref{main:eq:casimir} guarantees \(0.06591070\) nats, and \(\BD=0.27520686\) nats from the spin distribution of the evolved state. The many-particle calculation was cross-checked by exclusion counting for \(p_j\) at this point. The example illustrates the scope of the finite bound; no scaling fit is used. A product of such four-spin ground states along a longer chain, cut between clusters, is also outside the covering mixture: a covering crossing any cluster boundary could not equal this pure cluster product. Its \(G\) is block diagonal, with \(\|G\|\le3\) from the trace of each four-spin block. Hence this coherent family satisfies Eq.~\eqref{eq:upper} in the diffusive limit.
 
 \begin{figure}[htbp]
- \includegraphics[width=\columnwidth]{quench.pdf}
+ \includegraphics[width=\columnwidth]{figures/quench.pdf}
  \caption{Initially decoupled four-spin Heisenberg singlets, followed by exchange noise on the joined chain. The bond rates, from left to right, are \((0.7,1.1,0.4,1.3,0.8,0.5,0.9)\) in a common inverse-time unit. The spin measurement gives the yield \(\BD\) and the negativity bound \(\BN\). Here \(\EN\) is the logarithmic negativity of the averaged state. The lowest curve is Eq.~\eqref{main:eq:casimir}. The vertical guide marks \(t=0.4\).}
  \label{fig:quench}
 \end{figure}
@@ -420,5 +420,5 @@ For a homogeneous open chain the covering law is a Poisson mixture of powers of 
 
 \input{four_block_distillation}
 \input{sharp_cut_bound}
-\bibliography{sources}
+\bibliography{../paper/sources}
 \end{document}

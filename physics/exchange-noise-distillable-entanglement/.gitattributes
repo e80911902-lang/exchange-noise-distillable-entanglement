@@ -1,4 +1,0 @@
-# Preserve release checksums across Git checkouts on all platforms.
-* -text
-*.pdf binary
-*.zip binary

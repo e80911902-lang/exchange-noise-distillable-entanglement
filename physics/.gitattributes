@@ -1,0 +1,5 @@
+# Preserve source bytes and archived scientific inputs on checkout.
+* -text
+*.pdf binary
+*.npz binary
+*.gz binary

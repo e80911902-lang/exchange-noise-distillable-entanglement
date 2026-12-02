@@ -1,0 +1,70 @@
+{
+  "date_local": "2026-11-04",
+  "N": 8,
+  "A": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "noise_rates": [
+    0.7,
+    1.1,
+    0.4,
+    1.3,
+    0.8,
+    0.5,
+    0.9
+  ],
+  "time": 0.4,
+  "input": "Product of two open four-spin antiferromagnetic Heisenberg singlet ground states; coupling J=1",
+  "half_ground_energy": -1.616025403784436,
+  "half_gap": 0.6589186225978891,
+  "half_spin_residual": 3.17885944345869e-15,
+  "initial_cross_cut_ED": 0,
+  "initial_is_pure": true,
+  "maximum_overlap_squared_with_all_105_coverings": 0.8705127018922191,
+  "maximum_overlap_covering": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      6,
+      7
+    ]
+  ],
+  "outside_classical_covering_convex_hull": true,
+  "H": 0.49143147880258403,
+  "twice_j": [
+    0,
+    2,
+    4
+  ],
+  "observed_pj": [
+    0.7495005929773921,
+    0.25048935122050686,
+    1.0055802101033241e-05
+  ],
+  "independent_exclusion_pj": [
+    0.7495005929773917,
+    0.25048935122050686,
+    1.0055802101054507e-05
+  ],
+  "pj_error": 4.440892098500626e-16,
+  "B_D": 0.27520686362049235,
+  "B_N": 0.4061441612656521,
+  "E_N": 0.6002369182010125,
+  "explicit_Casimir_lower_bound": 0.06591070444570281,
+  "all_predeclared_checks_passed": true,
+  "seconds": 0.06911350000882521,
+  "scope": "One natural-input application; no finite-size fit or exact dynamical growth law."
+}

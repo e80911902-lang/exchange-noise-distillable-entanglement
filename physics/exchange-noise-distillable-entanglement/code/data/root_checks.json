@@ -1,0 +1,23 @@
+{
+	"version":"14.0.0 for Microsoft Windows (64-bit) (December 13, 2023)",
+	"catalan_haar_ratio":1,
+	"root_radial_density":"(-24*(-1 + r)*r^2*(1 + r))\/(1 + r^2)^4",
+	"test_graph_degrees":[
+		5,
+		3,
+		6
+	],
+	"checks":{
+		"unit_base":true,
+		"unit_ratio_for_all_integers":true,
+		"radial_density_upper_bound":true,
+		"ordinary_null_vector":true,
+		"normalized_null_vector":true,
+		"null_vectors_distinct":true
+	},
+	"spin_reciprocal":{
+		"k_min":0,
+		"k_max":128,
+		"passed":129
+	}
+}
