@@ -1,0 +1,187 @@
+--- a/source/modular-third.tex
++++ b/source/modular-third.tex
+@@ -1,7 +1,7 @@
+ \documentclass[11pt]{article}
+ \usepackage[T1]{fontenc}
+ \usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+-\usepackage[a4paper,margin=29mm]{geometry}
++\usepackage[a4paper,margin=27mm,top=25mm,bottom=26mm]{geometry}
+ \usepackage[hidelinks]{hyperref}
+ \newtheorem{theorem}{Theorem}[section]
+ \newtheorem{lemma}[theorem]{Lemma}
+@@ -73,7 +73,7 @@
+ \[
+  d_{n,i}=(1/3-x_{n,i})_+,\qquad x'_{n,i}=1/3-d_{n,i}.
+ \]
+-Order each row by decreasing \(d_{n,i}\), and pad the list of deviations
++Order each row by nonincreasing \(d_{n,i}\), and pad the list of deviations
+ with zeros. Since \(\log(2\cos\pi x)\) is concave on \([0,1/3]\), it is
+ at least \((1-3x)\log 2\) there. On indices with \(x_{n,i}>1/3\), the
+ product of \(F_1(x_{n,i})\) is at least \(1-2\pi E_n\), since each factor is at
+@@ -147,7 +147,8 @@
+ \end{proof}
+ 
+ \section{Reduction to an entire function of small exponential type}
+-From here on retain only the positive \(d_i\) and index them in order.
++The limiting list is nonincreasing and has infinitely many positive terms,
++so \(d_i>0\) for every \(i\).
+ We have \(0\le r_i<1/3\), \(r_i\to1/3\), and \(0<w_i=1-3r_i\le1\)
+ with \(\sum_i w_i<\infty\).
+ 
+@@ -161,7 +162,7 @@
+  \log|G(x+iy)|\le C_\epsilon+2\pi B\max(y,0)+\epsilon |x+iy|.
+ \end{equation}
+ Moreover \(G=I T\), where \(I(-iy)\) tends to a nonzero constant as
+-\(y\to+\infty\) and, for some \(J,Q\),
++\(y\to+\infty\) and, for some integers \(J\ge0\) and \(Q\ge1\),
+ \[
+  T(z)=\prod_{i>J}\frac{1+\lambda_i\e(-Qw_i z)}{\U}.
+ \]
+@@ -200,9 +201,10 @@
+        =1-(-\lambda_i)^{L_i}\e(-\beta_i m).
+ \end{equation}
+ At \(m=0\) none of these new numerators vanishes, since
+-\(-\lambda_i=\e(r_i+1/2)\) has infinite order. Take \(I(z)\) to be the
++\(-\lambda_i=\e(r_i+1/2)\) has infinite order. By \eqref{eq:clear},
++each \(S_i(0)\ne0\), so \(K(0)=H(0)\prod_iS_i(0)\ne0\). Take \(I(z)\) to be the
+ finite product of the new numerators divided individually by \(\U\), define
+-\(T\) as above and put \(G=IT\). Thus \(UG=K\) at the integers.
++\(T\) as above and put \(G=IT\). Thus \(UG=K\) at the integers, giving \(G(0)\ne0\).
+ As \(\beta_i>0\), each factor of \(I(-iy)\) tends to \(\U^{-1}\).
+ 
+ Set \(B=\sum\beta_i+Q\sum_{i>J}w_i<1/2\). The product for \(T\) converges
+@@ -236,7 +238,8 @@
+ This finite combination of real translates of \(G\) satisfies
+ \eqref{eq:growth} with a changed constant.
+ 
+-If \(D\) is nonzero, divide out its zero at the origin, if any.
++If \(D\) is nonzero, divide out its zero at the origin, if any. This
++preserves the upper bound on circles of radius at least one.
+ The resulting entire function has at least \(2\rho s-O(1)\) nonzero
+ zeros in \(|z|\le s\), by periodicity. By Jensen's formula
+ \cite[formula~(7)]{Jensen}, on zero-free boundary circles of radii
+@@ -271,7 +274,8 @@
+ each \(i\) as \(y\to\infty\). At \(y=0\) the product is nonzero by normal
+ convergence and the absence of vanishing factors. The summable derivative
+ bound gives termwise differentiation of the continuous logarithm along this
+-ray. Dominated convergence applied to its real part gives
++ray. By dominated convergence the derivative of \(\log|T(-iy)|\) tends
++to zero. Integrating this derivative from zero to \(y\) gives
+ \[
+  \lim_{y\to\infty}\frac{\log|T(-iy)|}{y}=0.
+ \]
+@@ -306,8 +310,9 @@
+ \]
+ \end{corollary}
+ \begin{proof}
+-This also follows in a noneffective form from \cite[Proposition~1.3]{CGKL}.
+-For the explicit bound, work backwards, starting with \(j=n\).
++Together with Theorem~\ref{th:main}, \cite[Proposition~1.3]{CGKL} gives
++the conclusion for sufficiently large \(j\). The explicit bound has a
++direct proof using only the first Fourier coefficient. Work backwards from \(j=n\).
+ Write \(M=2^j+t\) and assume that the prefix total is less than \(M\).
+ Its integer subset sums are in \([0,M-1]\) and are distinct modulo \(M\).
+ If \(a_j\le M/3\), the first Fourier bound and the chord estimate in
+@@ -322,19 +327,26 @@
+ \(2a_j\), making the prefix total at least \(3a_j>M\). Thus
+ \(a_j\ge2^{j-1}\). The first \(j-1\) elements have total at least
+ \(2^{j-1}-1\) because they have \(2^{j-1}\) distinct nonnegative sums.
+-Subtracting from the prefix total gives \(a_j\le2^{j-1}+t\).
++Since the integer prefix total is at most \(2^j+t-1\), subtraction
++gives \(a_j\le2^{j-1}+t\).
+ Removing \(a_j\) leaves a total less than \(2^{j-1}+t\), continuing the
+ induction down to the claimed range.
+ \end{proof}
+ 
+ \paragraph{Verification.}
+-The accompanying Lean~4 source defines the original conjecture and checks the
+-finite character identity, the number of missing residues, the Fourier
+-bound for every nonzero character frequency, the one-sided deficit estimate,
+-the finite geometric identity used in \eqref{eq:clear}, and the passage from
+-total excess to an individual element. It also checks several estimates for
+-an explicit small-\(t\) supplement. The compactness argument, entire-function
+-lemmas, change of argument and integer corollary are proved in this article.
++The accompanying Lean~4 project defines the original conjecture and checks the
++finite character identity, the number of missing residues, the cosine
++bound at nonnegative frequencies nonzero modulo \(N\), and the deficit
++estimate when all elements are at most \(N/3\). It also checks the algebraic
++identity underlying \eqref{eq:clear}, the passage from total excess to one
++element, and the incompatibility of a continuous argument tending to
++\(-\infty\) with a nonzero limit. Further modules prove the nondecay of a
++finite unit-base exponential sum nonzero at the origin, the reduction of
++an irrational frequency to a small positive representative with exact
++integer samples, and Corollary~\ref{cor:integer} in full. The supplementary
++notes provide the small-\(t\) estimates checked in the project.
++Compactness of the limiting profile, the entire-function lemmas and the
++calculation of the diverging argument are proved in this article.
+ The general theorem does not have an end-to-end Lean formalization.
+ 
+ \begin{thebibliography}{9}
+--- a/lean/MathResearch/ModularSubsetSums.lean
++++ b/lean/MathResearch/ModularSubsetSums.lean
+@@ -6,6 +6,7 @@
+ import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+ import Mathlib.Algebra.BigOperators.Ring.Finset
+ import Mathlib.Algebra.Ring.GeomSum
++import Mathlib.Topology.Order.IntermediateValue
+ import Mathlib.Data.Fintype.Powerset
+ import Mathlib.Tactic.Linarith
+ import Mathlib.Tactic.NormNum
+@@ -291,6 +292,49 @@
+   rw [show (n : ℝ) * (η/n) = η by field_simp [hn'.ne']] at hlt
+   exact hlt.not_ge hsum
+ 
++section Winding
++open Filter Topology
++
++/-- A continuous argument tending to minus infinity hits both signs of the cosine on every ray. -/
++theorem winding_no_cos_limit {θ : ℝ → ℝ}
++    (hθ : ContinuousOn θ (Set.Ici 0)) (hwind : Tendsto θ atTop atBot) (u : ℝ) :
++    ¬ Tendsto (fun y => Real.cos (2 * Real.pi * θ y)) atTop (𝓝 u) := by
++  intro h
++  obtain ⟨A, hA⟩ := Metric.tendsto_atTop.1 h (1/2) (by norm_num)
++  let B := max A 0
++  have hB : 0 ≤ B := le_max_right _ _
++  have hBA : A ≤ B := le_max_left _ _
++  have image := intermediate_value_Ici' (a := B)
++    (hθ.mono (Set.Ici_subset_Ici.mpr hB)) hwind
++  obtain ⟨m, hm⟩ := exists_int_le (θ B - 1)
++  obtain ⟨a, ha, hfa⟩ := image (show (m : ℝ) ∈ Set.Iic (θ B) by
++    exact le_trans hm (by linarith))
++  obtain ⟨b, hb, hfb⟩ := image (show (m : ℝ) + 1/2 ∈ Set.Iic (θ B) by
++    change (m : ℝ) + 1/2 ≤ θ B
++    linarith)
++  have h₁ := hA a (hBA.trans ha)
++  have h₂ := hA b (hBA.trans hb)
++  change dist (Real.cos (2 * Real.pi * θ a)) u < 1/2 at h₁
++  change dist (Real.cos (2 * Real.pi * θ b)) u < 1/2 at h₂
++  rw [hfa, mul_comm (2 * Real.pi), Real.cos_int_mul_two_pi] at h₁
++  rw [hfb, show 2 * Real.pi * ((m : ℝ) + 1/2) = m * (2 * Real.pi) + Real.pi by ring,
++    Real.cos_int_mul_two_pi_add_pi, dist_comm] at h₂
++  have ht := dist_triangle (1:ℝ) u (-1)
++  norm_num [Real.dist_eq] at ht h₁ h₂
++  linarith
++
++/-- The terminal contradiction on the negative imaginary axis, with argument measured in turns. -/
++theorem winding_excludes_nonzero_limit {f : ℝ → ℂ} {θ : ℝ → ℝ} {z : ℂ}
++    (hθ : ContinuousOn θ (Set.Ici 0)) (hwind : Tendsto θ atTop atBot)
++    (hang : ∀ᶠ y in atTop, (f y).re / ‖f y‖ = Real.cos (2 * Real.pi * θ y))
++    (hz : z ≠ 0) : ¬ Tendsto f atTop (𝓝 z) := by
++  intro hf
++  have h₁ := Complex.continuous_re.continuousAt.tendsto.comp hf
++  have hquot := h₁.div hf.norm (norm_ne_zero_iff.mpr hz)
++  exact winding_no_cos_limit hθ hwind _ (hquot.congr' hang)
++
++end Winding
++
+ #print axioms card_holes
+ #print axioms fourier_holes
+ #print axioms harmonic_bound
+@@ -305,5 +349,7 @@
+ #print axioms exclude_ten_moment_branches
+ #print axioms clear_mask
+ #print axioms excess_forces_member
++#print axioms winding_no_cos_limit
++#print axioms winding_excludes_nonzero_limit
+ 
+ end MathResearch.ModularSubsetSums

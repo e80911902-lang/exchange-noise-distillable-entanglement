@@ -1,0 +1,366 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=27mm,top=25mm,bottom=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathrm e}
+\newcommand{\U}{A_0}
+\hypersetup{pdftitle={The one-third bound for modular distinct subset sums}}
+\title{The one-third bound for modular distinct subset sums}
+\author{}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a nonnegative integer \(t\) and put \(N=2^n+t\). If the subset sums of an
+\(n\)-element set of positive integers are distinct modulo \(N\), we prove that
+its largest element exceeds \(N/3\) by at least \(c_tN/n\) for all sufficiently
+large \(n\). This proves Conjecture~1.1 of Cambie, Gao, Kim and Liu.
+An assumed sequence with vanishing total positive excess gives an infinite
+product whose values on an arithmetic progression are a finite exponential sum.
+Finite geometric sums and a choice of progression reduce the exponential type
+of the infinite product. Its values at the integers then force a finite
+exponential representation, which contradicts the change of argument along
+the negative imaginary axis. We also give an explicit index bound for
+the associated inverse statement about ordinary integer subset sums.
+\end{abstract}
+
+\section{The fixed-excess problem}
+For \(A=\{a_1,\ldots,a_n\}\subset\Z_{>0}\), let the subset indexed by
+\(I\subseteq\{1,\ldots,n\}\) have sum \(\sum_{i\in I}a_i\), with the empty
+sum equal to zero. Assume these \(2^n\) sums are distinct modulo \(N=2^n+t\).
+Thus precisely \(t\) residues are missing. Write \(s_+=\max(s,0)\).
+
+\begin{theorem}\label{th:main}
+For every fixed integer \(t\ge0\) there are \(\eta_t>0\) and \(n_0(t)\ge1\)
+such that, whenever \(n\ge n_0(t)\) and \(A\) satisfies the above hypothesis,
+\[
+  \sum_{a\in A}\left(\frac aN-\frac13\right)_+\ge\eta_t,\qquad
+  \max A\ge\frac N3+\frac{\eta_tN}{n}.
+\]
+\end{theorem}
+
+Cambie, Gao, Kim and Liu conjectured the bound \(\max A\ge N/3\) for each
+fixed \(t\) \cite[Conjecture~1.1]{CGKL}. Their Theorem~1.2 gives
+\(\max A\ge(1-\epsilon)N/3\) for \(0<\epsilon<1\) and \(0<t<(1+\epsilon)^n\).
+They proved the conjecture for \(0\le t\le3\) by classifying the sets in
+those cases. Their constructions in the larger range \(N=(1+o(1))2^n\) attain
+\((1/3+o(1))N\). Their first footnote shows the need for a dimension
+assumption with an example satisfying \(n=9,\ t=104\), and \(\max A=161<616/3\).
+The constants in Theorem~\ref{th:main} are existential.
+
+\section{From a modular packing to a sampled infinite product}
+Write \(\e(z)=\exp(2\pi i z)\) for \(z\in\C\), and let \(H_n\) be the missing
+residues in \(\{0,\ldots,N-1\}\). Put \(x_{n,i}=a_i/N\). For every integer
+\(k\) with \(N\nmid k\), expansion over subsets and summation over the complete
+residue system give
+\begin{equation}\label{eq:finite}
+ M_n(k):=\sum_{h\in H_n}\e(kh/N)=-\prod_{i=1}^n(1+\e(kx_{n,i})).
+\end{equation}
+In particular the product of \(F_k(x_{n,i})=2|\cos(\pi kx_{n,i})|\) is at
+most \(t\). No coprimality between \(k\) and \(N\) is needed.
+
+If the first conclusion of Theorem~\ref{th:main} fails, fix \(t\) and take
+a sequence \(n\to\infty\) with \(E_n=\sum_i(x_{n,i}-1/3)_+\to0\).
+Every \(x_{n,i}\le1/3+E_n<1/2\) eventually. For \(t=0\) this already
+contradicts \eqref{eq:finite} at \(k=1\). Assume \(t\ge1\). Define
+\[
+ d_{n,i}=(1/3-x_{n,i})_+,\qquad x'_{n,i}=1/3-d_{n,i}.
+\]
+Order each row by nonincreasing \(d_{n,i}\), and pad the list of deviations
+with zeros. Since \(\log(2\cos\pi x)\) is concave on \([0,1/3]\), it is
+at least \((1-3x)\log 2\) there. On indices with \(x_{n,i}>1/3\), the
+product of \(F_1(x_{n,i})\) is at least \(1-2\pi E_n\), since each factor is at
+least \(1-2\pi(x_{n,i}-1/3)\), and the product of \(1-u_i\) is at least
+\(1-\sum u_i\) for \(0\le u_i\le1\). Equation \eqref{eq:finite} gives
+\[
+ \sum_i d_{n,i}\le \tfrac13\log_2\bigl(t/(1-2\pi E_n)\bigr)\le C
+\]
+eventually, for a fixed \(C\). In particular \(d_{n,i}\le C/i\).
+Pass to a common subsequence such that \(d_{n,i}\to d_i\) for each \(i\),
+\(\sum_i d_{n,i}\to S\), \(n\equiv c\pmod6\), and the \(t\) normalized holes
+in increasing order tend to \(y_1,\ldots,y_t\). Set
+\(\widehat\mu(k)=\sum_{\ell=1}^t\e(ky_\ell)\) and \(r_i=1/3-d_i\).
+Repeated limiting holes are counted with multiplicity.
+
+\begin{lemma}\label{lem:limit}
+Infinitely many of the \(d_i\) are positive. The padded lists
+\((d_{n,i})_i\) converge in \(\ell^1\) to \((d_i)_i\).
+Put \(\omega=\e(1/3)\), \(\U=1+\omega=\e(1/6)\), \(w_i=3d_i\), and
+\(\lambda_i=\e(r_i)\). For every positive integer \(Q\) there is a finite
+exponential sum \(H(m)=\sum_j C_j z_j^m\), \(|z_j|=1\), \(H(0)\ne0\), with
+\begin{equation}\label{eq:product}
+ H(m)=\prod_{d_i>0}\frac{1+\lambda_i\e(-Qw_i m)}{\U}
+ \qquad(m\in\Z).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(k=3\cdot2^{j-1}\), \(j\ge1\), we have \(F_k(1/3)=2\).
+For this fixed \(k\) the factors \(F_k(x_{n,i})\) with \(i>J\) are at least
+\(3/2\) for a fixed sufficiently large \(J\) and all large \(n\), since
+\(|x_{n,i}-1/3|\le C/i+E_n\). By \eqref{eq:finite} one of the first \(J\)
+limiting factors must vanish. Its \(r_i\) is an odd numerator divided by
+\(3\cdot2^j\), whose reduced denominator has 2-adic valuation \(j\).
+In particular \(d_i>0\), and the different \(j\) require distinct indices.
+
+For fixed \(k\equiv1\pmod3\), of either sign, the factor normalized by
+\(\U\) has modulus at most \(\exp(2\pi |k|\,|x-1/3|)\), and is
+\(2\pi|k|\)-Lipschitz as a complex function of \(x\). Telescoping finite
+products shows that clipping \(x_{n,i}\) to \(x'_{n,i}\) changes the normalized
+product by at most \(2\pi|k|E_n\exp(2\pi|k|(2C+E_n))=o(1)\).
+Also \(F_k(1/3)=1\) and
+\[
+ \log F_k(1/3-d)=\pi\sqrt3\,k d+O_k(d^2)\quad(d\to0).
+\]
+Put \(\Delta=S-\sum_i d_i\ge0\). The tail sum of \(d_{n,i}^2\) after index
+\(J\) is at most \(C^2/(J+1)\). Applying the expansion on that tail, taking
+the limit on its finite complement, and then letting \(J\to\infty\) gives
+\begin{equation}\label{eq:dust}
+ |\widehat\mu(k)|=\exp(\pi\sqrt3\,k\Delta)\prod_i F_k(r_i).
+\end{equation}
+If a limiting factor vanishes, the other factors have product at most
+\(\exp(2\pi|k|C)\) after clipping, so the same identity holds.
+
+The infinite product on the right of \eqref{eq:dust} is at most
+\(2^J\exp(2\pi|k|\sum_{i>J}d_i)\). If \(\Delta>0\), choose \(J\) with
+\(2\sum_{i>J}d_i<\sqrt3\,\Delta\). Then \(\widehat\mu(1+3m)\to0\) as
+\(m\to-\infty\). But \(\widehat\mu(1+3m)=\sum_\ell \e(y_\ell)\e(3y_\ell)^m\)
+is nonzero at zero, since the original first product in absolute value is at
+least \(1-2\pi E_n\). The one-sided Ces\`aro mean of the squared modulus of
+a finite exponential sum with distinct unit bases equals the sum of the
+squared moduli of its coefficients, by summing geometric progressions.
+After grouping the equal bases this contradicts decay. Thus \(\Delta=0\).
+Convergence of the sums and of every finite prefix of these nonnegative
+lists gives convergence in \(\ell^1\).
+
+At \(k=1+3Qm\), \(1+\e(kr_i)=1+\lambda_i\e(-Qw_i m)\).
+The normalized factors at \(d=0\) equal one. The same telescoping estimate
+and \(\ell^1\) convergence now pass the complex product to the limit even
+if a finite factor vanishes. Taking \(H(m)=-\U^{-c}\widehat\mu(1+3Qm)\)
+in \eqref{eq:finite} proves \eqref{eq:product}.
+\end{proof}
+
+\section{Reduction to an entire function of small exponential type}
+The limiting list is nonincreasing and has infinitely many positive terms,
+so \(d_i>0\) for every \(i\).
+We have \(0\le r_i<1/3\), \(r_i\to1/3\), and \(0<w_i=1-3r_i\le1\)
+with \(\sum_i w_i<\infty\).
+
+\begin{lemma}\label{lem:reduce}
+There are a periodic function \(U\) on \(\Z\), an entire function \(G\),
+and a finite exponential sum \(K(m)\) with unit bases, such that
+\(U(m)G(m)=K(m)\) on \(\Z\), \(G(0)K(0)\ne0\), and
+\(\{m:U(m)\ne0\}\) has density at least \(3/4\). For some \(B<1/2\),
+every \(\epsilon>0\) admits a constant \(C_\epsilon\) for which
+\begin{equation}\label{eq:growth}
+ \log|G(x+iy)|\le C_\epsilon+2\pi B\max(y,0)+\epsilon |x+iy|.
+\end{equation}
+Moreover \(G=I T\), where \(I(-iy)\) tends to a nonzero constant as
+\(y\to+\infty\) and, for some integers \(J\ge0\) and \(Q\ge1\),
+\[
+ T(z)=\prod_{i>J}\frac{1+\lambda_i\e(-Qw_i z)}{\U}.
+\]
+\end{lemma}
+\begin{proof}
+Choose \(J_0\) so that \(2\sum_{i>J_0}w_i<1/4\). Choose a positive even
+\(Q\) divisible by the reduced denominators of all rational \(r_i\) for
+\(i\le J_0\). At \(k=1+3Qm\) these initial rational factors are constant
+and nonzero. Choose \(J\ge J_0\) so large that \(Q\sum_{i>J} w_i<1/4\).
+Let \(U(m)\) be the product of the normalized factors in \eqref{eq:product}
+for the rational \(r_i\) with \(i\le J\). It has a positive integer period.
+
+For rational \(r_i=p/s\) in lowest terms, \(1+\e(kr_i)=0\) only if
+\(s=2b\) and \(b\mid k\). As \(k\) is odd and \(k\equiv1\pmod3\),
+such a \(b\) must be odd and coprime to \(3\). When \(b\) shares a prime
+factor with \(3Q\), \(b\mid1+3Qm\) has no solutions. Otherwise its
+solutions have density \(1/b\). Since
+\(w_i=(2b-3p)/(2b)\ge1/(2b)\), this density is at most \(2w_i\).
+The union bound for the finitely many indices \(J_0<i\le J\) thus gives
+density less than \(1/4\) for \(U(m)=0\).
+
+For each irrational \(r_i\) with \(i\le J\), \(Qw_i\) is irrational. Choose
+an integer \(L_i\ge1\) such that the fractional part
+\(\beta_i=\{L_iQw_i\}\) is strictly positive and the sum of all these
+\(\beta_i\) is less than \(1/4\). This follows separately for each of the
+finitely many indices from density of the positive multiples of an irrational
+number modulo one. Multiply both sides of \eqref{eq:product} by the finite
+product of the geometric sums
+\[
+ S_i(m)=\sum_{j=0}^{L_i-1}(-\lambda_i)^j\e(-jQw_i m).
+\]
+The left side remains a finite exponential sum \(K(m)=H(m)\prod_i S_i(m)\).
+At integer \(m\) the corresponding numerator on the right becomes exactly
+\begin{equation}\label{eq:clear}
+ (1+\lambda_i\e(-Qw_i m))S_i(m)
+       =1-(-\lambda_i)^{L_i}\e(-\beta_i m).
+\end{equation}
+At \(m=0\) none of these new numerators vanishes, since
+\(-\lambda_i=\e(r_i+1/2)\) has infinite order. By \eqref{eq:clear},
+each \(S_i(0)\ne0\), so \(K(0)=H(0)\prod_iS_i(0)\ne0\). Take \(I(z)\) to be the
+finite product of the new numerators divided individually by \(\U\), define
+\(T\) as above and put \(G=IT\). Thus \(UG=K\) at the integers, giving \(G(0)\ne0\).
+As \(\beta_i>0\), each factor of \(I(-iy)\) tends to \(\U^{-1}\).
+
+Set \(B=\sum\beta_i+Q\sum_{i>J}w_i<1/2\). The product for \(T\) converges
+normally on compact sets since the late factors differ from one by
+\(O(d_i+Qw_i|z|)\) on each fixed disk. To prove \eqref{eq:growth}, for a
+tail factor write \(v_i=Qw_i\), divide its modulus by
+\(\exp(2\pi v_i\max(y,0))\), and compare the result with
+\(|1+\omega|=1\). When \(y\ge0\) the remaining numerator is
+\(\exp(-2\pi v_i y)+\lambda_i\e(-v_i x)\). When \(y<0\) it is
+\(1+\exp(-2\pi v_i|y|)\lambda_i\e(-v_i x)\). In either case its modulus
+is at most two, and at most \(1+2\pi(d_i+v_i(|x|+|y|))\).
+Use the bound two on any finite prefix, also on the modified factors after
+their type contribution has been removed. On the remaining tail
+\(\sum v_i\) can be made arbitrarily small. Taking logarithms proves
+\eqref{eq:growth}.
+\end{proof}
+
+\section{Uniqueness from the samples}
+\begin{lemma}\label{lem:sampling}
+Let \(U\) have integer period \(M\ge1\) and be nonzero on a periodic set
+of density \(\rho\). Suppose \(G\) is entire, satisfies \eqref{eq:growth}
+with \(B<\rho\), and \(U(m)G(m)\) is a finite exponential sum in \(m\in\Z\)
+with unit bases. Then \(G(z)\) is a finite linear combination of
+\(\e(-c z)\) with real \(c\).
+\end{lemma}
+\begin{proof}
+Write \(K(m)=\sum_j C_j z_j^m\) and \(E_M f(z)=f(z+M)\).
+Let \(R(X)\) be the product of \(X-\xi\) over the distinct values
+\(\xi=z_j^M\). Then \(R(E_M)K=0\) on \(\Z\). By periodicity,
+\(D=R(E_M)G\) vanishes at every integer with \(U(m)\ne0\).
+This finite combination of real translates of \(G\) satisfies
+\eqref{eq:growth} with a changed constant.
+
+If \(D\) is nonzero, divide out its zero at the origin, if any. This
+preserves the upper bound on circles of radius at least one.
+The resulting entire function has at least \(2\rho s-O(1)\) nonzero
+zeros in \(|z|\le s\), by periodicity. By Jensen's formula
+\cite[formula~(7)]{Jensen}, on zero-free boundary circles of radii
+\(L\to\infty\), the mean of its log modulus is at least
+\(2\rho L-O(\log L)\) by integrating the zero counting function against
+\(ds/s\) from 1 to \(L\). From \eqref{eq:growth} the same mean is at most
+\(2BL+\epsilon L+O_\epsilon(1)\), since the circular average of
+\(\max(\sin\theta,0)\) is \(1/\pi\). Taking
+\(\epsilon<2(\rho-B)\) gives a contradiction. Hence \(R(E_M)G=0\)
+as entire functions.
+
+The roots of \(R\) are simple. Applying the Lagrange polynomials
+\(\prod_{\nu\ne\xi}(E_M-\nu)/(\xi-\nu)\) writes \(G\) as a sum of
+entire \(G_\xi\) with \(G_\xi(z+M)=\xi G_\xi(z)\). Each has finite
+exponential type by \eqref{eq:growth}. Write \(\xi=\e(\theta)\).
+Then \(\e(-\theta z/M)G_\xi(z)\) is \(M\)-periodic, entire, and of finite
+exponential type. Under \(u=\e(z/M)\) it descends to a holomorphic function
+on \(\C^\times\) with at most power growth at zero and infinity, as seen in a
+fundamental vertical strip. Its Laurent series is a Laurent polynomial.
+Undoing the multiplication proves the assertion. The case of an empty
+exponential sum follows directly by the same zero counting argument.
+\end{proof}
+
+\section{Change of argument and completion of the proof}
+Apply Lemma~\ref{lem:sampling} to Lemma~\ref{lem:reduce}. Since \(G(0)\ne0\),
+we may write \(G(z)=\sum_{j=1}^h B_j\e(-c_jz)\) with real
+\(c_1<\cdots<c_h\) and all \(B_j\ne0\).
+For \(i>J\) set \(v_i=Qw_i>0\), \(s_i=\exp(-2\pi v_i y)\), \(y\ge0\).
+The numerator \(1+\lambda_i s_i\) of each factor of \(T(-iy)\) has real
+part at least \(1/2\), because \(0\le r_i\le1/3\). The complex logarithmic
+derivative in \(y\) has modulus at most \(4\pi v_i\), and tends to zero for
+each \(i\) as \(y\to\infty\). At \(y=0\) the product is nonzero by normal
+convergence and the absence of vanishing factors. The summable derivative
+bound gives termwise differentiation of the continuous logarithm along this
+ray. By dominated convergence the derivative of \(\log|T(-iy)|\) tends
+to zero. Integrating this derivative from zero to \(y\) gives
+\[
+ \lim_{y\to\infty}\frac{\log|T(-iy)|}{y}=0.
+\]
+The derivative bound also identifies the continuous change of argument with
+the sum of the changes of argument of the factors. For one numerator its
+change starting at \(y=0\) is nonincreasing and tends to \(-\pi r_i\).
+Indeed \(s\mapsto\arg(1+s\e(r_i))\) has derivative
+\(\sin(2\pi r_i)/|1+s\e(r_i)|^2\ge0\) and has value \(\pi r_i\) at
+\(s=1\). Since \(r_i\to1/3\) along this infinite tail, \(\sum_{i>J}r_i=\infty\).
+Monotone convergence shows that the continuous change of argument of
+\(T(-iy)\) tends to \(-\infty\).
+
+On the other hand, \(I(-iy)\) tends to a nonzero constant, so
+\(\log|G(-iy)|/y\to0\). In the finite sum for \(G(-iy)\), the term with
+least \(c_j\) has modulus asymptotic to that of the whole sum. Its exponential
+rate forces \(c_1=0\), and hence \(G(-iy)\to B_1\ne0\).
+Division by \(I(-iy)\) gives a nonzero limit for \(T(-iy)\).
+Every path converging to a nonzero complex number admits a bounded
+continuous argument on a final subray (take a disk around the limit avoiding
+zero). This contradicts the computed change of argument. No sequence with
+\(E_n\to0\) exists. For some \(\eta_t>0\), all sufficiently large dimensions
+therefore have \(E_n\ge\eta_t\). At least one of its \(n\) summands is at
+least \(\eta_t/n\), proving Theorem~\ref{th:main}.
+
+\section{An explicit index bound for integer subset sums}
+\begin{corollary}\label{cor:integer}
+Let \(t\ge0\) be an integer. Let \(0<a_1<\cdots<a_n\) be integers with
+distinct ordinary subset sums and total sum less than \(2^n+t\). Then
+\[
+ 2^{j-1}\le a_j\le 2^{j-1}+t
+ \quad(1\le j\le n,\ 2^j\ge8t).
+\]
+\end{corollary}
+\begin{proof}
+Together with Theorem~\ref{th:main}, \cite[Proposition~1.3]{CGKL} gives
+the conclusion for sufficiently large \(j\). The explicit bound has a
+direct proof using only the first Fourier coefficient. Work backwards from \(j=n\).
+Write \(M=2^j+t\) and assume that the prefix total is less than \(M\).
+Its integer subset sums are in \([0,M-1]\) and are distinct modulo \(M\).
+If \(a_j\le M/3\), the first Fourier bound and the chord estimate in
+Section~2 give
+\[
+ t\ge 2^{j-3\sum_{i\le j}a_i/M}>2^{j-3}.
+\]
+This contradicts \(2^j\ge8t\). Hence \(3a_j>M\). If \(a_j<2^{j-1}\),
+the pairs \((u,u+a_j)\), \(0\le u<a_j\), contain at most \(a_j\) subset
+sums from the first \(j-1\) elements, since two sums in the same pair give a
+collision upon adjoining \(a_j\). Some such subset sum must be at least
+\(2a_j\), making the prefix total at least \(3a_j>M\). Thus
+\(a_j\ge2^{j-1}\). The first \(j-1\) elements have total at least
+\(2^{j-1}-1\) because they have \(2^{j-1}\) distinct nonnegative sums.
+Since the integer prefix total is at most \(2^j+t-1\), subtraction
+gives \(a_j\le2^{j-1}+t\).
+Removing \(a_j\) leaves a total less than \(2^{j-1}+t\), continuing the
+induction down to the claimed range.
+\end{proof}
+
+\paragraph{Verification.}
+The accompanying Lean~4 project defines the original conjecture and checks the
+finite character identity, the number of missing residues, the cosine
+bound at nonnegative frequencies nonzero modulo \(N\), and the deficit
+estimate when all elements are at most \(N/3\). It also checks the algebraic
+identity underlying \eqref{eq:clear}, the passage from total excess to one
+element, and the incompatibility of a continuous argument tending to
+\(-\infty\) with a nonzero limit. Further modules prove the nondecay of a
+finite unit-base exponential sum nonzero at the origin, the reduction of
+an irrational frequency to a small positive representative with exact
+integer samples, and Corollary~\ref{cor:integer} in full. The supplementary
+notes provide the small-\(t\) estimates checked in the project.
+Compactness of the limiting profile, the entire-function lemmas and the
+calculation of the diverging argument are proved in this article.
+The general theorem does not have an end-to-end Lean formalization.
+
+\begin{thebibliography}{9}
+\bibitem{CGKL}
+S. Cambie, J. Gao, Y. Kim and H. Liu,
+\emph{The Erd\H{o}s distinct subset sums problem in a modular setting},
+Acta Arith. \textbf{217} (2025), 295--307.
+\href{https://doi.org/10.4064/aa231107-13-9}{doi:10.4064/aa231107-13-9}.
+\href{https://arxiv.org/abs/2308.03748}{arXiv:2308.03748v1}.
+
+\bibitem{Jensen}
+J. L. W. V. Jensen,
+\emph{Sur un nouvel et important th\'eor\`eme de la th\'eorie des fonctions},
+Acta Math. \textbf{22} (1899), 359--364.
+\href{https://doi.org/10.1007/BF02417878}{doi:10.1007/BF02417878}.
+\end{thebibliography}
+\end{document}
